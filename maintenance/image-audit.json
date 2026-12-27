@@ -1,10 +1,10 @@
 {
   "schemaVersion": 3,
   "summary": {
-    "images": 3050,
-    "bytes": 370243500,
+    "images": 3053,
+    "bytes": 370922572,
     "exactDuplicateGroups": 0,
-    "literalReferenceFound": 2720,
+    "literalReferenceFound": 2723,
     "knownDynamic": 330,
     "dynamicReviewRequired": 0,
     "emptyFiles": 0
@@ -1743,6 +1743,10 @@
     "assets/images/eternal-behind": {
       "files": 15,
       "bytes": 4167868
+    },
+    "assets/images/eternal-md": {
+      "files": 3,
+      "bytes": 679072
     },
     "assets/images/eternal-night": {
       "files": 104,

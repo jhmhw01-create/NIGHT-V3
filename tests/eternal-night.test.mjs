@@ -23,3 +23,10 @@ test('Eternal Night concert order and public image inventory',async()=>{
 test('home, history, concerts and gallery lead to the same concert',async()=>{
   for(const path of ['src/react/HomePage.jsx','src/pages/history.json','src/pages/concert-archive.json','src/data/galleryCards.json'])assert.ok((await read(path)).includes('eternal-night-2031.html'),path);
 });
+
+test('concert merchandise uses five product previews',async()=>{
+  const names=await readdir(new URL('../public/assets/images/eternal-md/',import.meta.url));
+  assert.deepEqual(names.sort(),['md-03.webp','md-04.webp','md-05.webp']);
+  const md=html.split('<section id="md">')[1].split('</section>')[0];
+  assert.deepEqual([...md.matchAll(/<img src="[^"]+md-(\d+).webp"/g)].map(m=>m[1]),['01','02','03','04','05']);
+});

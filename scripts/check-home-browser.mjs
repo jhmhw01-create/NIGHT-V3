@@ -68,6 +68,12 @@ try {
         await click('.archive26-next');await behind('02');
         await click('.archive26-prev');await behind('01');
         await click('.archive26-close');
+        await evalPage('location.hash="md"');
+        assert.equal(await evalPage(`(async()=>{
+          const pictures=[...document.querySelectorAll('#md figure a img')];
+          for(const img of pictures){img.loading='eager';await img.decode();}
+          return pictures.length===5 && pictures.every(img=>img.src===img.closest('a').href && getComputedStyle(img).objectFit==='contain' && img.width>0 && img.getBoundingClientRect().right<=innerWidth+1);
+        })()`),true,'MD previews at '+width);
         console.log('ETERNAL NIGHT browser verified at '+width+'px');
       }
     }finally{server.kill();}

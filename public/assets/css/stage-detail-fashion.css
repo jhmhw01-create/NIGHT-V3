@@ -115,3 +115,12 @@ body.eternal-night .archive26-stage:has(.en-caption) img{object-fit:contain;widt
 body.eternal-night .archive26-stage:has(.en-caption)>div{display:block;max-height:30dvh;overflow:auto;text-align:center;white-space:normal}
 .en-caption{color:#ebe6fd;font:400 14px/1.6 sans-serif;margin:6px auto;max-width:52em;word-break:keep-all}
 .en-live #behind-the-scenes{overflow-wrap:anywhere}
+
+.en-live #md figure{min-width:0;align-self:start}
+.en-live #md figcaption{text-align:left;word-break:keep-all;overflow-wrap:anywhere;line-height:1.75;font-size:15px;color:#d5d2e0;padding:18px 0}
+.en-live #md h3{font:400 clamp(20px,2vw,30px)/1.25 Georgia,serif;margin:8px 0 14px;color:#faf8ff}
+.en-live #md small,.en-live #md strong{color:#cabaff;letter-spacing:.05em}
+.en-live .en-motifs>div{padding:16px 0;border-top:1px solid #ffffff24}
+.en-live .en-motifs p{margin:6px 0}
+.en-live #md>figure{display:grid;gap:clamp(16px,4vw,56px);align-items:center;margin-top:40px}
+@media(min-width:721px){.en-live #md>figure{grid-template-columns:1fr 1fr}}
