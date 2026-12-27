@@ -11,7 +11,7 @@ assert.ok(css.includes('a:focus-visible'));
 assert.ok(css.includes('@media(max-width:680px)'));
 const page=JSON.parse(await readFile(new URL('../src/pages/fanclub.json',import.meta.url),'utf8'));
 assert.equal((page.contentHtml.match(/\{\{memberships:\d+\}\}/g)||[]).length,6);
-for(const route of ['season-greetings-2027.html','season-greetings-2028.html','season-greetings-2029.html','with-luna.html','store.html','fanmeeting.html'])assert.ok(page.contentHtml.includes(route));
+for(const route of ['season-greetings-2027.html','season-greetings-2028.html','season-greetings-2029.html','with-luna.html','store.html','fanmeeting.html','night-in-the-house-2030.html','moonlight-club-2029.html','moonlight-club-md-2029.html','fifth-anniversary-2027.html','birthday-cafes-2026-2027.html','fansign-20260919.html'])assert.ok(page.contentHtml.includes(route));
 assert.ok(page.contentHtml.includes('멤버십 키트는 FANCLUB 전용 아카이브'));
 const kits=JSON.parse(await readFile(new URL('../src/data/memberships.json',import.meta.url),'utf8'));
 assert.equal(kits.length,9);
