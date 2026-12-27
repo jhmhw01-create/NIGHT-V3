@@ -1,10 +1,10 @@
 {
   "schemaVersion": 3,
   "summary": {
-    "images": 3035,
-    "bytes": 366075632,
+    "images": 3050,
+    "bytes": 370243500,
     "exactDuplicateGroups": 0,
-    "literalReferenceFound": 2705,
+    "literalReferenceFound": 2720,
     "knownDynamic": 330,
     "dynamicReviewRequired": 0,
     "emptyFiles": 0
@@ -1739,6 +1739,10 @@
     "assets/images/collections/thumbs/originals": {
       "files": 37,
       "bytes": 1468528
+    },
+    "assets/images/eternal-behind": {
+      "files": 15,
+      "bytes": 4167868
     },
     "assets/images/eternal-night": {
       "files": 104,

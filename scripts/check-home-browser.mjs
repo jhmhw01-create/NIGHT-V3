@@ -61,6 +61,13 @@ try {
         await until(()=>evalPage('!document.querySelector(".archive26-lightbox.is-open")'),'close viewer');
         await evalPage('location.hash="special-event"');
         await until(()=>evalPage('document.querySelector("#special-event details").open'),'special event deep link');
+        await click('#behind-the-scenes summary');
+        await click('.en-behind');
+        const behind=n=>until(()=>evalPage('document.querySelector(".archive26-lightbox.is-open img")?.src.endsWith("behind-'+n+'.webp") && document.querySelector(".en-caption")?.textContent.length>0 && document.querySelector(".archive26-index").textContent.includes("/ 15")'),'behind '+n);
+        await behind('01');
+        await click('.archive26-next');await behind('02');
+        await click('.archive26-prev');await behind('01');
+        await click('.archive26-close');
         console.log('ETERNAL NIGHT browser verified at '+width+'px');
       }
     }finally{server.kill();}

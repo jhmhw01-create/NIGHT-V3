@@ -106,3 +106,12 @@ body.eternal-night .en-live button.en-shot span{position:absolute;z-index:1;bott
 .en-live footer{text-align:center}
 .en-live footer p{font:400 clamp(22px,4vw,56px)/1.4 Georgia,serif}
 @media(max-width:720px){.en-live header,.en-live #md .en-grid{grid-template-columns:1fr}.en-live .en-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.en-live summary{gap:8px}.en-live li{gap:5px}.en-live li>span{min-width:36px}}
+
+body.eternal-night .en-live button.en-behind{display:block;width:100%;height:auto;align-self:center;padding:0;border:0;color:#dfd9fa;background:#100f17;cursor:zoom-in;aspect-ratio:auto}
+body.eternal-night .en-live button.en-behind img{display:block;position:static;width:100%;height:auto;object-fit:contain}
+.en-behind span{display:block;padding:12px 6px;word-break:keep-all}
+body.eternal-night .archive26-stage:has(.en-caption){display:grid;grid-template-rows:minmax(0,1fr) auto;width:min(86vw,1280px);height:82dvh;gap:10px}
+body.eternal-night .archive26-stage:has(.en-caption) img{object-fit:contain;width:100%;height:100%;min-height:0}
+body.eternal-night .archive26-stage:has(.en-caption)>div{display:block;max-height:30dvh;overflow:auto;text-align:center;white-space:normal}
+.en-caption{color:#ebe6fd;font:400 14px/1.6 sans-serif;margin:6px auto;max-width:52em;word-break:keep-all}
+.en-live #behind-the-scenes{overflow-wrap:anywhere}

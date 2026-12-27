@@ -211,11 +211,12 @@ export function ArchivePage({route,nodes}) {
   const portraitPhoto=portrait?{full:portrait.props['data-full'],label:portrait.props['data-caption']}:null;
   const imageArchive=stageRoutes.includes(route)||fanclubDetailRoutes.includes(route)||storyRoutes.includes(route)||eventRoutes.includes(route)||visualRoutes.includes(route);
   const album=albumRoutes.includes(route)||stageRoutes.includes(route)||storyRoutes.includes(route)||eventRoutes.includes(route);
-  const albumItems=album?nodes.flatMap(n=>descendants(n,n=>classes(n).has('archive26-photo')&&n.props['data-full'])):[];
+  const behindOpen=activePhoto?.startsWith?.('assets/images/eternal-behind/');
+  const albumItems=album?nodes.flatMap(n=>descendants(n,n=>classes(n).has('archive26-photo')&&n.props['data-full'] && (route!=='eternal-night-2031.html'||classes(n).has('en-behind')===Boolean(behindOpen)))):[];
   const albumIndex=albumItems.findIndex(n=>n.props['data-full']===activePhoto);
   const albumItem=albumItems[albumIndex];
   const albumImage=albumItem?descendants(albumItem,n=>n.tag==='img')[0]:null;
-  const albumPhoto=albumItem?{full:albumItem.props['data-full'],thumb:albumImage?.props.src,alt:albumImage?.props.alt??'',title:albumItem.props['data-title']??''}:null;
+  const albumPhoto=albumItem?{caption:albumItem.props['data-caption'],full:albumItem.props['data-full'],thumb:albumImage?.props.src,alt:albumImage?.props.alt??'',title:albumItem.props['data-title']??''}:null;
   const moveAlbum=step=>{const next=nextPhotoIndex(albumIndex,step,albumItems.length);if(next>=0)setActivePhoto(albumItems[next].props['data-full']);};
   const isStoryPhoto=node=>['fm-photo','sg-photo','behind-photo','travel-photo','fansign-photo'].some(cls=>classes(node).has(cls));
   const stageItems=imageArchive?nodes.flatMap(n=>descendants(n,n=>isStoryPhoto(n)&&n.props['data-full'])):[];

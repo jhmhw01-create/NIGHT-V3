@@ -18,7 +18,7 @@ test('performance records preserve every photo and original viewer variant',asyn
     assert.equal(after.filter(node=>['archive26Lightbox','fmLightbox','sg-viewer'].includes(node.props.id)).length,photos(before).length?1:0,route);
     assert.ok(!after.some(node=>node.tag==='script'));
   }
-  assert.equal(count,240);
+  assert.equal(count,255);
 });
 test('unexpected archive footer markup is rejected',()=>{
   assert.throws(()=>archiveMarkup({route:'unknown.html',contentHtml:'<main></main>',afterFooterHtml:'<div>unknown</div>'}),/Unexpected archive footer/);

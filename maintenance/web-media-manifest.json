@@ -2,12 +2,12 @@
   "schemaVersion": 2,
   "root": "public",
   "summary": {
-    "files": 3054,
-    "bytes": 465754900,
-    "sha256": "0c2d71c494aa54777a0d700a27fe5f9eb9efba37cb5ca416b1c53a3a5804ec3b",
+    "files": 3069,
+    "bytes": 469922768,
+    "sha256": "db7f4216c81f3b5d3f4e1887373c40faaeed8eec3a2e5d50b2ad7e67babc26da",
     "extensions": {
       ".mp3": 19,
-      ".webp": 3020,
+      ".webp": 3035,
       ".png": 15
     }
   },
@@ -84,6 +84,14 @@
       "sha256": "3a4732368807e52b57f0a72b2e996531433b0dfcf05bcb9069871879d5a6581e",
       "extensions": {
         ".webp": 104
+      }
+    },
+    {
+      "files": 15,
+      "bytes": 4167868,
+      "sha256": "eb90bf62c46e3038c726950c5c9bf5c2460da88668c70e6ed46f85d198add56d",
+      "extensions": {
+        ".webp": 15
       }
     }
   ]

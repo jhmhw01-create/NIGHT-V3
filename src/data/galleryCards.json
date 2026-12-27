@@ -446,5 +446,13 @@
     "attributesHtml": " class=\"gallery-archive-entry\"",
     "bodyTemplateHtml": "<a href=\"eternal-night-2031.html#live-photos\" aria-label=\"영야 공연 사진 96컷 보기\"><img src=\"assets/images/eternal-night/live-06.webp\" alt=\"고척스카이돔 《永夜》 오프닝\" loading=\"lazy\" style=\"object-fit:contain\"></a><div><span>2031.12.13–12.14 · LIVE PHOTOS</span><h2>{{title}}</h2><p>11시 15분에 멈춘 천문시계 아래, NIGHT와 LUNA가 함께한 영원한 밤.</p><a href=\"eternal-night-2031.html#live-photos\">VIEW 96 PHOTOS ↗</a></div>",
     "href": "eternal-night-2031.html#live-photos"
+  },
+  {
+    "id": "gallery-eternal-behind",
+    "category": "stage",
+    "title": "《永夜》 ETERNAL NIGHT — BEHIND THE SCENES",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<a href=\"eternal-night-2031.html#behind-the-scenes\"><img src=\"assets/images/eternal-behind/behind-08.webp\" alt=\"공연 직전 손을 포개는 다섯 멤버\" loading=\"lazy\" style=\"object-fit:contain\"></a><div><span>2031.12.13–12.14 · 15 PHOTOS</span><h2>{{title}}</h2><p>빈 객석 앞의 리허설부터 여섯 사람이 함께 남긴 마지막 기념사진까지.</p><a href=\"eternal-night-2031.html#behind-the-scenes\">VIEW BEHIND THE SCENES ↗</a></div>",
+    "href": "eternal-night-2031.html#behind-the-scenes"
   }
 ]
