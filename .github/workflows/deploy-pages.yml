@@ -1,0 +1,59 @@
+name: Deploy NIGHT V3 (independent repository)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # The V3 preview branch must never deploy to the original V2 Pages environment.
+    if: github.repository == 'jhmhw01-create/NIGHT-V3' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+      - name: Install dependencies
+        run: npm ci
+      - name: Run automated and accessibility tests
+        run: npm test
+      - name: Verify committed media manifests
+        run: npm run audit:media
+      - name: Report root unreferenced media
+        run: node scripts/list-root-unreferenced-media.mjs
+      - name: Build, pre-render, and audit site
+        run: npm run build
+      - name: Verify production artifact
+        run: npm run verify:dist
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    if: github.repository == 'jhmhw01-create/NIGHT-V3' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5
