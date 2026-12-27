@@ -29,6 +29,30 @@ try {
   const screenshot=async name=>{const {data}=await cdp('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await writeFile('/tmp/'+name+'.png',Buffer.from(data,'base64'))};
   const click=selector=>evalPage('document.querySelector('+JSON.stringify(selector)+').click()');
   await cdp('Page.enable');await cdp('Runtime.enable');
+  if(phase==='concert'){
+    const server=spawn(process.execPath,['scripts/preview.mjs'],{stdio:'inherit'});
+    try{
+      await until(async()=> (await fetch(origin+'/eternal-night-2031.html')).ok,'local preview');
+      for(const width of [390,1440]){
+        await cdp('Emulation.setDeviceMetricsOverride',{width,height:920,deviceScaleFactor:1,mobile:width<500});
+        await navigate('/eternal-night-2031.html');
+        await until(()=>evalPage('document.querySelector(".en-live header img").naturalWidth>0'),'poster');
+        assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth+1 && document.querySelector(".en-live header img").getBoundingClientRect().right<=innerWidth+1'),true,'poster or setlist overflow at '+width);
+        assert.equal(await evalPage('document.querySelectorAll(".en-shot").length'),96);
+        await click('#live-photos details:last-child summary');
+        await click('[data-title="FINAL MENT 06"]');
+        const check=number=>until(()=>evalPage('document.querySelector(".archive26-lightbox.is-open img")?.src.endsWith("live-'+number+'.webp") && document.querySelector(".archive26-lightbox img").naturalWidth>0'),'photo '+number);
+        await check(82);
+        await click('.archive26-next');await check(83);
+        await click('.archive26-prev');await check(82);
+        await click('.archive26-close');
+        await until(()=>evalPage('!document.querySelector(".archive26-lightbox.is-open")'),'close viewer');
+        await evalPage('location.hash="special-event"');
+        await until(()=>evalPage('document.querySelector("#special-event details").open'),'special event deep link');
+        console.log('ETERNAL NIGHT browser verified at '+width+'px');
+      }
+    }finally{server.kill();}
+  }
   if(phase==='all'||phase==='first'){
   console.log('NIGHT browser review phase: HOME, PROFILE, MUSIC');
   await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1100,deviceScaleFactor:1,mobile:false});

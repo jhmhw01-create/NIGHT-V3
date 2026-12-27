@@ -256,6 +256,11 @@ export function ArchivePage({route,nodes}) {
       let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
       const target=document.getElementById(id);
       if(!target)return;
+      if(route==='eternal-night-2031.html'){
+        if(id==='special-event')target.querySelector('details').open=true;
+        requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+        return;
+      }
       if(notice&&target.matches('.notice-item')){
         setCategory('all');setYear('all');setTerm('');
         target.open=true;
@@ -274,7 +279,7 @@ export function ArchivePage({route,nodes}) {
     };
     reveal();window.addEventListener('hashchange',reveal);
     return ()=>window.removeEventListener('hashchange',reveal);
-  },[contents,gallery,notice]);
+  },[contents,gallery,notice,route]);
   function render(node,key) {
     if(typeof node==='string')return node;
     if(route==='fever-2031.html' && node.props.id==='fever-player') return <FeverVideo key={key}/>;

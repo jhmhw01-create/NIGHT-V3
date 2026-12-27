@@ -5,8 +5,8 @@ import {stageRoutes,reactRoutes} from '../src/react/routes.mjs';
 import {archiveMarkup} from '../scripts/archive-markup.mjs';
 import {pageTree} from '../scripts/page-tree.mjs';
 const walk=nodes=>nodes.flatMap(node=>typeof node==='string'?[]:[node,...walk(node.children)]);
-test('seventeen performance, broadcast and event archives remain in unique React routes',()=>{
-  assert.equal(stageRoutes.length,17);assert.equal(new Set(reactRoutes).size,reactRoutes.length);assert.ok(stageRoutes.every(route=>reactRoutes.includes(route)));
+test('eighteen performance, broadcast and event archives remain in unique React routes',()=>{
+  assert.equal(stageRoutes.length,18);assert.equal(new Set(reactRoutes).size,reactRoutes.length);assert.ok(stageRoutes.every(route=>reactRoutes.includes(route)));
 });
 test('performance records preserve every photo and original viewer variant',async()=>{
   let count=0;
@@ -18,7 +18,7 @@ test('performance records preserve every photo and original viewer variant',asyn
     assert.equal(after.filter(node=>['archive26Lightbox','fmLightbox','sg-viewer'].includes(node.props.id)).length,photos(before).length?1:0,route);
     assert.ok(!after.some(node=>node.tag==='script'));
   }
-  assert.equal(count,144);
+  assert.equal(count,240);
 });
 test('unexpected archive footer markup is rejected',()=>{
   assert.throws(()=>archiveMarkup({route:'unknown.html',contentHtml:'<main></main>',afterFooterHtml:'<div>unknown</div>'}),/Unexpected archive footer/);

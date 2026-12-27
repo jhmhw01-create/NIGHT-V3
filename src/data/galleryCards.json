@@ -438,5 +438,13 @@
     "attributesHtml": " class=\"gallery-archive-entry\" id=\"code-night-behind\"",
     "bodyTemplateHtml": "<img src=\"assets/images/code-night/behind-08.webp\" alt=\"촬영을 마치고 서로 어깨를 감싸며 포즈를 취한 다섯 멤버\" width=\"1536\" height=\"1024\" loading=\"lazy\"><div><span>BEHIND THE SCENES · 8 CUTS</span><h2>{{title}}</h2><p>서류철 속 점심 메뉴부터 태블릿 속 치킨과 피자까지. 네 챕터의 촬영 현장을 여덟 장의 사진으로 만나보세요.</p><a href=\"code-night-behind.html\">비하인드 보기 ↗</a></div>",
     "href": "code-night-behind.html"
+  },
+  {
+    "id": "gallery-eternal-night",
+    "category": "stage",
+    "title": "NIGHT 5TH CONCERT 《永夜》 ETERNAL NIGHT",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<a href=\"eternal-night-2031.html#live-photos\" aria-label=\"영야 공연 사진 96컷 보기\"><img src=\"assets/images/eternal-night/live-06.webp\" alt=\"고척스카이돔 《永夜》 오프닝\" loading=\"lazy\" style=\"object-fit:contain\"></a><div><span>2031.12.13–12.14 · LIVE PHOTOS</span><h2>{{title}}</h2><p>11시 15분에 멈춘 천문시계 아래, NIGHT와 LUNA가 함께한 영원한 밤.</p><a href=\"eternal-night-2031.html#live-photos\">VIEW 96 PHOTOS ↗</a></div>",
+    "href": "eternal-night-2031.html#live-photos"
   }
 ]

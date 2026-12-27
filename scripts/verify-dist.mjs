@@ -96,3 +96,8 @@ for (const route of reactRoutes) {
 
 console.log(`Production artifact verified: ${reactRoutes.length} canonical routes, ${legacyRedirects.length} redirect, ${imageCount} rendered images.`);
 console.log(`Sitemap entries: ${sitemapRoutes.length}; large image pages checked: ${largeGalleryCount}.`);
+
+if(process.env.GITHUB_ACTIONS==='true' && process.platform==='linux'){
+  const {execFileSync}=await import('node:child_process');
+  execFileSync(process.execPath,['scripts/check-home-browser.mjs','concert'],{cwd:root,stdio:'inherit'});
+}

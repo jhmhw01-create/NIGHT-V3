@@ -107,9 +107,9 @@ test('PHANTOM keeps its canonical link correction without mutating authored data
   assert.deepEqual(phantom, original);
 });
 
-test('all 111 search records preserve IDs and order with MIRROR in music', async () => {
+test('all 112 search records preserve IDs and order with MIRROR in music', async () => {
   const catalog = await buildSourceSearchCatalog();
-  assert.equal(catalog.records.length, 111);
+  assert.equal(catalog.records.length, 112);
   const entries = [...baseline.catalogEntries];
   const index = entries.findIndex(entry => entry.id === 'era-archive');
   assert.ok(index > 0);
@@ -118,11 +118,18 @@ test('all 111 search records preserve IDs and order with MIRROR in music', async
   entries.splice(entries.findIndex(entry=>entry.id==='wolhaya')+1,0,{id:'wolhaya-behind',href:'wolhaya-behind.html'});
   entries.splice(entries.findIndex(entry=>entry.id==='wolhaya-behind')+1,0,{id:'code-night',href:'code-night.html'},{id:'code-night-behind',href:'code-night-behind.html'});
   entries.splice(entries.findIndex(entry=>entry.id==='luna8')+1,0,{id:'luna9',href:'luna9.html'});
+  entries.splice(entries.findIndex(entry=>entry.id==='beyond-night-2028')+1,0,{id:'eternal-night-2031',href:'eternal-night-2031.html'});
   assert.deepEqual(catalog.records.map(({id, href}) => ({id, href})), entries);
   // Source fixtures contain unresolved slot tokens in searchText. Freeze stable
   // search metadata here; compare complete production catalogs in clean builds.
   const metadata = catalog.records.map(({id, href, title, category, keywords, image}) => ({id, href, title, category, keywords, image}));
   assert.deepEqual(metadata.splice(index, 1), [{"id":"fever-2031","href":"fever-2031.html","title":"FEVER — NIGHT","category":"music","keywords":"FEVER — NIGHT FEVER 피버 Bad Manners 배드 매너스 HOTEL FEVER 2031 HIGH CLASS HIGH FEVER HANGOVER","image":"assets/images/fever/008.webp"}]);
+  const eternal=metadata.findIndex(item=>item.id==='eternal-night-2031');
+  assert.deepEqual(metadata.splice(eternal,1),[{id:'eternal-night-2031',href:'eternal-night-2031.html',title:'2031 NIGHT 5TH CONCERT 《永夜》 ETERNAL NIGHT',category:'stage',keywords:'2031 NIGHT 5TH CONCERT 《永夜》 ETERNAL NIGHT 영야 고척스카이돔 5TH CONCERT ANGELO 안젤로 공범 열두 번째 종',image:'assets/images/eternal-night/poster-01.webp'}]);
+  const concert=metadata.find(item=>item.id==='concert-archive');
+  assert.equal(concert.image,'assets/images/eternal-night/poster-01.webp');
+  // Compare all other fields against the original archive thumbnail baseline.
+  concert.image='assets/images/visual-archive/concert-01.webp';
   const book=metadata.findIndex(record=>record.id==='wolhaya');
   assert.deepEqual(metadata.splice(book,1),[{id:'wolhaya',href:'wolhaya.html',title:'月下夜 · 월하야 — NIGHT',category:'visual',keywords:'月下夜 · 월하야 — NIGHT WOLHAYA 월하야 月下夜 한복 화보 포토북 HANBOK PHOTO BOOK 월광 月光 화영 花影 풍류 風流 야연 夜宴 에필로그',image:'assets/images/wolhaya/01.webp'}]);
   assert.deepEqual(metadata.splice(book,1),[{id:'wolhaya-behind',href:'wolhaya-behind.html',title:'月下夜 · 월하야 비하인드 — NIGHT',category:'visual',keywords:'月下夜 · 월하야 비하인드 — NIGHT 월하야 화보 비하인드 한복 촬영 현장 WOLHAYA BEHIND THE SCENES 도하 우현 지우 이환 태훈 DOHA WOOHYUN JIWOO IHWAN TAEHOON',image:'assets/images/wolhaya-behind/01.webp'}]);

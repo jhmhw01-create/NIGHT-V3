@@ -70,3 +70,39 @@ body[data-night-stage-detail].night-house-page .event-action{font-style:italic}
 @media(max-width:1000px){body[data-night-stage-detail] :is(.archive26-grid,.fm-grid,.sg-grid,.fansign-grid){grid-template-columns:repeat(2,minmax(0,1fr))}body[data-night-stage-detail] :is(.archive26-hero,.fm-hero,.fansign-hero){gap:32px}}
 @media(max-width:860px){body[data-night-stage-detail] :is(.archive26-hero,.fm-hero,.fansign-hero,.archive28-hero,.sg-hero){grid-template-columns:1fr;gap:28px}body[data-night-stage-detail] :is(.archive26-hero,.fm-hero,.fansign-hero){padding:48px 20px 40px}body[data-night-stage-detail] :is(.archive26-hero-copy.container,.fm-hero-copy.container,.fansign-hero-copy.container){grid-column:1;grid-row:1}body[data-night-stage-detail] :is(.archive26-hero>img,.fm-hero>.fm-hero-image,.fansign-hero>img){grid-column:1;grid-row:2}body[data-night-stage-detail] :is(.archive28-hero,.sg-hero){padding-top:48px;padding-bottom:40px}body[data-night-stage-detail] .archive26-intro-grid{grid-template-columns:1fr;gap:24px}}
 @media(max-width:600px){body[data-night-stage-detail] :is(.archive26-grid,.fm-grid,.sg-grid,.fansign-grid,.visual-grid){grid-template-columns:1fr;gap:28px}body[data-night-stage-detail] :is(.archive26-chapter,.fm-chapter,.sg-chapter,.fansign-gallery){padding-top:44px;padding-bottom:44px}body[data-night-stage-detail] .archive27-summary{grid-template-columns:1fr}body[data-night-stage-detail].night-house-page .night-house-photo-masonry .gallery-grid{columns:1;column-gap:0}body[data-night-stage-detail].night-house-page .night-house-photo-masonry .gallery-item{margin-bottom:10px}}
+
+/* Eternal Night */
+body.eternal-night[data-night-stage-detail]{background:#09080e;color:#eeedf8;--line:#39354d;--text:#eeedf8;--muted:#c1bed6}
+.en-live{background:radial-gradient(ellipse 65% 560px at 72% 5%,#2b1c4d,transparent);padding:0 max(5vw,calc((100% - 1220px)/2)) 70px;line-height:1.85;word-break:keep-all;overflow-wrap:anywhere}
+.en-live :is(section,header,footer){padding:clamp(32px,6vw,88px) 0;scroll-margin-top:128px;border-bottom:1px solid #39354d}
+.en-live header{display:grid;grid-template-columns:1fr minmax(280px,42%);align-items:center;gap:4vw;text-align:center}
+.en-live header h1{font:400 clamp(68px,11vw,165px)/1.04 Georgia,serif;letter-spacing:.07em;margin:24px 0;color:#eeeafa}
+.en-live header h1 span{display:block;font-size:clamp(18px,2.7vw,42px);letter-spacing:.13em;margin-top:18px}
+.en-live h2{font:400 clamp(26px,4.4vw,68px)/1.12 Georgia,serif;margin:0 0 28px;color:#e1def0}
+.en-live h3{font-size:clamp(20px,3vw,38px);line-height:1.3;margin:6px 0}
+.en-live .en-copy{max-width:780px;line-height:2}
+.en-live p{margin:18px 0;color:#dad8ea}
+.en-live img{display:block;width:100%;height:auto;object-fit:contain}
+.en-live .en-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,24px);margin:18px 0}
+.en-live #md .en-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.en-live figure{margin:0}
+.en-live figcaption,.en-live small,.en-live li>span,.en-live footer a{display:block;letter-spacing:.09em;font-size:12px;color:#c8b7fe;line-height:1.65}
+.en-live figcaption{padding:12px 0}
+.en-live ol{list-style:none;padding:0;margin:0 0 40px}
+.en-live li{display:flex;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid #39354d}
+.en-live li>span{min-width:42px;white-space:nowrap}
+.en-live li>div{min-width:0}
+.en-live li strong{font-size:clamp(16px,1.7vw,24px);line-height:1.5}
+.en-live li.en-act{padding:40px 0 16px;color:#d5caed}
+.en-live details{border-top:1px solid #39354d}
+.en-live summary{cursor:pointer;list-style:none;padding:21px 0;font-size:clamp(15px,1.6vw,21px);display:flex;align-items:center;gap:1em}
+.en-live summary small{margin-left:auto;white-space:nowrap}
+.en-live summary::after{content:'+';color:#c8b7fe}
+.en-live details[open]>summary::after{content:'−'}
+body.eternal-night .en-live button.en-shot{position:relative;display:block;width:100%;border:0;background:#100f17;cursor:zoom-in;padding:0;margin:0;aspect-ratio:3/2}
+body.eternal-night .en-live button.en-shot img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+body.eternal-night .en-live button.en-shot span{position:absolute;z-index:1;bottom:5px;right:5px;padding:1px 8px;background:#090714de;color:white;font-size:12px}
+.en-live :focus-visible{outline:2px solid #d0beff;outline-offset:3px}
+.en-live footer{text-align:center}
+.en-live footer p{font:400 clamp(22px,4vw,56px)/1.4 Georgia,serif}
+@media(max-width:720px){.en-live header,.en-live #md .en-grid{grid-template-columns:1fr}.en-live .en-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.en-live summary{gap:8px}.en-live li{gap:5px}.en-live li>span{min-width:36px}}

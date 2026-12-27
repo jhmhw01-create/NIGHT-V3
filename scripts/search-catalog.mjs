@@ -11,6 +11,7 @@ export const searchLabels={
 };
 
 const routeKeywords={
+  'eternal-night-2031.html':'영야 고척스카이돔 5TH CONCERT ANGELO 안젤로 공범 열두 번째 종',
   'code-night-behind.html':'코드 나이트 코드나이트 CODE NIGHT 밀리터리 제복 화보 HONOR OPERATION OFF DUTY VICTORY 도하 우현 지우 이환 태훈 DOHA WOOHYUN JIWOO IHWAN TAEHOON 비하인드 촬영 현장 BEHIND THE SCENES MISSION COMPLETE',
   'code-night.html':'코드 나이트 코드나이트 CODE NIGHT 밀리터리 제복 화보 HONOR OPERATION OFF DUTY VICTORY 도하 우현 지우 이환 태훈 DOHA WOOHYUN JIWOO IHWAN TAEHOON 포토북 FIVE MEN ONE MISSION',
   'wolhaya-behind.html':'월하야 화보 비하인드 한복 촬영 현장 WOLHAYA BEHIND THE SCENES 도하 우현 지우 이환 태훈 DOHA WOOHYUN JIWOO IHWAN TAEHOON',
