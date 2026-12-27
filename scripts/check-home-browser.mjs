@@ -35,6 +35,18 @@ try {
       await until(async()=> (await fetch(origin+'/eternal-night-2031.html')).ok,'local preview');
       for(const width of [390,1440]){
         await cdp('Emulation.setDeviceMetricsOverride',{width,height:920,deviceScaleFactor:1,mobile:width<500});
+        await navigate('/concert-archive.html');
+        assert.equal(await evalPage('document.querySelectorAll("#domestic-concerts figure").length'),4);
+        assert.equal(await evalPage('document.querySelectorAll("#overseas-tours figure").length'),4);
+        for(const path of ['dream-night-2027.html','beyond-night-2028.html']){
+          const selector='#domestic-concerts a[href="'+path+'"]';
+          await evalPage('document.querySelector('+JSON.stringify(selector)+').scrollIntoView()');
+          await until(()=>evalPage('document.querySelector('+JSON.stringify(selector+' img')+').naturalWidth>0'),path+' poster');
+          await click(selector);
+          await until(()=>evalPage('location.pathname==="/'+path+'" && document.readyState==="complete" && !!document.querySelector("main h1")'),path);
+          await navigate('/concert-archive.html');
+        }
+        console.log('Domestic concerts 3 and 4 verified at '+width+'px');
         await navigate('/eternal-night-2031.html');
         await until(()=>evalPage('document.querySelector(".en-live header img").naturalWidth>0'),'poster');
         assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth+1 && document.querySelector(".en-live header img").getBoundingClientRect().right<=innerWidth+1'),true,'poster or setlist overflow at '+width);
