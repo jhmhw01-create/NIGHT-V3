@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 2,
+  "root": "public",
+  "summary": {
+    "files": 2950,
+    "bytes": 440146096,
+    "sha256": "9dfda45168db75eed7900ca23cdb2e9b4030a5858fa544bac6734afd366d1213",
+    "extensions": {
+      ".mp3": 19,
+      ".webp": 2916,
+      ".png": 15
+    }
+  },
+  "partitions": [
+    {
+      "files": 2624,
+      "bytes": 336251339,
+      "sha256": "7819bb94fbc09d709489082443e6ad5f40fb5d4faf84c6bebf62eef6ba42f7c7",
+      "extensions": {
+        ".mp3": 13,
+        ".webp": 2611
+      }
+    },
+    {
+      "files": 158,
+      "bytes": 29040232,
+      "sha256": "b74f2f1b3911ceb93714f0c2b9dbdbe219132253a8dbea9b9a15cb9b15254bc0",
+      "extensions": {
+        ".webp": 158
+      }
+    },
+    {
+      "files": 6,
+      "bytes": 30926867,
+      "sha256": "5ba923a0dff763426525561cac5ec497dd1cf91392e740b456c9c6c5932a6d3f",
+      "extensions": {
+        ".mp3": 6
+      }
+    },
+    {
+      "files": 73,
+      "bytes": 25623320,
+      "sha256": "27eb008a727b07552b2cafcdeaeee55e2067f30d0eef9cda61e62a4050cf1315",
+      "extensions": {
+        ".webp": 73
+      }
+    },
+    {
+      "files": 42,
+      "bytes": 11256026,
+      "sha256": "5542f0e15216738f319a4fb74ab403bb1e1bfd96c4053ff391ee009a2794388e",
+      "extensions": {
+        ".webp": 42
+      }
+    },
+    {
+      "files": 34,
+      "bytes": 6043795,
+      "sha256": "23992294b7b09ccf721201b5708f50d6e288d38c9df8503a76a551532ee1faf9",
+      "extensions": {
+        ".webp": 32,
+        ".png": 2
+      }
+    },
+    {
+      "files": 3,
+      "bytes": 931594,
+      "sha256": "7638c6b347b2c10e4ecf583ca614a98b7a41cb2541c99c3bb2cbb66b4bda77c7",
+      "extensions": {
+        ".png": 3
+      }
+    },
+    {
+      "files": 10,
+      "bytes": 72923,
+      "sha256": "50016dacc7db0f80d8f840ba4df69197243a68c330eaa24b77b48d3693220d4e",
+      "extensions": {
+        ".png": 10
+      }
+    }
+  ]
+}

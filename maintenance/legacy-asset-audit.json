@@ -1,0 +1,1526 @@
+{
+  "schemaVersion": 1,
+  "summary": {
+    "assets": 58,
+    "css": 56,
+    "js": 2,
+    "runtime": 56,
+    "buildInput": 2,
+    "unresolved": 0
+  },
+  "groups": {
+    "runtime": [
+      "assets/css/after-hours-photobook.css",
+      "assets/css/album-detail-fashion.css",
+      "assets/css/archive-2026.css",
+      "assets/css/archive-2027.css",
+      "assets/css/archive-2028.css",
+      "assets/css/archive-explorer.css",
+      "assets/css/archive-fashion.css",
+      "assets/css/archive-new.css",
+      "assets/css/awards.css",
+      "assets/css/contents-categories.css",
+      "assets/css/contents-fashion.css",
+      "assets/css/contents-text.css",
+      "assets/css/contents.css",
+      "assets/css/detail-navigation.css",
+      "assets/css/discography-fashion.css",
+      "assets/css/discography-text.css",
+      "assets/css/discovery-guide.css",
+      "assets/css/era-archive.css",
+      "assets/css/fanclub-archive.css",
+      "assets/css/fanclub-detail-fashion.css",
+      "assets/css/fanclub-fashion.css",
+      "assets/css/fansign.css",
+      "assets/css/final-additions.css",
+      "assets/css/five-voices.css",
+      "assets/css/gallery-fashion.css",
+      "assets/css/gallery-organized.css",
+      "assets/css/halloween-2026.css",
+      "assets/css/history-fashion.css",
+      "assets/css/home-cleanup.css",
+      "assets/css/home-fashion.css",
+      "assets/css/hub-sync.css",
+      "assets/css/ihwan-musical.css",
+      "assets/css/jiwoo-acting.css",
+      "assets/css/listen-fashion.css",
+      "assets/css/luna4.css",
+      "assets/css/mariners-event.css",
+      "assets/css/member-content.css",
+      "assets/css/member-physical-profile.css",
+      "assets/css/night-collections.css",
+      "assets/css/night-off-summer.css",
+      "assets/css/notice-archive.css",
+      "assets/css/notice-fashion.css",
+      "assets/css/out-of-frame.css",
+      "assets/css/paradox.css",
+      "assets/css/press.css",
+      "assets/css/readability.css",
+      "assets/css/site-stability.css",
+      "assets/css/stage-detail-fashion.css",
+      "assets/css/store-fashion.css",
+      "assets/css/style.css",
+      "assets/css/subpage-fashion.css",
+      "assets/css/taehoon-camera.css",
+      "assets/css/visual-archive.css",
+      "assets/css/vlog.css",
+      "assets/css/wolhaya.css",
+      "assets/css/woohyun-night-off.css"
+    ],
+    "buildInput": [
+      "assets/js/md-store.js",
+      "assets/js/night-collections-data.js"
+    ],
+    "unresolved": []
+  },
+  "records": [
+    {
+      "path": "assets/css/after-hours-photobook.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "after-hours-photobook.html"
+      ],
+      "buildReferences": [
+        "src/pages/after-hours-photobook.json"
+      ]
+    },
+    {
+      "path": "assets/css/album-detail-fashion.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "after-hours.html",
+        "complete-2027.html",
+        "era-archive.html",
+        "fever-2031.html",
+        "infinity-2027.html",
+        "nightmare-2029.html",
+        "paradox-2029.html",
+        "persona-2028.html",
+        "phantom-2026.html",
+        "return-2030.html",
+        "sensational-2027.html",
+        "so-good-2028.html",
+        "sometime.html",
+        "wings-2028.html"
+      ],
+      "buildReferences": [
+        "scripts/build-react.mjs"
+      ]
+    },
+    {
+      "path": "assets/css/archive-2026.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "after-hours.html",
+        "beyond-night-2028.html",
+        "birthday-cafes-2026-2027.html",
+        "complete-2027.html",
+        "dream-night-2027.html",
+        "fifth-anniversary-2027.html",
+        "infinity-2027.html",
+        "night-off-summer.html",
+        "observation-2027.html",
+        "paradox-2029.html",
+        "persona-2028.html",
+        "phantom-2026.html",
+        "sensational-2027.html",
+        "wings-2028.html",
+        "year-end-awards-2026.html"
+      ],
+      "buildReferences": [
+        "src/pages/after-hours.json",
+        "src/pages/beyond-night-2028.json",
+        "src/pages/birthday-cafes-2026-2027.json",
+        "src/pages/complete-2027.json",
+        "src/pages/dream-night-2027.json",
+        "src/pages/fifth-anniversary-2027.json",
+        "src/pages/infinity-2027.json",
+        "src/pages/night-off-summer.json",
+        "src/pages/observation-2027.json",
+        "src/pages/paradox-2029.json",
+        "src/pages/persona-2028.json",
+        "src/pages/phantom-2026.json",
+        "src/pages/sensational-2027.json",
+        "src/pages/wings-2028.json",
+        "src/pages/year-end-awards-2026.json"
+      ]
+    },
+    {
+      "path": "assets/css/archive-2027.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "birthday-cafes-2026-2027.html",
+        "complete-2027.html",
+        "dream-night-2027.html",
+        "fifth-anniversary-2027.html",
+        "infinity-2027.html",
+        "night-off-summer.html",
+        "observation-2027.html",
+        "phantom-2026.html",
+        "sensational-2027.html"
+      ],
+      "buildReferences": [
+        "src/pages/birthday-cafes-2026-2027.json",
+        "src/pages/complete-2027.json",
+        "src/pages/dream-night-2027.json",
+        "src/pages/fifth-anniversary-2027.json",
+        "src/pages/infinity-2027.json",
+        "src/pages/night-off-summer.json",
+        "src/pages/observation-2027.json",
+        "src/pages/phantom-2026.json",
+        "src/pages/sensational-2027.json"
+      ]
+    },
+    {
+      "path": "assets/css/archive-2028.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "beyond-night-2028.html",
+        "persona-2028.html",
+        "wings-2028.html"
+      ],
+      "buildReferences": [
+        "src/pages/beyond-night-2028.json",
+        "src/pages/persona-2028.json",
+        "src/pages/wings-2028.json"
+      ]
+    },
+    {
+      "path": "assets/css/archive-explorer.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "archive.html"
+      ],
+      "buildReferences": [
+        "src/pages/archive.json"
+      ]
+    },
+    {
+      "path": "assets/css/archive-fashion.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "archive.html"
+      ],
+      "buildReferences": [
+        "scripts/build-react.mjs"
+      ]
+    },
+    {
+      "path": "assets/css/archive-new.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "after-hours-photobook.html",
+        "doha-taehoon-mariners-2030.html",
+        "fashion-week-2030.html",
+        "halloween-2026.html",
+        "ihwan-graduation.html",
+        "ihwan-mariners-2030.html",
+        "jiwoo-woohyun-mariners-2030.html",
+        "luna5.html",
+        "luna6.html",
+        "luna7.html",
+        "luna8.html",
+        "luna9.html",
+        "luxury-brand-ambassador-2030.html",
+        "member-fragrance-match.html",
+        "night-files.html",
+        "night-selfie-archive.html",
+        "nightmare-2029.html",
+        "nights-closet.html",
+        "taehoon-todays-scenery.html"
+      ],
+      "buildReferences": [
+        "src/pages/after-hours-photobook.json",
+        "src/pages/doha-taehoon-mariners-2030.json",
+        "src/pages/fashion-week-2030.json",
+        "src/pages/halloween-2026.json",
+        "src/pages/ihwan-graduation.json",
+        "src/pages/ihwan-mariners-2030.json",
+        "src/pages/jiwoo-woohyun-mariners-2030.json",
+        "src/pages/luna5.json",
+        "src/pages/luna6.json",
+        "src/pages/luna7.json",
+        "src/pages/luna8.json",
+        "src/pages/luna9.json",
+        "src/pages/luxury-brand-ambassador-2030.json",
+        "src/pages/member-fragrance-match.json",
+        "src/pages/night-files.json",
+        "src/pages/night-selfie-archive.json",
+        "src/pages/nightmare-2029.json",
+        "src/pages/nights-closet.json",
+        "src/pages/taehoon-todays-scenery.json"
+      ]
+    },
+    {
+      "path": "assets/css/awards.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "awards.html"
+      ],
+      "buildReferences": [
+        "src/pages/awards.json"
+      ]
+    },
+    {
+      "path": "assets/css/contents-categories.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "contents.html"
+      ],
+      "buildReferences": [
+        "src/pages/contents.json"
+      ]
+    },
+    {
+      "path": "assets/css/contents-fashion.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "contents.html"
+      ],
+      "buildReferences": [
+        "scripts/build-react.mjs"
+      ]
+    },
+    {
+      "path": "assets/css/contents-text.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "contents.html"
+      ],
+      "buildReferences": [
+        "src/pages/contents.json"
+      ]
+    },
+    {
+      "path": "assets/css/contents.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "contents.html"
+      ],
+      "buildReferences": [
+        "src/pages/contents.json"
+      ]
+    },
+    {
+      "path": "assets/css/detail-navigation.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "about-night.html",
+        "after-hours-photobook.html",
+        "after-hours.html",
+        "archive.html",
+        "awards.html",
+        "behind.html",
+        "beyond-night-2028.html",
+        "birthday-cafes-2026-2027.html",
+        "coachella-2029.html",
+        "code-night-behind.html",
+        "code-night.html",
+        "complete-2027.html",
+        "concert-archive.html",
+        "contents.html",
+        "daesang-moments.html",
+        "debut-archive.html",
+        "discography.html",
+        "documentary-2029.html",
+        "doha-play-on.html",
+        "doha-taehoon-mariners-2030.html",
+        "dream-night-2027.html",
+        "era-archive.html",
+        "fanclub.html",
+        "fanmeeting.html",
+        "fansign-20260919.html",
+        "fashion-week-2030.html",
+        "fever-2031.html",
+        "fifth-anniversary-2027.html",
+        "five-voices.html",
+        "gallery.html",
+        "global-special-music-show.html",
+        "halloween-2026.html",
+        "history.html",
+        "if-night.html",
+        "ihwan-graduation.html",
+        "ihwan-mariners-2030.html",
+        "ihwan-musical.html",
+        "index.html",
+        "infinity-2027.html",
+        "jiwoo-acting.html",
+        "jiwoo-woohyun-mariners-2030.html",
+        "listen.html",
+        "luna4.html",
+        "luna5.html",
+        "luna6.html",
+        "luna7.html",
+        "luna8.html",
+        "luna9.html",
+        "luxury-brand-ambassador-2030.html",
+        "member-doha.html",
+        "member-fragrance-match.html",
+        "member-ihwan.html",
+        "member-jiwoo.html",
+        "member-taehoon.html",
+        "member-woohyun.html",
+        "mirror-2024.html",
+        "moonlight-club-2029.html",
+        "moonlight-club-md-2029.html",
+        "night-files.html",
+        "night-in-the-house-2030.html",
+        "night-off-summer.html",
+        "night-originals.html",
+        "night-selfie-archive.html",
+        "nightmare-2029.html",
+        "nights-closet.html",
+        "notice.html",
+        "observation-2027.html",
+        "out-of-frame.html",
+        "paradox-2029.html",
+        "persona-2028.html",
+        "phantom-2026.html",
+        "press.html",
+        "return-2030.html",
+        "season-greetings-2027.html",
+        "season-greetings-2028.html",
+        "season-greetings-2029.html",
+        "sensational-2027.html",
+        "so-good-2028.html",
+        "social-archive.html",
+        "sometime.html",
+        "special-mc.html",
+        "store.html",
+        "taehoon-camera-on-off.html",
+        "taehoon-todays-scenery.html",
+        "travel.html",
+        "vlog.html",
+        "wings-2028.html",
+        "with-luna.html",
+        "wolhaya-behind.html",
+        "wolhaya.html",
+        "woohyun-jiwoo-unit-2024.html",
+        "woohyun-night-off.html",
+        "year-end-awards-2026.html"
+      ],
+      "buildReferences": [
+        "scripts/build-react.mjs"
+      ]
+    },
+    {
+      "path": "assets/css/discography-fashion.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "discography.html"
+      ],
+      "buildReferences": [
+        "scripts/build-react.mjs"
+      ]
+    },
+    {
+      "path": "assets/css/discography-text.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "discography.html"
+      ],
+      "buildReferences": [
+        "src/pages/discography.json"
+      ]
+    },
+    {
+      "path": "assets/css/discovery-guide.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "about-night.html",
+        "after-hours-photobook.html",
+        "after-hours.html",
+        "archive.html",
+        "awards.html",
+        "behind.html",
+        "beyond-night-2028.html",
+        "birthday-cafes-2026-2027.html",
+        "coachella-2029.html",
+        "code-night-behind.html",
+        "code-night.html",
+        "complete-2027.html",
+        "concert-archive.html",
+        "contents.html",
+        "daesang-moments.html",
+        "debut-archive.html",
+        "discography.html",
+        "documentary-2029.html",
+        "doha-play-on.html",
+        "doha-taehoon-mariners-2030.html",
+        "dream-night-2027.html",
+        "era-archive.html",
+        "fanclub.html",
+        "fanmeeting.html",
+        "fansign-20260919.html",
+        "fashion-week-2030.html",
+        "fever-2031.html",
+        "fifth-anniversary-2027.html",
+        "five-voices.html",
+        "gallery.html",
+        "global-special-music-show.html",
+        "halloween-2026.html",
+        "history.html",
+        "if-night.html",
+        "ihwan-graduation.html",
+        "ihwan-mariners-2030.html",
+        "ihwan-musical.html",
+        "index.html",
+        "infinity-2027.html",
+        "jiwoo-acting.html",
+        "jiwoo-woohyun-mariners-2030.html",
+        "listen.html",
+        "luna4.html",
+        "luna5.html",
+        "luna6.html",
+        "luna7.html",
+        "luna8.html",
+        "luna9.html",
+        "luxury-brand-ambassador-2030.html",
+        "member-doha.html",
+        "member-fragrance-match.html",
+        "member-ihwan.html",
+        "member-jiwoo.html",
+        "member-taehoon.html",
+        "member-woohyun.html",
+        "mirror-2024.html",
+        "moonlight-club-2029.html",
+        "moonlight-club-md-2029.html",
+        "night-files.html",
+        "night-in-the-house-2030.html",
+        "night-off-summer.html",
+        "night-originals.html",
+        "night-selfie-archive.html",
+        "nightmare-2029.html",
+        "nights-closet.html",
+        "notice.html",
+        "observation-2027.html",
+        "out-of-frame.html",
+        "paradox-2029.html",
+        "persona-2028.html",
+        "phantom-2026.html",
+        "press.html",
+        "return-2030.html",
+        "season-greetings-2027.html",
+        "season-greetings-2028.html",
+        "season-greetings-2029.html",
+        "sensational-2027.html",
+        "so-good-2028.html",
+        "social-archive.html",
+        "sometime.html",
+        "special-mc.html",
+        "store.html",
+        "taehoon-camera-on-off.html",
+        "taehoon-todays-scenery.html",
+        "travel.html",
+        "vlog.html",
+        "wings-2028.html",
+        "with-luna.html",
+        "wolhaya-behind.html",
+        "wolhaya.html",
+        "woohyun-jiwoo-unit-2024.html",
+        "woohyun-night-off.html",
+        "year-end-awards-2026.html"
+      ],
+      "buildReferences": [
+        "scripts/build-react.mjs"
+      ]
+    },
+    {
+      "path": "assets/css/era-archive.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "era-archive.html"
+      ],
+      "buildReferences": [
+        "src/pages/era-archive.json"
+      ]
+    },
+    {
+      "path": "assets/css/fanclub-archive.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "fanclub.html"
+      ],
+      "buildReferences": [
+        "src/pages/fanclub.json"
+      ]
+    },
+    {
+      "path": "assets/css/fanclub-detail-fashion.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "luna4.html",
+        "luna5.html",
+        "luna6.html",
+        "luna7.html",
+        "luna8.html",
+        "luna9.html",
+        "season-greetings-2027.html",
+        "season-greetings-2028.html",
+        "season-greetings-2029.html"
+      ],
+      "buildReferences": [
+        "scripts/build-react.mjs"
+      ]
+    },
+    {
+      "path": "assets/css/fanclub-fashion.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "fanclub.html"
+      ],
+      "buildReferences": [
+        "scripts/build-react.mjs"
+      ]
+    },
+    {
+      "path": "assets/css/fansign.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "doha-play-on.html",
+        "fansign-20260919.html",
+        "taehoon-camera-on-off.html"
+      ],
+      "buildReferences": [
+        "src/pages/doha-play-on.json",
+        "src/pages/fansign-20260919.json",
+        "src/pages/taehoon-camera-on-off.json"
+      ]
+    },
+    {
+      "path": "assets/css/final-additions.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "daesang-moments.html",
+        "season-greetings-2027.html",
+        "season-greetings-2028.html",
+        "season-greetings-2029.html",
+        "social-archive.html",
+        "special-mc.html"
+      ],
+      "buildReferences": [
+        "src/pages/daesang-moments.json",
+        "src/pages/season-greetings-2027.json",
+        "src/pages/season-greetings-2028.json",
+        "src/pages/season-greetings-2029.json",
+        "src/pages/social-archive.json",
+        "src/pages/special-mc.json"
+      ]
+    },
+    {
+      "path": "assets/css/five-voices.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "five-voices.html"
+      ],
+      "buildReferences": [
+        "src/pages/five-voices.json"
+      ]
+    },
+    {
+      "path": "assets/css/gallery-fashion.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "gallery.html"
+      ],
+      "buildReferences": [
+        "scripts/build-react.mjs"
+      ]
+    },
+    {
+      "path": "assets/css/gallery-organized.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "gallery.html"
+      ],
+      "buildReferences": [
+        "src/pages/gallery.json"
+      ]
+    },
+    {
+      "path": "assets/css/halloween-2026.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "halloween-2026.html"
+      ],
+      "buildReferences": [
+        "src/pages/halloween-2026.json"
+      ]
+    },
+    {
+      "path": "assets/css/history-fashion.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "history.html"
+      ],
+      "buildReferences": [
+        "scripts/build-react.mjs"
+      ]
+    },
+    {
+      "path": "assets/css/home-cleanup.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "index.html"
+      ],
+      "buildReferences": [
+        "src/pages/index.json"
+      ]
+    },
+    {
+      "path": "assets/css/home-fashion.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "index.html"
+      ],
+      "buildReferences": [
+        "scripts/build-react.mjs"
+      ]
+    },
+    {
+      "path": "assets/css/hub-sync.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "fanmeeting.html",
+        "member-doha.html",
+        "member-fragrance-match.html",
+        "member-ihwan.html",
+        "member-jiwoo.html",
+        "member-taehoon.html",
+        "member-woohyun.html"
+      ],
+      "buildReferences": [
+        "scripts/hub-sync.mjs"
+      ]
+    },
+    {
+      "path": "assets/css/ihwan-musical.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "ihwan-musical.html"
+      ],
+      "buildReferences": [
+        "scripts/build-react.mjs"
+      ]
+    },
+    {
+      "path": "assets/css/jiwoo-acting.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "jiwoo-acting.html"
+      ],
+      "buildReferences": [
+        "scripts/build-react.mjs"
+      ]
+    },
+    {
+      "path": "assets/css/listen-fashion.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "listen.html"
+      ],
+      "buildReferences": [
+        "scripts/build-react.mjs"
+      ]
+    },
+    {
+      "path": "assets/css/luna4.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "fanclub.html",
+        "luna4.html"
+      ],
+      "buildReferences": [
+        "src/pages/fanclub.json",
+        "src/pages/luna4.json"
+      ]
+    },
+    {
+      "path": "assets/css/mariners-event.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "doha-taehoon-mariners-2030.html",
+        "ihwan-mariners-2030.html",
+        "jiwoo-woohyun-mariners-2030.html"
+      ],
+      "buildReferences": [
+        "src/pages/doha-taehoon-mariners-2030.json",
+        "src/pages/ihwan-mariners-2030.json",
+        "src/pages/jiwoo-woohyun-mariners-2030.json"
+      ]
+    },
+    {
+      "path": "assets/css/member-content.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "night-files.html",
+        "nights-closet.html"
+      ],
+      "buildReferences": [
+        "src/pages/night-files.json",
+        "src/pages/nights-closet.json"
+      ]
+    },
+    {
+      "path": "assets/css/member-physical-profile.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "member-doha.html",
+        "member-ihwan.html",
+        "member-jiwoo.html",
+        "member-taehoon.html",
+        "member-woohyun.html"
+      ],
+      "buildReferences": [
+        "src/pages/member-doha.json",
+        "src/pages/member-ihwan.json",
+        "src/pages/member-jiwoo.json",
+        "src/pages/member-taehoon.json",
+        "src/pages/member-woohyun.json"
+      ]
+    },
+    {
+      "path": "assets/css/night-collections.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "fanclub.html",
+        "gallery.html",
+        "if-night.html",
+        "night-originals.html",
+        "with-luna.html"
+      ],
+      "buildReferences": [
+        "src/pages/fanclub.json",
+        "src/pages/gallery.json",
+        "src/pages/if-night.json",
+        "src/pages/night-originals.json",
+        "src/pages/with-luna.json"
+      ]
+    },
+    {
+      "path": "assets/css/night-off-summer.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "night-off-summer.html"
+      ],
+      "buildReferences": [
+        "src/pages/night-off-summer.json"
+      ]
+    },
+    {
+      "path": "assets/css/notice-archive.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "notice.html"
+      ],
+      "buildReferences": [
+        "src/pages/notice.json"
+      ]
+    },
+    {
+      "path": "assets/css/notice-fashion.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "notice.html"
+      ],
+      "buildReferences": [
+        "scripts/build-react.mjs"
+      ]
+    },
+    {
+      "path": "assets/css/out-of-frame.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "out-of-frame.html"
+      ],
+      "buildReferences": [
+        "src/pages/out-of-frame.json"
+      ]
+    },
+    {
+      "path": "assets/css/paradox.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "paradox-2029.html"
+      ],
+      "buildReferences": [
+        "src/pages/paradox-2029.json"
+      ]
+    },
+    {
+      "path": "assets/css/press.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "press.html"
+      ],
+      "buildReferences": [
+        "src/pages/press.json"
+      ]
+    },
+    {
+      "path": "assets/css/readability.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "about-night.html",
+        "after-hours-photobook.html",
+        "after-hours.html",
+        "archive.html",
+        "awards.html",
+        "behind.html",
+        "beyond-night-2028.html",
+        "birthday-cafes-2026-2027.html",
+        "coachella-2029.html",
+        "code-night-behind.html",
+        "code-night.html",
+        "complete-2027.html",
+        "concert-archive.html",
+        "contents.html",
+        "daesang-moments.html",
+        "debut-archive.html",
+        "discography.html",
+        "documentary-2029.html",
+        "doha-play-on.html",
+        "doha-taehoon-mariners-2030.html",
+        "dream-night-2027.html",
+        "era-archive.html",
+        "fanclub.html",
+        "fanmeeting.html",
+        "fansign-20260919.html",
+        "fashion-week-2030.html",
+        "fever-2031.html",
+        "fifth-anniversary-2027.html",
+        "five-voices.html",
+        "gallery.html",
+        "global-special-music-show.html",
+        "halloween-2026.html",
+        "history.html",
+        "if-night.html",
+        "ihwan-graduation.html",
+        "ihwan-mariners-2030.html",
+        "ihwan-musical.html",
+        "index.html",
+        "infinity-2027.html",
+        "jiwoo-acting.html",
+        "jiwoo-woohyun-mariners-2030.html",
+        "listen.html",
+        "luna4.html",
+        "luna5.html",
+        "luna6.html",
+        "luna7.html",
+        "luna8.html",
+        "luna9.html",
+        "luxury-brand-ambassador-2030.html",
+        "member-doha.html",
+        "member-fragrance-match.html",
+        "member-ihwan.html",
+        "member-jiwoo.html",
+        "member-taehoon.html",
+        "member-woohyun.html",
+        "mirror-2024.html",
+        "moonlight-club-2029.html",
+        "moonlight-club-md-2029.html",
+        "night-files.html",
+        "night-in-the-house-2030.html",
+        "night-off-summer.html",
+        "night-originals.html",
+        "night-selfie-archive.html",
+        "nightmare-2029.html",
+        "nights-closet.html",
+        "notice.html",
+        "observation-2027.html",
+        "out-of-frame.html",
+        "paradox-2029.html",
+        "persona-2028.html",
+        "phantom-2026.html",
+        "press.html",
+        "return-2030.html",
+        "season-greetings-2027.html",
+        "season-greetings-2028.html",
+        "season-greetings-2029.html",
+        "sensational-2027.html",
+        "so-good-2028.html",
+        "social-archive.html",
+        "sometime.html",
+        "special-mc.html",
+        "store.html",
+        "taehoon-camera-on-off.html",
+        "taehoon-todays-scenery.html",
+        "travel.html",
+        "vlog.html",
+        "wings-2028.html",
+        "with-luna.html",
+        "wolhaya-behind.html",
+        "wolhaya.html",
+        "woohyun-jiwoo-unit-2024.html",
+        "woohyun-night-off.html",
+        "year-end-awards-2026.html"
+      ],
+      "buildReferences": [
+        "scripts/build-react.mjs"
+      ]
+    },
+    {
+      "path": "assets/css/site-stability.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "about-night.html",
+        "after-hours-photobook.html",
+        "after-hours.html",
+        "archive.html",
+        "awards.html",
+        "behind.html",
+        "beyond-night-2028.html",
+        "birthday-cafes-2026-2027.html",
+        "coachella-2029.html",
+        "code-night-behind.html",
+        "code-night.html",
+        "complete-2027.html",
+        "concert-archive.html",
+        "contents.html",
+        "daesang-moments.html",
+        "debut-archive.html",
+        "discography.html",
+        "documentary-2029.html",
+        "doha-play-on.html",
+        "doha-taehoon-mariners-2030.html",
+        "dream-night-2027.html",
+        "era-archive.html",
+        "fanclub.html",
+        "fanmeeting.html",
+        "fansign-20260919.html",
+        "fashion-week-2030.html",
+        "fever-2031.html",
+        "fifth-anniversary-2027.html",
+        "five-voices.html",
+        "gallery.html",
+        "global-special-music-show.html",
+        "halloween-2026.html",
+        "history.html",
+        "if-night.html",
+        "ihwan-graduation.html",
+        "ihwan-mariners-2030.html",
+        "ihwan-musical.html",
+        "index.html",
+        "infinity-2027.html",
+        "jiwoo-acting.html",
+        "jiwoo-woohyun-mariners-2030.html",
+        "listen.html",
+        "luna4.html",
+        "luna5.html",
+        "luna6.html",
+        "luna7.html",
+        "luna8.html",
+        "luna9.html",
+        "luxury-brand-ambassador-2030.html",
+        "member-doha.html",
+        "member-fragrance-match.html",
+        "member-ihwan.html",
+        "member-jiwoo.html",
+        "member-taehoon.html",
+        "member-woohyun.html",
+        "mirror-2024.html",
+        "moonlight-club-2029.html",
+        "moonlight-club-md-2029.html",
+        "night-files.html",
+        "night-in-the-house-2030.html",
+        "night-off-summer.html",
+        "night-originals.html",
+        "night-selfie-archive.html",
+        "nightmare-2029.html",
+        "nights-closet.html",
+        "notice.html",
+        "observation-2027.html",
+        "out-of-frame.html",
+        "paradox-2029.html",
+        "persona-2028.html",
+        "phantom-2026.html",
+        "press.html",
+        "return-2030.html",
+        "season-greetings-2027.html",
+        "season-greetings-2028.html",
+        "season-greetings-2029.html",
+        "sensational-2027.html",
+        "so-good-2028.html",
+        "social-archive.html",
+        "sometime.html",
+        "special-mc.html",
+        "store.html",
+        "taehoon-camera-on-off.html",
+        "taehoon-todays-scenery.html",
+        "travel.html",
+        "vlog.html",
+        "wings-2028.html",
+        "with-luna.html",
+        "wolhaya-behind.html",
+        "wolhaya.html",
+        "woohyun-jiwoo-unit-2024.html",
+        "woohyun-night-off.html",
+        "year-end-awards-2026.html"
+      ],
+      "buildReferences": [
+        "scripts/build-react.mjs"
+      ]
+    },
+    {
+      "path": "assets/css/stage-detail-fashion.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "awards.html",
+        "beyond-night-2028.html",
+        "birthday-cafes-2026-2027.html",
+        "coachella-2029.html",
+        "concert-archive.html",
+        "daesang-moments.html",
+        "doha-play-on.html",
+        "doha-taehoon-mariners-2030.html",
+        "dream-night-2027.html",
+        "fanmeeting.html",
+        "fansign-20260919.html",
+        "fifth-anniversary-2027.html",
+        "global-special-music-show.html",
+        "ihwan-mariners-2030.html",
+        "jiwoo-woohyun-mariners-2030.html",
+        "moonlight-club-2029.html",
+        "moonlight-club-md-2029.html",
+        "night-in-the-house-2030.html",
+        "special-mc.html",
+        "woohyun-jiwoo-unit-2024.html",
+        "year-end-awards-2026.html"
+      ],
+      "buildReferences": [
+        "scripts/build-react.mjs"
+      ]
+    },
+    {
+      "path": "assets/css/store-fashion.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "store.html"
+      ],
+      "buildReferences": [
+        "scripts/build-react.mjs"
+      ]
+    },
+    {
+      "path": "assets/css/style.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "about-night.html",
+        "after-hours-photobook.html",
+        "after-hours.html",
+        "archive.html",
+        "awards.html",
+        "behind.html",
+        "beyond-night-2028.html",
+        "birthday-cafes-2026-2027.html",
+        "coachella-2029.html",
+        "code-night-behind.html",
+        "code-night.html",
+        "complete-2027.html",
+        "concert-archive.html",
+        "contents.html",
+        "daesang-moments.html",
+        "debut-archive.html",
+        "discography.html",
+        "documentary-2029.html",
+        "doha-play-on.html",
+        "doha-taehoon-mariners-2030.html",
+        "dream-night-2027.html",
+        "era-archive.html",
+        "fanclub.html",
+        "fanmeeting.html",
+        "fansign-20260919.html",
+        "fashion-week-2030.html",
+        "fever-2031.html",
+        "fifth-anniversary-2027.html",
+        "five-voices.html",
+        "gallery.html",
+        "global-special-music-show.html",
+        "halloween-2026.html",
+        "history.html",
+        "if-night.html",
+        "ihwan-graduation.html",
+        "ihwan-mariners-2030.html",
+        "ihwan-musical.html",
+        "index.html",
+        "infinity-2027.html",
+        "jiwoo-acting.html",
+        "jiwoo-woohyun-mariners-2030.html",
+        "listen.html",
+        "luna4.html",
+        "luna5.html",
+        "luna6.html",
+        "luna7.html",
+        "luna8.html",
+        "luna9.html",
+        "luxury-brand-ambassador-2030.html",
+        "member-doha.html",
+        "member-fragrance-match.html",
+        "member-ihwan.html",
+        "member-jiwoo.html",
+        "member-taehoon.html",
+        "member-woohyun.html",
+        "mirror-2024.html",
+        "moonlight-club-2029.html",
+        "moonlight-club-md-2029.html",
+        "night-files.html",
+        "night-in-the-house-2030.html",
+        "night-off-summer.html",
+        "night-originals.html",
+        "night-selfie-archive.html",
+        "nightmare-2029.html",
+        "nights-closet.html",
+        "notice.html",
+        "observation-2027.html",
+        "out-of-frame.html",
+        "paradox-2029.html",
+        "persona-2028.html",
+        "phantom-2026.html",
+        "press.html",
+        "return-2030.html",
+        "season-greetings-2027.html",
+        "season-greetings-2028.html",
+        "season-greetings-2029.html",
+        "sensational-2027.html",
+        "so-good-2028.html",
+        "social-archive.html",
+        "sometime.html",
+        "special-mc.html",
+        "store.html",
+        "taehoon-camera-on-off.html",
+        "taehoon-todays-scenery.html",
+        "travel.html",
+        "vlog.html",
+        "wings-2028.html",
+        "with-luna.html",
+        "wolhaya-behind.html",
+        "wolhaya.html",
+        "woohyun-jiwoo-unit-2024.html",
+        "woohyun-night-off.html",
+        "year-end-awards-2026.html"
+      ],
+      "buildReferences": [
+        "scripts/build.mjs",
+        "src/pages/about-night.json",
+        "src/pages/after-hours-photobook.json",
+        "src/pages/after-hours.json",
+        "src/pages/archive.json",
+        "src/pages/awards.json",
+        "src/pages/behind.json",
+        "src/pages/beyond-night-2028.json",
+        "src/pages/birthday-cafes-2026-2027.json",
+        "src/pages/coachella-2029.json",
+        "src/pages/code-night-behind.json",
+        "src/pages/code-night.json",
+        "src/pages/complete-2027.json",
+        "src/pages/concert-archive.json",
+        "src/pages/contents.json",
+        "src/pages/daesang-moments.json",
+        "src/pages/debut-archive.json",
+        "src/pages/discography.json",
+        "src/pages/documentary-2029.json",
+        "src/pages/doha-play-on.json",
+        "src/pages/doha-taehoon-mariners-2030.json",
+        "src/pages/dream-night-2027.json",
+        "src/pages/era-archive.json",
+        "src/pages/fanclub.json",
+        "src/pages/fanmeeting.json",
+        "src/pages/fansign-20260919.json",
+        "src/pages/fashion-week-2030.json",
+        "src/pages/fever-2031.json",
+        "src/pages/fifth-anniversary-2027.json",
+        "src/pages/five-voices.json",
+        "src/pages/gallery.json",
+        "src/pages/global-special-music-show.json",
+        "src/pages/halloween-2026.json",
+        "src/pages/history.json",
+        "src/pages/if-night.json",
+        "src/pages/ihwan-graduation.json",
+        "src/pages/ihwan-mariners-2030.json",
+        "src/pages/ihwan-musical.json",
+        "src/pages/index.json",
+        "src/pages/infinity-2027.json",
+        "src/pages/jiwoo-acting.json",
+        "src/pages/jiwoo-woohyun-mariners-2030.json",
+        "src/pages/listen.json",
+        "src/pages/luna4.json",
+        "src/pages/luna5.json",
+        "src/pages/luna6.json",
+        "src/pages/luna7.json",
+        "src/pages/luna8.json",
+        "src/pages/luna9.json",
+        "src/pages/luxury-brand-ambassador-2030.json",
+        "src/pages/member-doha.json",
+        "src/pages/member-fragrance-match.json",
+        "src/pages/member-ihwan.json",
+        "src/pages/member-jiwoo.json",
+        "src/pages/member-taehoon.json",
+        "src/pages/member-woohyun.json",
+        "src/pages/mirror-2024.json",
+        "src/pages/moonlight-club-2029.json",
+        "src/pages/moonlight-club-md-2029.json",
+        "src/pages/night-files.json",
+        "src/pages/night-in-the-house-2030.json",
+        "src/pages/night-off-summer.json",
+        "src/pages/night-originals.json",
+        "src/pages/night-selfie-archive.json",
+        "src/pages/nightmare-2029.json",
+        "src/pages/nights-closet.json",
+        "src/pages/notice.json",
+        "src/pages/observation-2027.json",
+        "src/pages/out-of-frame.json",
+        "src/pages/paradox-2029.json",
+        "src/pages/persona-2028.json",
+        "src/pages/phantom-2026.json",
+        "src/pages/press.json",
+        "src/pages/return-2030.json",
+        "src/pages/season-greetings-2027.json",
+        "src/pages/season-greetings-2028.json",
+        "src/pages/season-greetings-2029.json",
+        "src/pages/sensational-2027.json",
+        "src/pages/so-good-2028.json",
+        "src/pages/social-archive.json",
+        "src/pages/sometime.json",
+        "src/pages/special-mc.json",
+        "src/pages/store.json",
+        "src/pages/taehoon-camera-on-off.json",
+        "src/pages/taehoon-todays-scenery.json",
+        "src/pages/travel.json",
+        "src/pages/vlog.json",
+        "src/pages/wings-2028.json",
+        "src/pages/with-luna.json",
+        "src/pages/wolhaya-behind.json",
+        "src/pages/wolhaya.json",
+        "src/pages/woohyun-jiwoo-unit-2024.json",
+        "src/pages/woohyun-night-off.json",
+        "src/pages/year-end-awards-2026.json"
+      ]
+    },
+    {
+      "path": "assets/css/subpage-fashion.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "about-night.html",
+        "after-hours-photobook.html",
+        "after-hours.html",
+        "awards.html",
+        "behind.html",
+        "beyond-night-2028.html",
+        "birthday-cafes-2026-2027.html",
+        "coachella-2029.html",
+        "code-night-behind.html",
+        "code-night.html",
+        "complete-2027.html",
+        "concert-archive.html",
+        "daesang-moments.html",
+        "debut-archive.html",
+        "documentary-2029.html",
+        "doha-play-on.html",
+        "doha-taehoon-mariners-2030.html",
+        "dream-night-2027.html",
+        "era-archive.html",
+        "fanmeeting.html",
+        "fansign-20260919.html",
+        "fashion-week-2030.html",
+        "fever-2031.html",
+        "fifth-anniversary-2027.html",
+        "five-voices.html",
+        "global-special-music-show.html",
+        "halloween-2026.html",
+        "if-night.html",
+        "ihwan-graduation.html",
+        "ihwan-mariners-2030.html",
+        "ihwan-musical.html",
+        "infinity-2027.html",
+        "jiwoo-acting.html",
+        "jiwoo-woohyun-mariners-2030.html",
+        "luna4.html",
+        "luna5.html",
+        "luna6.html",
+        "luna7.html",
+        "luna8.html",
+        "luna9.html",
+        "luxury-brand-ambassador-2030.html",
+        "member-doha.html",
+        "member-fragrance-match.html",
+        "member-ihwan.html",
+        "member-jiwoo.html",
+        "member-taehoon.html",
+        "member-woohyun.html",
+        "mirror-2024.html",
+        "moonlight-club-2029.html",
+        "moonlight-club-md-2029.html",
+        "night-files.html",
+        "night-in-the-house-2030.html",
+        "night-off-summer.html",
+        "night-originals.html",
+        "night-selfie-archive.html",
+        "nightmare-2029.html",
+        "nights-closet.html",
+        "observation-2027.html",
+        "out-of-frame.html",
+        "paradox-2029.html",
+        "persona-2028.html",
+        "phantom-2026.html",
+        "press.html",
+        "return-2030.html",
+        "season-greetings-2027.html",
+        "season-greetings-2028.html",
+        "season-greetings-2029.html",
+        "sensational-2027.html",
+        "so-good-2028.html",
+        "social-archive.html",
+        "sometime.html",
+        "special-mc.html",
+        "store.html",
+        "taehoon-camera-on-off.html",
+        "taehoon-todays-scenery.html",
+        "travel.html",
+        "vlog.html",
+        "wings-2028.html",
+        "with-luna.html",
+        "wolhaya-behind.html",
+        "wolhaya.html",
+        "woohyun-jiwoo-unit-2024.html",
+        "woohyun-night-off.html",
+        "year-end-awards-2026.html"
+      ],
+      "buildReferences": [
+        "scripts/build-react.mjs"
+      ]
+    },
+    {
+      "path": "assets/css/taehoon-camera.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "taehoon-camera-on-off.html"
+      ],
+      "buildReferences": [
+        "scripts/build-react.mjs"
+      ]
+    },
+    {
+      "path": "assets/css/visual-archive.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "concert-archive.html",
+        "debut-archive.html"
+      ],
+      "buildReferences": [
+        "src/pages/concert-archive.json",
+        "src/pages/debut-archive.json"
+      ]
+    },
+    {
+      "path": "assets/css/vlog.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "vlog.html"
+      ],
+      "buildReferences": [
+        "src/pages/vlog.json"
+      ]
+    },
+    {
+      "path": "assets/css/wolhaya.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "code-night-behind.html",
+        "code-night.html",
+        "wolhaya-behind.html",
+        "wolhaya.html"
+      ],
+      "buildReferences": [
+        "src/pages/code-night-behind.json",
+        "src/pages/code-night.json",
+        "src/pages/wolhaya-behind.json",
+        "src/pages/wolhaya.json"
+      ]
+    },
+    {
+      "path": "assets/css/woohyun-night-off.css",
+      "type": "css",
+      "status": "runtime",
+      "runtimeReferences": [
+        "woohyun-night-off.html"
+      ],
+      "buildReferences": [
+        "scripts/build-react.mjs"
+      ]
+    },
+    {
+      "path": "assets/js/md-store.js",
+      "type": "js",
+      "status": "build-input",
+      "runtimeReferences": [],
+      "buildReferences": [
+        "scripts/store-products.mjs"
+      ]
+    },
+    {
+      "path": "assets/js/night-collections-data.js",
+      "type": "js",
+      "status": "build-input",
+      "runtimeReferences": [],
+      "buildReferences": [
+        "scripts/photo-episodes.mjs"
+      ]
+    }
+  ],
+  "policy": "public CSS/JS is classified by generated HTML runtime references first, then src/scripts build-source references. Tests and copied legacy files do not count as usage evidence. unresolved means no current runtime or build-input evidence and is a review candidate, not automatic deletion permission."
+}

@@ -1,0 +1,157 @@
+/* The PDF is already laid out in 3:2 spreads. Never crop an edge. */
+body.wolhaya[data-night-subpage]{
+  --bg:#090f19;--text:#f2ede5;--muted:#b4becd;--line:#ffffff30;
+  background:radial-gradient(ellipse at 50% 35%,#1b283c 0%,#090f19 70%);
+}
+body.wolhaya .site-header{background:#090f19}
+.wy{--gold:#e2c796;--paper:#f6f0e6;--rule:#b9cbe038;color:var(--paper);padding:0 0 24px}
+.wy-inner{width:min(1120px,calc(100% - 72px),max(680px,101vh));margin:auto}
+.wy button{border:none;background:none;font:inherit;cursor:pointer;min-height:44px;padding:0;color:inherit;border-radius:0}
+.wy button:disabled{cursor:default;opacity:.4}
+.wy button:not(:disabled):hover,.wy a:hover{color:var(--gold)}
+.wy :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wy-heading{display:flex;align-items:center;gap:24px;padding:12px 0 18px}
+body.wolhaya main.wy .wy-heading h1{display:flex;align-items:center;gap:16px;margin:0;font:400 15px/1.4 "Noto Serif KR",Batang,serif;letter-spacing:.27em;color:var(--gold)}
+.wy-heading h1 span{font-size:clamp(26px,3vw,38px);letter-spacing:.14em;color:var(--paper)}
+.wy-heading small{font-size:10px;letter-spacing:.2em;color:#acb8cb}
+.wy .wy-expand{display:flex;align-items:center;gap:10px;margin-left:auto;font-size:13px}
+.wy-frame{aspect-ratio:3/2;background:#090e17;position:relative;box-shadow:0 0 0 1px #c4b59642,0 3px 0 #8d877f,0 5px 0 #494b53,0 18px 50px #0008;isolation:isolate;user-select:none;touch-action:pan-y pinch-zoom}
+.wy .wy-page,.wy-half>.wy-page{display:block;object-fit:contain;width:100%;height:100%;max-width:none}
+.wy-turn{position:absolute;inset:0;perspective:2200px;pointer-events:none}
+.wy-half,.wy-leaf{display:block;position:absolute;top:0;width:50%;height:100%}
+.wy-half{overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.wy-turn>.left{left:0}
+.wy-turn>.right{right:0}
+.wy .wy-half>.wy-page{position:absolute;width:200%;max-width:none;top:0}
+.wy-half.left>.wy-page{left:0}
+.wy-half.right>.wy-page{right:0}
+.wy-leaf{transform-style:preserve-3d;animation:wy-turn 620ms cubic-bezier(.34,.04,.25,1) both}
+.wy-forward .wy-leaf{left:50%;transform-origin:left;--swing:-180deg}
+.wy-back .wy-leaf{left:0;transform-origin:right;--swing:180deg}
+.wy-leaf .wy-half{width:100%;inset:0;background:#090e17;box-shadow:0 6px 18px #0006}
+.wy-leaf .wy-half:last-child{transform:rotateY(180deg)}
+.wy-leaf .wy-half::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#03091688,#ffffff17 54%,#0001);animation:wy-glint .62s both}
+.wy-leaf .left::after{transform:scaleX(-1)}
+@keyframes wy-turn{from{transform:rotateY(0deg)}to{transform:rotateY(var(--swing))}}
+@keyframes wy-glint{0%,100%{opacity:0}47%{opacity:1}}
+.wy-loading{position:absolute;bottom:10px;right:10px;padding:6px 12px;background:#080d19e6;color:white;font-size:12px}
+.wy-controls,.wy-dock{display:flex;align-items:center;gap:clamp(12px,2vw,28px)}
+.wy-controls{margin:15px 0 6px}
+.wy .wy-arrow{width:44px;flex:none;display:grid;place-items:center}
+.wy-controls input{flex:1;min-width:0;width:100%;height:44px;appearance:none;background:transparent;cursor:pointer;accent-color:var(--gold)}
+.wy-controls input::-webkit-slider-runnable-track{height:2px;background:#778393}
+.wy-controls input::-webkit-slider-thumb{appearance:none;width:13px;height:13px;margin-top:-5.5px;background:var(--gold);border-radius:50%}
+.wy-controls input::-moz-range-track{height:2px;background:#778393}
+.wy-controls input::-moz-range-thumb{height:13px;width:13px;background:var(--gold);border-radius:50%;border:0}
+.wy-number{white-space:nowrap;font:15px Georgia,serif;letter-spacing:.09em;color:#a7b4c7;font-variant-numeric:tabular-nums}
+.wy-number span{color:var(--paper)}
+.wy-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wy-index{display:flex;flex-wrap:wrap;justify-content:space-between;border-block:1px solid var(--rule);gap:0 10px}
+.wy .wy-index button{display:flex;align-items:baseline;justify-content:center;gap:7px;flex:auto;min-height:52px;line-height:52px;font-size:14px;color:#bdc9d9}
+.wy-index button small{font:11px Georgia,serif;letter-spacing:.06em}
+.wy-index button span{font:12px Georgia,serif;opacity:.84}
+.wy .wy-index button[aria-current]{color:var(--gold);box-shadow:inset 0 1px var(--gold)}
+.wy-notes{display:flex;justify-content:space-between;gap:8px 22px;flex-wrap:wrap;margin-top:16px;font-size:12px;color:#bac4d2}
+.wy noscript a{display:block;padding:8px}
+.wy [role=alert]{text-align:center}
+.wy [role=alert] button{text-decoration:underline}
+body:has(.wy-dialog[open]){overflow:hidden}
+.wy-dialog{padding:0;border:none;margin:0;max-height:none;max-width:none;width:100%;height:100%;background:#05080e;color:var(--paper)}
+.wy-dialog[open]{display:flex;flex-direction:column}
+.wy-dialog::backdrop{background:#05080e}
+.wy-view{overflow:auto;min-height:0;flex:1;touch-action:pan-y pinch-zoom}
+.wy .wy-view img{width:100%;height:100%;object-fit:contain;display:block;max-width:none}
+.wy .wy-view.zoomed{touch-action:auto}
+.wy .wy-view.zoomed img{height:auto;width:max(150%,min(1800px,140vh));max-width:none}
+.wy-dock{justify-content:center;padding:6px 6px max(6px,env(safe-area-inset-bottom));font-size:14px}
+.wy-dock button{min-width:44px}
+@media(max-width:950px){.wy-index button span{display:none}}
+@media(max-width:700px){
+  .wy-inner{width:calc(100% - 32px)}
+  .wy-heading small{display:none}
+  .wy .wy-index button{flex:1 1 21%;gap:4px;min-height:46px;line-height:46px;font-size:13px}
+  .wy-notes{justify-content:center}
+  .wy-controls,.wy-dock{gap:8px}
+  .wy-turn{perspective:1000px}
+}
+@media(prefers-reduced-motion:reduce){.wy-turn{display:none}}
+
+/* Behind the scenes */
+.wy .wy-behind-link,.wy-intro a,.wy-set-title a,.wy-return{display:inline-flex;align-items:center;gap:5px;min-height:44px;font-size:13px;color:var(--gold)}
+.wy .wy-behind-link:hover,.wy-behind a:hover{color:#fff}
+.wy-finale{display:flex;align-items:center;gap:6%;border-top:1px solid var(--rule);padding:20px 0;color:var(--gold);font:clamp(16px,2vw,26px)/1.6 "Noto Serif KR",Batang,serif}
+.wy-finale img{display:block;width:35%;max-width:230px;height:auto}
+.wy-finale small{display:block;color:var(--paper);font:13px/2 sans-serif;margin-top:6px}
+.wy-behind{width:min(1120px,calc(100% - 80px));margin:auto}
+.wy-intro{text-align:center;padding:8px 0 clamp(32px,5vw,68px)}
+.wy-intro a{display:flex;width:fit-content}
+.wy-intro small{display:block;font:11px/2 Georgia,serif;letter-spacing:.22em;color:var(--gold);margin:18px 0}
+body.wolhaya .wy-intro h1{font:400 clamp(46px,6vw,80px)/1.2 "Noto Serif KR",Batang,serif;letter-spacing:.16em;margin:0}
+.wy-intro h1 span{display:block;font-size:18px;letter-spacing:.24em;margin-top:14px}
+.wy-intro p{color:#bdc9d9;font-size:14px;line-height:1.9;word-break:keep-all;margin:24px 0 0}
+.wy-set{border-top:1px solid var(--rule);margin:0 auto clamp(34px,6vw,90px)}
+.wy-set-title{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+body.wolhaya .wy-set-title h2{font:400 clamp(20px,3vw,32px)/1.2 "Noto Serif KR",Batang,serif;letter-spacing:.08em;margin:0}
+.wy-set-title span{font-size:14px;letter-spacing:.16em}
+.wy-set-title small,.wy-row small{font:13px Georgia,serif;letter-spacing:.08em;color:var(--gold);margin-right:14px}
+.wy-row{display:flex;gap:clamp(14px,1.8vw,28px)}
+.wy-row a{flex-basis:0;min-width:0;display:block;cursor:zoom-in}
+.wy-row img{display:block;width:100%;height:auto}
+.wy-row a:is(:hover,:focus-visible) img{outline:1px solid var(--gold);outline-offset:3px}
+.wy-row span{display:block;font-size:13px;color:#c5cdda;padding:14px 0 26px}
+.wy-caption{text-align:center;color:var(--paper);padding:10px 16px 0;font-size:14px;line-height:1.6;word-break:keep-all}
+.wy-caption .wy-number{margin-right:16px;color:var(--gold)}
+.wy-return{display:flex;justify-content:center;padding:22px 0;border-block:1px solid var(--rule);letter-spacing:.12em}
+@media(max-width:700px){
+  .wy-behind{width:calc(100% - 36px)}
+  .wy-row{display:block}
+  .wy-row span{padding:10px 0 22px}
+  .wy-set-title a{font-size:12px}
+  .wy-heading{gap:12px}
+  .wy .wy-expand{gap:5px}
+  .wy-behind .wy-dock{gap:20px}
+  .wy-behind .wy-view.zoomed img{width:180%}
+}
+@media(max-width:420px){
+  .wy-behind-link span{display:none}
+  body.wolhaya main.wy .wy-heading h1{gap:6px;letter-spacing:.1em;font-size:13px}
+  .wy-heading h1 span{font-size:23px;letter-spacing:.06em}
+  .wy-set-title small{margin-right:4px}
+}
+
+/* CODE : NIGHT — alternate between portrait plates and full-width photographs. */
+body.code-night[data-night-subpage]{background:#070f1d;--text:#f8efda}
+body.code-night .wy{--gold:#e3bb75;--rule:#c5a46952}
+body.code-night .wy-heading h1 span{white-space:nowrap;font:400 clamp(22px,3vw,34px)/1.2 Georgia,serif;letter-spacing:.07em;color:var(--gold)}
+.code-night .wy-frame{container-type:inline-size}
+.code-night .wy .cn-sheet{display:flex;align-items:center;justify-content:center;background:#081325;overflow:hidden}
+.code-night .cn-sheet img{display:block;max-width:none;width:100%;height:100%;object-fit:contain}
+.code-night .cn-portrait img{width:52%}
+.code-night .cn-cover img{width:100%}
+.cn-inscription{width:48%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;background:radial-gradient(ellipse at center,#152942,#081325 75%);color:var(--gold);font-family:Georgia,serif}
+.cn-inscription::before{content:"";position:absolute;inset:4% 6%;border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:4px}
+.cn-inscription strong{font-size:4.5cqw;line-height:1.3;letter-spacing:.07em;font-weight:400}
+.cn-inscription span{font-size:2.4cqw;margin-bottom:1.8cqw}
+.cn-inscription small,.cn-inscription em{position:absolute;font-size:1.25cqw;letter-spacing:.2em;font-style:normal}
+.cn-inscription small{top:12%}
+.cn-inscription em{bottom:12%}
+.cn-credit{display:flex;align-items:baseline;justify-content:space-between;gap:12px;color:var(--gold);margin-top:20px;font:13px/1.45 Georgia,serif;letter-spacing:.12em}
+.cn-credit strong{color:var(--paper);font-weight:400;text-align:right}
+.code-night .wy-controls{margin-top:2px}
+.code-night .wy .wy-index button{font:13px/1.5 Georgia,serif;align-items:center;letter-spacing:.04em;white-space:nowrap}
+.code-night .wy-index button span,.code-night .wy-set-title span:empty{display:none}
+body.code-night .wy-intro h1{font-family:Georgia,serif;color:var(--gold);letter-spacing:.07em;font-size:clamp(31px,7vw,80px)}
+body.code-night .wy-intro h1 span{color:var(--paper)}
+body.code-night .wy-set-title h2{font-family:Georgia,serif;letter-spacing:.05em}
+@media(max-width:700px){
+  .code-night .wy-frame{aspect-ratio:4/5;max-height:66svh}
+  .code-night .cn-portrait img{width:100%}
+  .code-night .cn-inscription{display:none}
+  .cn-credit{font-size:11px;letter-spacing:.04em}
+  .code-night .wy .wy-index{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .code-night .wy .wy-index button{font-size:clamp(10px,2.65vw,13px);gap:4px}
+  .code-night .wy-heading{gap:10px;flex-wrap:wrap}
+  body.code-night .wy-heading h1 span{font-size:clamp(16px,4.6vw,22px);letter-spacing:.03em}
+  .code-night .wy-behind-link,.code-night .wy-expand{font-size:12px}
+  .code-night .wy .wy-view.zoomed img{width:180%}
+}
