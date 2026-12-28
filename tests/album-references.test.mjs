@@ -107,9 +107,9 @@ test('PHANTOM keeps its canonical link correction without mutating authored data
   assert.deepEqual(phantom, original);
 });
 
-test('all 112 search records preserve IDs and order with MIRROR in music', async () => {
+test('all 113 search records preserve IDs and order with MIRROR in music', async () => {
   const catalog = await buildSourceSearchCatalog();
-  assert.equal(catalog.records.length, 112);
+  assert.equal(catalog.records.length, 113);
   const entries = [...baseline.catalogEntries];
   const index = entries.findIndex(entry => entry.id === 'era-archive');
   assert.ok(index > 0);
@@ -119,11 +119,13 @@ test('all 112 search records preserve IDs and order with MIRROR in music', async
   entries.splice(entries.findIndex(entry=>entry.id==='wolhaya-behind')+1,0,{id:'code-night',href:'code-night.html'},{id:'code-night-behind',href:'code-night-behind.html'});
   entries.splice(entries.findIndex(entry=>entry.id==='luna8')+1,0,{id:'luna9',href:'luna9.html'});
   entries.splice(entries.findIndex(entry=>entry.id==='beyond-night-2028')+1,0,{id:'eternal-night-2031',href:'eternal-night-2031.html'});
+  entries.splice(entries.findIndex(x=>x.id==='season-greetings-2029')+1,0,{"id":"season-greetings-2032","href":"season-greetings-2032.html"});
   assert.deepEqual(catalog.records.map(({id, href}) => ({id, href})), entries);
   // Source fixtures contain unresolved slot tokens in searchText. Freeze stable
   // search metadata here; compare complete production catalogs in clean builds.
   const metadata = catalog.records.map(({id, href, title, category, keywords, image}) => ({id, href, title, category, keywords, image}));
   assert.deepEqual(metadata.splice(index, 1), [{"id":"fever-2031","href":"fever-2031.html","title":"FEVER — NIGHT","category":"music","keywords":"FEVER — NIGHT FEVER 피버 Bad Manners 배드 매너스 HOTEL FEVER 2031 HIGH CLASS HIGH FEVER HANGOVER","image":"assets/images/fever/008.webp"}]);
+  assert.deepEqual(metadata.splice(metadata.findIndex(x=>x.id==='season-greetings-2032'),1),[{"id":"season-greetings-2032","href":"season-greetings-2032.html","title":"2032 NIGHT SEASON’S GREETINGS 《RESONANCE》","category":"luna","keywords":"2032 NIGHT SEASON’S GREETINGS 《RESONANCE》 레조넌스 시즌그리팅 센티넬 가이드 PROJECT AFTER MIDNIGHT","image":"assets/images/resonance/10_F.webp"}]);
   const eternal=metadata.findIndex(item=>item.id==='eternal-night-2031');
   assert.deepEqual(metadata.splice(eternal,1),[{id:'eternal-night-2031',href:'eternal-night-2031.html',title:'2031 NIGHT 5TH CONCERT 《永夜》 ETERNAL NIGHT',category:'stage',keywords:'2031 NIGHT 5TH CONCERT 《永夜》 ETERNAL NIGHT 영야 고척스카이돔 5TH CONCERT ANGELO 안젤로 공범 열두 번째 종',image:'assets/images/eternal-night/poster-01.webp'}]);
   const concert=metadata.find(item=>item.id==='concert-archive');

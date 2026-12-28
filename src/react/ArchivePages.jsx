@@ -379,7 +379,7 @@ export function ArchivePage({route,nodes}) {
     if(route==='fanclub.html'&&node.tag==='section'){
       const sections={
         membership:['MEMBERSHIP','역대 LUNA 멤버십 키트'],
-        'season-greetings':['SEASON’S GREETINGS','SUNDAY CLUB · OFF DUTY · LUNA ACADEMY'],
+        'season-greetings':['SEASON’S GREETINGS','RESONANCE · SUNDAY CLUB · OFF DUTY · LUNA ACADEMY'],
         'with-luna-archive':['WITH LUNA','사진 · 공식 MD · 팬미팅']
       };
       const group=sections[props.id]||

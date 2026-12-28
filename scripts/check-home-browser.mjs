@@ -75,6 +75,15 @@ try {
           return pictures.length===5 && pictures.every(img=>img.src===img.closest('a').href && getComputedStyle(img).objectFit==='contain' && img.width>0 && img.getBoundingClientRect().right<=innerWidth+1);
         })()`),true,'MD previews at '+width);
         console.log('ETERNAL NIGHT browser verified at '+width+'px');
+        await navigate('/season-greetings-2032.html');
+        await until(()=>evalPage('document.querySelector(".rs header img")?.naturalWidth>0'),'Resonance poster');
+        await click('#sentinels summary');
+        assert.equal(await evalPage('document.querySelectorAll(".rs-team details").length===5 && document.documentElement.scrollWidth<=innerWidth+1'),true);
+        await click('#package summary');
+        await click('#package details .sg-photo');
+        await until(()=>evalPage('document.querySelector("#sg-viewer[open] img")?.naturalWidth>0'),'package viewer');
+        await click('.sg-close');
+        console.log('RESONANCE verified at '+width+'px');
       }
     }finally{server.kill();}
   }
@@ -422,7 +431,7 @@ try {
   await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1350,deviceScaleFactor:1,mobile:false});
   await navigate('/notice.html');
   assert.equal(await evalPage('getComputedStyle(document.body).backgroundColor'),'rgb(9, 9, 12)');
-  assert.equal(await evalPage('document.querySelectorAll(".notice-item").length'),45);
+  assert.equal(await evalPage('document.querySelectorAll(".notice-item").length'),46);
   assert.equal(await evalPage('document.querySelectorAll(".notice-section .year-folder").length'),6);
   await until(()=>evalPage('[...document.querySelectorAll(".v3-notice-update img")].every(img=>img.naturalWidth>0)'),'official notice thumbnails');
   await screenshot('night-community-notice-desktop');

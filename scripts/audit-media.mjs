@@ -50,7 +50,7 @@ async function sourceCorpus(){
 // Independent, exhaustive partitions let a new archive retain the verified
 // fingerprint of every existing asset. Both summaries must match on audit.
 function createWebManifest(files){
-  const base=[], fever=[], listen=[], wolhaya=[], codeNight=[], luna9=[], branding=[], signatures=[], eternal=[], behind=[], merchandise=[];
+  const base=[], fever=[], listen=[], wolhaya=[], codeNight=[], luna9=[], branding=[], signatures=[], eternal=[], behind=[], merchandise=[], resonance=[];
   for(const file of files){
     if(file.path.startsWith('assets/audio/listen/'))listen.push(file);
     else if(file.path.startsWith('assets/images/fever/'))fever.push(file);
@@ -62,9 +62,10 @@ function createWebManifest(files){
     else if(file.path.startsWith('assets/images/eternal-night/'))eternal.push(file);
     else if(file.path.startsWith('assets/images/eternal-behind/'))behind.push(file);
     else if(file.path.startsWith('assets/images/eternal-md/'))merchandise.push(file);
+    else if(file.path.startsWith('assets/images/resonance/'))resonance.push(file);
     else base.push(file);
   }
-  const partitions=[mediaSummary(base),mediaSummary(fever),mediaSummary(listen),mediaSummary(wolhaya),mediaSummary(codeNight),mediaSummary(luna9),mediaSummary(branding),mediaSummary(signatures),mediaSummary(eternal),mediaSummary(behind),mediaSummary(merchandise)];
+  const partitions=[mediaSummary(base),mediaSummary(fever),mediaSummary(listen),mediaSummary(wolhaya),mediaSummary(codeNight),mediaSummary(luna9),mediaSummary(branding),mediaSummary(signatures),mediaSummary(eternal),mediaSummary(behind),mediaSummary(merchandise),mediaSummary(resonance)];
   const extensions={};
   for(const part of partitions){
     for(const [key,n] of Object.entries(part.extensions))extensions[key]=(extensions[key]??0)+n;
