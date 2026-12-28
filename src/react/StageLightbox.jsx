@@ -33,7 +33,7 @@ export function StageLightbox({variant,photo,index,total,label,onClose,onMove}) 
   },[open,native,prefix]);
   const imageError=event=>{if(photo?.thumb&&!event.currentTarget.dataset.fallback){event.currentTarget.dataset.fallback='true';event.currentTarget.src=photo.thumb;}};
   const backdrop=event=>{if(event.target===event.currentTarget)onClose();};
-  if(native)return <dialog ref={viewer} id="sg-viewer" aria-label={label} onCancel={event=>{event.preventDefault();onClose();}} onClose={onClose} onClick={backdrop}>
+  if(native)return <dialog ref={viewer} id="sg-viewer" aria-label={label} onCancel={event=>{event.preventDefault();onClose();}} onClose={event=>{if(!event.currentTarget.open && open)onClose();}} onClick={backdrop}>
     <div className="sg-dialog"><button type="button" className="sg-close" aria-label="닫기" onClick={onClose}>×</button><img key={photo?.full??'empty'} className="sg-full" src={photo?.full} alt={photo?.alt??''} onError={imageError}/><div className="sg-caption"><span>{photo?.title??''}</span><small>{open?`${index+1} / ${total}`:''}</small></div><div className="sg-controls"><button type="button" className="sg-prev" aria-label="이전 이미지" onClick={()=>onMove(-1)}>← PREVIOUS</button><button type="button" className="sg-next" aria-label="다음 이미지" onClick={()=>onMove(1)}>NEXT →</button></div></div>
   </dialog>;
   return <div ref={viewer} id={variant+'Lightbox'} className={prefix+(open?' is-open':'')} role="dialog" aria-modal="true" aria-label={label} aria-hidden={!open} onClick={backdrop}>
