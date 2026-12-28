@@ -83,6 +83,12 @@ try {
         await click('#package details .sg-photo');
         await until(()=>evalPage('document.querySelector("#sg-viewer[open] img")?.naturalWidth>0'),'package viewer');
         await click('.sg-close');
+        await click('#concept details:last-child summary');
+        await click('#concept [data-caption^="DECEMBER"]');
+        await until(()=>evalPage('document.querySelector("#sg-viewer[open] img")?.src.endsWith("month-12.webp") && document.querySelector("#sg-viewer img").naturalWidth>0'),'December preview');
+        await click('.sg-prev');
+        await until(()=>evalPage('document.querySelector("#sg-viewer img")?.src.endsWith("r56.webp")'),'November preview');
+        await click('.sg-close');
         console.log('RESONANCE verified at '+width+'px');
       }
     }finally{server.kill();}

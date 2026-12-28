@@ -21,5 +21,11 @@ test('fanclub details preserve existing photos and all season viewers',async()=>
     assert.equal(after.filter(node=>node.props.id==='sg-viewer').length,route.startsWith('season-')?1:0);
     assert.ok(!after.some(node=>node.tag==='script'));
   }
-  assert.equal(images,226);assert.equal(photos,86);
+  assert.equal(images,234);assert.equal(photos,94);
+});
+
+test('RESONANCE calendar photos run from January to December',async()=>{
+  const page=JSON.parse(await readFile(new URL('../src/pages/season-greetings-2032.json',import.meta.url),'utf8'));
+  const captions=[...page.contentHtml.matchAll(/data-caption="([A-Z]+) · /g)].map(m=>m[1]);
+  assert.deepEqual(captions.slice(captions.indexOf('JANUARY'),captions.indexOf('DECEMBER')+1),'JANUARY FEBRUARY MARCH APRIL MAY JUNE JULY AUGUST SEPTEMBER OCTOBER NOVEMBER DECEMBER'.split(' '));
 });
