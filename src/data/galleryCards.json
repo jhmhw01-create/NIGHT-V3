@@ -461,6 +461,6 @@
     "title": "2032 NIGHT SEASON’S GREETINGS 《RESONANCE》",
     "attributesHtml": " class=\"gallery-archive-entry\"",
     "bodyTemplateHtml": "<a href=\"season-greetings-2032.html#concept\"><img src=\"assets/images/resonance/11.webp\" alt=\"RESONANCE 패키지\" loading=\"lazy\" style=\"object-fit:contain\"></a><div><span>2032 SEASON’S GREETINGS</span><h2>{{title}}</h2><p>다섯 명의 S급 센티넬과 전담 가이드 LUNA가 함께 기록하는 366일.</p><a href=\"season-greetings-2032.html#concept\">CONCEPT PHOTO ↗</a></div>",
-    "href": "season-greetings-2032.html"
+    "href": "season-greetings-2032.html#concept"
   }
 ]

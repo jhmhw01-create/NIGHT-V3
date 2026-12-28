@@ -33,7 +33,7 @@ test('current home photographs and functional destinations remain present',async
 
 test('home leads with search and keeps both books and behind galleries together',async()=>{
  const home=await readFile(new URL('../src/react/HomePage.jsx',import.meta.url),'utf8');
- assert.ok(home.includes('<Hero/><ConcertBanner/><HomeGuide updates={updates}/><PhotoBooks/>'));
+ assert.ok(home.includes('<Hero/><ResonanceBanner/><ConcertBanner/><HomeGuide updates={updates}/><PhotoBooks/>'));
  assert.ok(home.includes('href="#photobooks"')&&home.includes('id="photobooks"'));
  const books=home.split('function PhotoBooks()')[1].split('function EditorialFeature')[0];
  for(const slug of ['code-night','wolhaya']){
