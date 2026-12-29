@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import {readFile, access} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 
 // The three publication derivatives must retain the reviewed, opaque redaction.
@@ -18,5 +18,18 @@ test('RESONANCE report and package previews use the reviewed buyer-exclusive red
     assert.equal(createHash('sha256').update(bytes).digest('hex'), expected, path);
     assert.ok(page.contentHtml.includes('data-full="'+path+'"'), 'lightbox: '+path);
     assert.ok(page.contentHtml.includes('src="'+path+'"'), 'thumbnail: '+path);
+  }
+});
+
+// Only the approved group poster and official identity portraits are public.
+test('RESONANCE excludes the five unapproved solo dress-uniform photos', async () => {
+  const {contentHtml} = JSON.parse(await readFile(new URL('../src/pages/season-greetings-2032.json', import.meta.url), 'utf8'));
+  const uniformSection = contentHtml.split('01 · SENTINEL OFFICIAL UNIFORM')[1].split('</details>')[0];
+  assert.equal((uniformSection.match(/data-full=/g) || []).length, 1);
+  assert.ok(uniformSection.includes('assets/images/resonance/10_F.webp'));
+  for (const name of ["r49.webp","r50.webp","r51.webp","r52.webp","r53.webp"]) {
+    const path = 'assets/images/resonance/'+name;
+    assert.ok(!contentHtml.includes(path));
+    await assert.rejects(access(new URL('../public/'+path, import.meta.url)), {code: 'ENOENT'});
   }
 });
