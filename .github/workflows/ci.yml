@@ -159,6 +159,7 @@ jobs:
           name: night-v3-home-review
           path: |
             /tmp/night-v3-artist-desktop.png
+            /tmp/night-v3-cinema-details-desktop.png
             /tmp/night-v3-fever-desktop.png
             /tmp/night-v3-luna-desktop.png
             /tmp/night-v3-eternal-desktop.png
@@ -167,6 +168,7 @@ jobs:
             /tmp/night-v3-roster-desktop.png
             /tmp/night-v3-archive-desktop.png
             /tmp/night-v3-artist-mobile.png
+            /tmp/night-v3-cinema-details-mobile.png
             /tmp/night-v3-luna-mobile.png
             /tmp/night-v3-eternal-mobile.png
             /tmp/night-v3-resonance-mobile.png

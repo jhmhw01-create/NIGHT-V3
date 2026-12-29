@@ -105,17 +105,27 @@ try {
   assert.equal(await evalPage('getComputedStyle(document.querySelector(".hero .cta-row .btn:not(.secondary)")).color'),'rgb(239, 237, 243)');
   assert.equal(await evalPage('getComputedStyle(document.querySelector(".home-release-actions .btn:not(.secondary)")).backgroundColor'),'rgb(27, 26, 34)');
   assert.equal(await evalPage('getComputedStyle(document.querySelector(".home-release-actions .btn:not(.secondary)")).color'),'rgb(239, 237, 243)');
+  await evalPage('document.querySelector(".hero .cta-row .btn:not(.secondary)").scrollIntoView({block:"center",behavior:"instant"});true');
+  await delay(250);
   const heroAction=await evalPage('(()=>{const r=document.querySelector(".hero .cta-row .btn:not(.secondary)").getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()');
   await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',...heroAction});
   await until(()=>evalPage('getComputedStyle(document.querySelector(".hero .cta-row .btn:not(.secondary)")).backgroundColor==="rgb(41, 40, 48)"'),'desktop hero dark hover');
   await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',x:10,y:10});
   await delay(250);
+  await evalPage('window.scrollTo({top:0,behavior:"instant"});true');
+  await delay(300);
   await screenshot('night-home-desktop');
 
   // V3 preview: switch the existing official visual campaigns without changing route destinations.
   await until(()=>evalPage('document.querySelector(".v3-campaign-controls button[aria-pressed=true] .v3-campaign-label strong").textContent==="NIGHT"'),'default artist feature');
   assert.equal(await evalPage('Math.abs(document.querySelector(".v3-campaign-controls").getBoundingClientRect().width-document.querySelector(".v3-hero").getBoundingClientRect().width)<2'),true,'campaign rail spans the entire feature');
+  assert.equal(await evalPage('document.querySelector("main").firstElementChild.classList.contains("v3-cinema-hero")'),true,'visual leads home');
+  assert.equal(await evalPage('document.querySelector(".v3-hero-stage").getBoundingClientRect().width>innerWidth*.93'),true,'cinema stage is full width');
   await screenshot('night-v3-artist-desktop');
+  await click('.v3-stage-next');
+  await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="fever"'),'next campaign arrow');
+  await click('.v3-stage-prev');
+  await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="night"'),'previous campaign arrow');
   await click('.v3-campaign-controls button:nth-child(2)');
   await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="fever" && document.querySelector(".hero-image").naturalWidth===1536'),'FEVER featured campaign');
   assert.equal(await evalPage('document.querySelector(".v3-campaign-link").getAttribute("href")'),'fever-2031.html');
@@ -144,6 +154,10 @@ try {
 
   await click('.v3-campaign-controls button:first-child');
   await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="night" && document.querySelector(".hero-image").naturalWidth===1672'),'return to original group visual');
+  await evalPage('document.querySelector(".hero-content").scrollIntoView({block:"center",behavior:"instant"});true');
+  await delay(300);
+  await screenshot('night-v3-cinema-details-desktop');
+
   await evalPage('document.getElementById("members").scrollIntoView({block:"start",behavior:"instant"});true');
   await until(()=>evalPage('document.querySelectorAll("#members .member-card").length===5 && document.querySelector("#members .member-card img").naturalWidth===1122'),'V3 five original roster images');
   await delay(800);
@@ -209,6 +223,10 @@ try {
 
   await click('.v3-campaign-controls button:first-child');
   await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="night"'),'mobile back to artist');
+  await evalPage('document.querySelector(".hero-content").scrollIntoView({block:"start",behavior:"instant"});true');
+  await delay(300);
+  await screenshot('night-v3-cinema-details-mobile');
+
   await evalPage('document.getElementById("members").scrollIntoView({block:"start",behavior:"instant"});true');
   await delay(700);
   assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);

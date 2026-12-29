@@ -600,3 +600,121 @@ body[data-night-surface="home"] .home-archive-card:hover,body[data-night-surface
 @media(prefers-reduced-motion:reduce){
  body[data-night-surface="home"] .v3-campaign-controls button,body[data-night-surface="home"] .home-project-card{transition:none}
 }
+
+/* V3 CINEMA HOME · the official campaign image leads, with no copy over faces. */
+body[data-night-surface="home"] .v3-hero.v3-cinema-hero{
+  width:min(1760px,100%);max-width:none;margin:0 auto;
+  display:grid;place-items:stretch;grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"photo" "switcher" "copy";border:0;overflow:hidden;background:#09090c;
+}
+body[data-night-surface="home"] .v3-cinema-hero .v3-hero-photo{
+  display:block;width:100%;min-width:0;margin:0;background:#0a0a0e;
+}
+body[data-night-surface="home"] .v3-hero-stage{
+  display:grid;place-items:center;position:relative;isolation:isolate;
+  height:clamp(430px,min(53vw,72vh),780px);overflow:hidden;background:#0b0b10;
+}
+body[data-night-surface="home"] .v3-hero-stage::before{
+  content:"";position:absolute;inset:-30px;z-index:-1;background:var(--night-campaign-art) center/cover no-repeat;
+  filter:blur(36px) saturate(.76);opacity:.17;pointer-events:none;
+}
+body[data-night-surface="home"] .v3-hero.v3-cinema-hero .v3-hero-stage .hero-image{
+  position:relative;inset:auto;display:block;width:100%;height:100%;min-height:0;max-height:100%;
+  max-width:none;aspect-ratio:auto;object-fit:contain;object-position:center;opacity:1;filter:none;
+}
+body[data-night-surface="home"] .v3-cinema-hero .v3-hero-photo figcaption{
+  width:100%;padding:0 clamp(18px,3.3vw,50px);height:52px;min-height:52px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  background:#0c0c11;border:0;border-top:1px solid #34313c;
+}
+body[data-night-surface="home"] .v3-stage-caption{
+  font-size:11px;line-height:1.5;letter-spacing:.14em;color:#c8c4d1;overflow-wrap:anywhere;
+}
+body[data-night-surface="home"] .v3-stage-caption>span{margin:0 5px;color:#82798f}
+body[data-night-surface="home"] .v3-stage-pager{display:flex;align-items:center;gap:12px;flex:none;white-space:nowrap}
+body[data-night-surface="home"] .v3-stage-pager>span{font-size:10px;letter-spacing:.15em;color:#d2ccde}
+body[data-night-surface="home"] .v3-stage-pager button{
+  display:inline-grid;place-items:center;width:44px;height:44px;padding:0;
+  font:400 19px Georgia,serif;line-height:1;color:#e9e4f1;background:transparent;
+  border:1px solid transparent;cursor:pointer;
+}
+body[data-night-surface="home"] .v3-stage-pager button:hover{border-color:#686071;background:#191720}
+body[data-night-surface="home"] .v3-stage-pager button:focus-visible{outline:2px solid #d1c9e1;outline-offset:-3px}
+body[data-night-surface="home"] .v3-cinema-hero .v3-campaign-controls{
+  width:100%;border-top:1px solid #34313c;border-bottom:1px solid #34313c;
+  padding:0 clamp(0px,3.3vw,50px);background:#0a0a0e;
+}
+body[data-night-surface="home"] .v3-cinema-hero .v3-campaign-controls button{
+  min-height:72px;padding:12px clamp(10px,1.3vw,20px);border-right:1px solid #2e2b35;
+}
+body[data-night-surface="home"] .v3-cinema-hero .v3-campaign-controls button:last-child{border-right:0}
+body[data-night-surface="home"] .v3-cinema-hero .hero-content{
+  display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.35fr) minmax(0,.65fr);
+  grid-template-areas:"eyebrow editorial actions" "logo editorial actions" "debut editorial actions";
+  align-items:center;align-content:center;justify-content:stretch;justify-items:stretch;
+  width:100%;max-width:1480px;margin:0 auto;padding:clamp(28px,4vw,60px) clamp(24px,3.3vw,50px);
+  gap:4px clamp(24px,3vw,48px);background:transparent;border:0;
+}
+body[data-night-surface="home"] .v3-cinema-hero .eyebrow{
+  grid-area:eyebrow;color:#c5bfce;font-size:10px;letter-spacing:.15em;margin:0;
+}
+body[data-night-surface="home"] .v3-cinema-hero .hero-title{grid-area:logo;margin:0;width:min(100%,340px)}
+body[data-night-surface="home"] .v3-cinema-hero .hero-official-logo{max-width:340px}
+body[data-night-surface="home"] .v3-cinema-hero .hero-debut{grid-area:debut;margin:0;color:#bcb7c6;font-size:10px}
+body[data-night-surface="home"] .v3-cinema-hero .v3-hero-editorial{
+  grid-area:editorial;width:100%;min-width:0;border:0;border-left:1px solid #36323e;padding:0 0 0 clamp(18px,2.5vw,38px);
+}
+body[data-night-surface="home"] .v3-cinema-hero .v3-campaign-title{
+  font-size:clamp(29px,3.2vw,48px);line-height:1.1;letter-spacing:-.035em;margin:0 0 10px;
+}
+body[data-night-surface="home"] .v3-cinema-hero .hero-copy{
+  margin:0 0 6px;max-width:50em;color:#c9c5d0;font-size:14px;line-height:1.75;
+}
+body[data-night-surface="home"] .v3-cinema-hero .v3-campaign-link{
+  min-height:40px;padding:7px 0;gap:20px;
+}
+body[data-night-surface="home"] .v3-cinema-hero .cta-row{
+  grid-area:actions;display:flex;flex-direction:column;align-items:stretch;justify-content:center;margin:0;gap:8px;
+}
+body[data-night-surface="home"] .v3-cinema-hero .cta-row .btn{
+  width:100%;min-height:44px;justify-content:center;text-align:center;white-space:normal;
+}
+body[data-night-surface="home"] .home-release-feature{margin-top:0;padding-block:10px 14px}
+@media(max-width:1100px){
+ body[data-night-surface="home"] .v3-cinema-hero .hero-content{
+   grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+   grid-template-areas:"eyebrow editorial" "logo editorial" "debut editorial" "actions actions";
+   row-gap:10px;
+ }
+ body[data-night-surface="home"] .v3-cinema-hero .cta-row{flex-direction:row;justify-content:flex-start;flex-wrap:wrap;margin:9px 0 0}
+ body[data-night-surface="home"] .v3-cinema-hero .cta-row .btn{width:auto}
+}
+@media(max-width:980px){
+ body[data-night-surface="home"] .v3-hero-stage{height:clamp(320px,55vw,530px)}
+ body[data-night-surface="home"] .v3-cinema-hero .hero-title{width:min(100%,290px)}
+ body[data-night-surface="home"] .v3-cinema-hero .v3-campaign-controls{padding:0}
+ body[data-night-surface="home"] .v3-cinema-hero .v3-campaign-controls button{min-height:66px}
+}
+@media(max-width:700px){
+ body[data-night-surface="home"] .v3-hero.v3-cinema-hero{width:100%;margin:0}
+ body[data-night-surface="home"] .v3-hero-stage{height:clamp(280px,80vw,410px)}
+ body[data-night-surface="home"] .v3-cinema-hero .hero-content{
+   grid-template-columns:minmax(0,1fr);grid-template-areas:"eyebrow" "logo" "editorial" "debut" "actions";
+   padding:25px 20px 28px;gap:15px;
+ }
+ body[data-night-surface="home"] .v3-cinema-hero .hero-title{width:min(100%,242px)}
+ body[data-night-surface="home"] .v3-cinema-hero .v3-hero-editorial{border:0;border-top:1px solid #36323e;padding:17px 0 0}
+ body[data-night-surface="home"] .v3-cinema-hero .hero-debut{margin:3px 0 0}
+ body[data-night-surface="home"] .v3-cinema-hero .v3-campaign-title{font-size:clamp(27px,8vw,38px)}
+ body[data-night-surface="home"] .v3-cinema-hero .cta-row{margin:0}
+ body[data-night-surface="home"] .v3-cinema-hero .v3-hero-photo figcaption{padding:0 13px;height:48px;min-height:48px;gap:6px}
+ body[data-night-surface="home"] .v3-stage-caption{font-size:9px;letter-spacing:.06em}
+ body[data-night-surface="home"] .v3-stage-pager{gap:4px}
+ body[data-night-surface="home"] .v3-stage-pager>span{font-size:9px;letter-spacing:.06em}
+}
+@media(max-width:560px){
+ body[data-night-surface="home"] .v3-cinema-hero .v3-campaign-controls button{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:4px;min-height:64px;padding:8px 10px}
+ body[data-night-surface="home"] .v3-cinema-hero .v3-campaign-controls button:nth-child(3){border-right:0}
+ body[data-night-surface="home"] .v3-cinema-hero .hero-official-logo{max-width:242px}
+ body[data-night-surface="home"] .home-release-feature{margin-top:0}
+}
