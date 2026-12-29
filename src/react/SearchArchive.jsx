@@ -44,17 +44,17 @@ export function SearchArchive({catalog,dimensions={}}) {
   return <main>
     <section className="section archive-intro v3-search-intro"><div className="container v3-search-grid">
       <div className="v3-search-copy">
-        <span className="v3-archive-number">04 / COMPLETE ARCHIVE</span>
+        <div className="v3-search-identity"><span className="v3-archive-number">04 / COMPLETE ARCHIVE</span>
         <span className="section-kicker">The Complete NIGHT Archive</span>
-        <h1 className="section-title">Find your NIGHT.</h1>
-        <p className="search-scope">앨범·공연·멤버·콘텐츠 등 {catalog.records.length}개 아카이브 항목을 검색합니다. 개별 사진 검색은 제공하지 않습니다.</p>
+        <h1 className="section-title">Find your NIGHT.</h1></div>
+        <div className="v3-search-context"><p className="search-scope">앨범·공연·멤버·콘텐츠 등 {catalog.records.length}개 아카이브 항목을 검색합니다. 개별 사진 검색은 제공하지 않습니다.</p>
         <p className="section-desc">사진은 갤러리에서, 자체 콘텐츠와 인터뷰는 콘텐츠에서 바로 찾아보세요.</p>
         <ArchiveHubTabs current="archive"/>
-        <div className="archive-shortcuts"><a href="gallery.html">GALLERY ↗</a><a href="contents.html">CONTENTS ↗</a><a href="discography.html">DISCOGRAPHY ↗</a><a href="listen.html">LISTEN ↗</a><a href="fanclub.html">LUNA ↗</a><a href="notice.html">NOTICE ↗</a></div>
+        <div className="archive-shortcuts"><a href="gallery.html">GALLERY ↗</a><a href="contents.html">CONTENTS ↗</a><a href="discography.html">DISCOGRAPHY ↗</a><a href="listen.html">LISTEN ↗</a><a href="fanclub.html">LUNA ↗</a><a href="notice.html">NOTICE ↗</a></div></div>
       </div>
       <aside className="v3-search-console" aria-label="NIGHT 통합 검색 도구">
-        <span className="section-kicker">SEARCH THE RECORDS</span><h2>{catalog.records.length} ARCHIVES.</h2>
-        <p>검색어를 입력하거나 바로 검색을 선택해 원하는 기록으로 이동하세요.</p>
+        <div className="v3-search-console-identity"><span className="section-kicker">SEARCH THE RECORDS</span><h2>{catalog.records.length} ARCHIVES.</h2>
+        <p>검색어를 입력하거나 바로 검색을 선택해 원하는 기록으로 이동하세요.</p></div>
       <form id="archive-search-form" role="search" onSubmit={event=>{event.preventDefault();document.getElementById("archive-results")?.scrollIntoView({block:"start"});}} onReset={event=>{event.preventDefault();change({query:'',category:'all',sort:'category'});}}>
         <label htmlFor="archive-query">전체 아카이브 검색</label>
         <div className="archive-search-row"><input id="archive-query" type="search" placeholder="앨범, 멤버 이름 또는 콘텐츠" autoComplete="off" value={state.query} disabled={!ready} onChange={event=>change({query:event.target.value})}/><button type="reset" disabled={!ready}>초기화</button></div>
