@@ -33,11 +33,50 @@ test('current home photographs and functional destinations remain present',async
 
 test('home leads with search and keeps both books and behind galleries together',async()=>{
  const home=await readFile(new URL('../src/react/HomePage.jsx',import.meta.url),'utf8');
- assert.ok(home.includes('<Hero/><ResonanceBanner/><ConcertBanner/><HomeGuide updates={updates}/><PhotoBooks/>'));
+ assert.ok(home.includes('<Hero/><ReleaseLinks update={updates.find(item=>item.release)}/><LatestProjects/><HomeGuide updates={updates}/><PhotoBooks/>'));
  assert.ok(home.includes('href="#photobooks"')&&home.includes('id="photobooks"'));
  const books=home.split('function PhotoBooks()')[1].split('function EditorialFeature')[0];
  for(const slug of ['code-night','wolhaya']){
    assert.ok(books.includes('href="'+slug+'.html"'));
    assert.ok(books.includes('href="'+slug+'-behind.html"'));
  }
+});
+
+test('five Home campaigns and latest projects reuse only the published group poster files',async()=>{
+ const home=await readFile(new URL('../src/react/HomePage.jsx',import.meta.url),'utf8');
+ const campaigns=home.split('const v3Campaigns=[')[1].split('];')[0];
+ for(const [id,href,src] of [
+   ['night','about-night.html','home-hero-night.webp'],
+   ['fever','fever-2031.html','fever/008.webp'],
+   ['luna','luna9.html','luna9/LUNA_9TH_NIGHT_FLIGHT_19_OFFICIAL_RECRUITMENT_POSTER.webp'],
+   ['eternal','eternal-night-2031.html','eternal-night/poster-01.webp'],
+   ['resonance','season-greetings-2032.html','resonance/10_F.webp']
+ ]){
+   const campaign=campaigns.split('\n').find(line=>line.includes("id:'"+id+"'"));
+   assert.ok(campaign?.includes("href:'"+href+"'"),id);
+   assert.ok(campaign.includes("src:'assets/images/"+src+"'"),id);
+ }
+ assert.equal((campaigns.match(/\{id:/g)||[]).length,5);
+ assert.ok(home.includes("String(v3Campaigns.length).padStart(2,'0')"));
+ assert.ok(home.includes('function LatestProjects()'));
+ assert.ok(home.includes('<a className="home-project-card" href={campaign.href}'));
+ assert.ok(home.includes('width={campaign.width} height={campaign.height}'));
+ assert.match(css,/grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
+});
+
+test('editorial refinement keeps the campaign rail stretched and original images uncropped',()=>{
+ assert.match(css,/\.v3-hero\{\s*place-items:stretch/);
+ assert.match(css,/\.v3-campaign-controls\{\s*width:100%;align-self:stretch;justify-self:stretch/);
+ assert.match(css,/\.home-project-grid\{grid-template-columns:minmax\(0,1\.6fr\) minmax\(0,1fr\)/);
+ assert.match(css,/\.v3-hero\[data-campaign\] \.hero-image\{height:clamp\(242px,68vw,344px\)/);
+});
+
+test('cinema HOME opens on the five original campaign visuals before the release actions',async()=>{
+ const home=await readFile(new URL('../src/react/HomePage.jsx',import.meta.url),'utf8');
+ assert.ok(home.includes('<main><Hero/><ReleaseLinks'));
+ assert.match(home,/className="v3-hero-stage"/);
+ assert.ok(home.includes('className="v3-stage-prev"')&&home.includes('className="v3-stage-next"'));
+ assert.match(css,/grid-template-areas:"photo" "switcher" "copy"/);
+ assert.match(css,/width:min\(1760px,100%\)/);
+ assert.match(css,/\.v3-hero-stage \.hero-image\{[\s\S]*?object-fit:contain/);
 });
