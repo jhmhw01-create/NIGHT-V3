@@ -36,3 +36,19 @@ test('2030 SOMETIME appears first with release date, tracks, two versions and ar
   const html=renderCollections(page.contentHtml,{albums});
   assert.ok(html.indexOf('id=\"sometime\"')<html.indexOf('id=\"rest\"'));
 });
+
+test('cinema MUSIC keeps the canonical album art, MV still and direct catalog access',async()=>{
+ const react=await readFile(new URL('../src/react/ArchivePages.jsx',import.meta.url),'utf8');
+ const disco=await readFile(new URL('../public/assets/css/discography-fashion.css',import.meta.url),'utf8');
+ const listen=await readFile(new URL('../public/assets/css/listen-fashion.css',import.meta.url),'utf8');
+ assert.ok(react.includes("music-hero v3-music-cinema"));
+ assert.ok(react.includes('src="assets/images/fever/008.webp"'));
+ assert.ok(react.includes('src="assets/images/fever/097.webp"'));
+ assert.ok(react.includes('href="#music-catalog"')&&react.includes('id="music-catalog"'));
+ for(const css of [disco,listen]){
+   assert.match(css,/\.v3-music-cinema \.music-hero-grid\{\s*width:min\(1760px,100%\)/);
+   assert.match(css,/\.v3-music-cinema \.music-feature-image img\{[\s\S]*?object-fit:contain/);
+ }
+ const data=JSON.parse(await readFile(new URL('../src/pages/listen.json',import.meta.url),'utf8'));
+ assert.equal((data.contentHtml.match(/<audio controls/g)||[]).length,19);
+});

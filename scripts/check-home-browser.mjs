@@ -356,7 +356,13 @@ try {
   await until(()=>evalPage('document.querySelector(".music-feature-image img").naturalWidth===1536'),'FEVER original album feature');
   assert.equal(await evalPage('document.querySelectorAll(".discography-list .year-folder").length>=9'),true);
   assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+  assert.equal(await evalPage('document.querySelector(".music-feature-image").getBoundingClientRect().width>innerWidth*.93'),true,'discography large visual stage');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".music-feature-image img")).objectFit'),'contain');
+  assert.equal(await evalPage('document.querySelectorAll(".discography-list article.discography-card,.discography-list article.album-card").length'),20);
   await screenshot('night-music-discography-desktop');
+  await click('.music-page-tabs a[href="#music-catalog"]');
+  await until(()=>evalPage('location.hash==="#music-catalog" && !!document.querySelector("#music-catalog")'),'direct release catalog jump');
+
   assert.equal(await evalPage('document.querySelectorAll(".v3-music-shelf-card").length'),3);
   await evalPage('document.querySelector(".v3-music-shelf").scrollIntoView({block:"start",behavior:"instant"});true');
   await until(()=>evalPage('[...document.querySelectorAll(".v3-music-shelf-card img")].every(img=>img.naturalWidth>0)'),'three original recent release artworks');
@@ -392,7 +398,12 @@ try {
   assert.equal(await evalPage('document.querySelector("h1").textContent.trim()'),'Listen');
   await until(()=>evalPage('document.querySelector(".music-feature-image img").naturalWidth===1600'),'original MV still');
   assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+  assert.equal(await evalPage('document.querySelector(".music-feature-image").getBoundingClientRect().width>innerWidth*.93'),true,'listen wide visual stage');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".music-feature-image img")).objectFit'),'contain');
   await screenshot('night-music-listen-desktop');
+  await click('.music-page-tabs a[href="#music-catalog"]');
+  await until(()=>evalPage('location.hash==="#music-catalog" && !!document.querySelector("#music-catalog")'),'direct title-track catalog jump');
+
   await evalPage('document.getElementById("v3-music-query").focus();true');
   await cdp('Input.insertText',{text:'CINEMATIC'});
   await until(()=>evalPage('!!document.querySelector(".v3-music-results a[href=\\\"#cinematic\\\"]")'),'track quick search');
