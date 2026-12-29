@@ -63,3 +63,10 @@ test('five Home campaigns and latest projects reuse only the published group pos
  assert.ok(home.includes('width={campaign.width} height={campaign.height}'));
  assert.match(css,/grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
 });
+
+test('editorial refinement keeps the campaign rail stretched and original images uncropped',()=>{
+ assert.match(css,/\.v3-hero\{\s*place-items:stretch/);
+ assert.match(css,/\.v3-campaign-controls\{\s*width:100%;align-self:stretch;justify-self:stretch/);
+ assert.match(css,/\.home-project-grid\{grid-template-columns:minmax\(0,1\.6fr\) minmax\(0,1fr\)/);
+ assert.match(css,/\.v3-hero\[data-campaign\] \.hero-image\{height:clamp\(242px,68vw,344px\)/);
+});

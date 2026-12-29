@@ -56,13 +56,13 @@ function LatestProjects(){
   ];
   return <section className="container home-latest-projects" aria-labelledby="latest-projects-heading">
     <header className="home-projects-heading">
-      <div><span className="section-kicker">NIGHT · LATEST PROJECTS</span><h2 id="latest-projects-heading">Beyond the stage.</h2></div>
+      <div><span className="section-kicker">NIGHT · OFFICIAL HIGHLIGHTS</span><h2 id="latest-projects-heading">Latest Projects.</h2></div>
       <p>공연부터 시즌그리팅까지, NIGHT의 새로운 공식 기록을 만나보세요.</p>
     </header>
     <div className="home-project-grid">
-      {projects.map(({campaign,kind,meta,description})=><a className="home-project-card" href={campaign.href} data-project={campaign.id} key={campaign.id}>
+      {projects.map(({campaign,kind,meta,description},index)=><a className="home-project-card" href={campaign.href} data-project={campaign.id} key={campaign.id}>
         <figure><img src={campaign.src} width={campaign.width} height={campaign.height} alt={campaign.alt} loading="lazy" decoding="async"/></figure>
-        <div className="home-project-copy"><small>{kind}</small><h3>{campaign.title}</h3><span className="home-project-meta">{meta}</span><p>{description}</p><strong>{campaign.action} <span aria-hidden="true">↗</span></strong></div>
+        <div className="home-project-copy"><div className="home-project-index"><small>{kind}</small><span aria-hidden="true">0{index+1} / 02</span></div><h3>{campaign.title}</h3><span className="home-project-meta">{meta}</span><p>{description}</p><strong>{campaign.action} <span aria-hidden="true">↗</span></strong></div>
       </a>)}
     </div>
   </section>;
