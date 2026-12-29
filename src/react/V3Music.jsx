@@ -9,7 +9,7 @@ const recent=[
 
 export function V3MusicShelf({listen=false}){
  return <section className="v3-music-shelf" aria-labelledby="v3-shelf-heading">
-   <header><div><span className="section-kicker">NIGHT · RECENT RELEASES</span><h2 id="v3-shelf-heading">Before FEVER.</h2></div><p>{listen?'이전 타이틀곡을 선택해 음원으로 이동하세요.':'이전 앨범을 선택해 공식 앨범 기록을 펼쳐보세요.'}</p></header>
+   <header><div><span className="section-kicker">NIGHT · BEFORE FEVER</span><h2 id="v3-shelf-heading">{listen?'Recent Title Tracks.':'Recent Releases.'}</h2></div><p>{listen?'이전 타이틀곡을 선택해 음원으로 이동하세요.':'이전 앨범을 선택해 공식 앨범 기록을 펼쳐보세요.'}</p></header>
    <div className="v3-music-shelf-grid">{recent.map(item=><a href={'#'+(listen?item.listen:item.release)} className="v3-music-shelf-card" key={item.album}>
      <img src={item.src} alt={item.alt} loading="lazy" decoding="async"/><div><small>{item.date}</small><h3>{listen?item.track:item.album}</h3><p>{listen?item.album:item.track}</p><span>{listen?'LISTEN':'ALBUM INFO'} ↗</span></div>
    </a>)}</div>
