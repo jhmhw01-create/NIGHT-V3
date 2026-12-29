@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "summary": {
     "images": 3103,
-    "bytes": 379240454,
+    "bytes": 379168520,
     "exactDuplicateGroups": 0,
     "literalReferenceFound": 2773,
     "knownDynamic": 330,
@@ -1906,7 +1906,7 @@
     },
     "assets/images/resonance": {
       "files": 50,
-      "bytes": 8317882
+      "bytes": 8245948
     },
     "assets/images/return/album": {
       "files": 98,
