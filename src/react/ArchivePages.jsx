@@ -337,16 +337,30 @@ export function ArchivePage({route,nodes}) {
       if(index>=0)children.splice(index,0,<p key="v3-group-title" className="v3-group-title">FIVE MEMBERS. ONE NIGHT.</p>);
       children.push(<nav key="v3-group-links" className="v3-profile-quick" aria-label="NIGHT 공식 기록 바로가기"><a href="history.html">GROUP HISTORY ↗</a><a href="fanclub.html">LUNA ↗</a></nav>);
     }
+    if(route==='about-night.html'&&cls.has('about-night-hero')&&node.tag==='section'){
+      const photoIndex=node.children.findIndex(child=>typeof child!=='string'&&child.tag==='img');
+      if(photoIndex>=0)children.splice(photoIndex+1,0,<div key="v3-group-image-caption" className="v3-group-image-caption"><span>CASTLE ENTERTAINMENT / NIGHT</span><span>OFFICIAL GROUP PROFILE</span></div>);
+    }
     if(v3Member&&cls.has('member-profile-copy')){
+      // The full, original facts are rendered once in the permanently visible profile-info section below.
+      children=children.filter((child,i)=>typeof node.children[i]==='string'||!classes(node.children[i]).has('profile-lines-extended'));
       children.unshift(<div key="v3-member-name" className="v3-member-cover-title"><span>MEMBER {v3Member.number} / 05 · OFFICIAL PROFILE</span><p>{v3Member.name}</p></div>);
       children.push(<V3MemberSignature key="v3-member-signature" member={v3Member}/>);
-      children.push(<nav key="v3-member-links" className="v3-profile-quick" aria-label="멤버 상세 기록 바로가기"><a href="#physical-profile">PHYSICAL PROFILE</a><a href="#v3-personal-archive">PERSONAL ARCHIVE</a></nav>);
+      children.push(<nav key="v3-member-links" className="v3-profile-quick" aria-label="멤버 상세 기록 바로가기"><a href="#profile-facts">PROFILE INFO</a><a href="#physical-profile">PHYSICAL PROFILE</a><a href="#v3-personal-archive">PERSONAL ARCHIVE</a></nav>);
     }
     if(v3Member&&cls.has('portrait')&&node.tag==='div'){
       children.push(<div key="v3-portrait-caption" className="v3-portrait-caption"><span>NIGHT / {v3Member.name}</span><span>{v3Member.number} — 05</span></div>);
     }
     if(v3Member&&node.tag==='section'&&cls.has('member-profile-hero')){
-      return <div key={key} className="v3-member-opening">{createElement(node.tag,props,...children)}<V3PersonalHighlights member={v3Member}/></div>;
+      const facts=descendants(node,child=>classes(child).has('profile-lines-extended'))[0];
+      return <div key={key} className="v3-member-opening">
+        {createElement(node.tag,props,...children)}
+        {facts&&<section className="section-tight v3-member-facts" id="profile-facts" aria-labelledby="v3-member-facts-heading">
+          <div className="container"><header className="v3-personal-head"><div><span className="section-kicker">{v3Member.name} · OFFICIAL PROFILE</span><h2 id="v3-member-facts-heading">Profile.</h2></div><p className="section-desc">멤버의 기본 프로필과 공식 정보를 확인하세요.</p></header>
+          {render(facts,'v3-member-facts-original')}</div>
+        </section>}
+        <V3PersonalHighlights member={v3Member}/>
+      </div>;
     }
     if(node.tag==='section'){
       const profile=profileSection(route,node);
