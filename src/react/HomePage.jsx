@@ -82,7 +82,8 @@ function Hero(){
   }
   return <section className="hero v3-hero v3-cinema-hero" aria-label="NIGHT 공식 아티스트와 주요 활동" data-campaign={campaign.id}>
     <figure className="v3-hero-photo">
-      <div className="v3-hero-stage" style={{'--night-campaign-art':'url("'+campaign.src+'")'}}>
+      <div className="v3-hero-stage">
+        <div className="v3-stage-ambience" aria-hidden="true" style={{backgroundImage:'url("'+campaign.src+'")'}}/>
         <img alt={campaign.alt} className="hero-image" src={campaign.src} width={campaign.width} height={campaign.height} fetchPriority="high" decoding="async"/>
       </div>
       <figcaption>
