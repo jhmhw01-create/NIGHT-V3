@@ -192,7 +192,7 @@ body.contents-page .v3-archive-cinema .archive-hub-feature h2{font:400 clamp(34p
 body.contents-page .v3-archive-feature-heading p{font-size:14px;line-height:1.75;color:#bfb9c8;max-width:420px;margin:0;word-break:keep-all}
 body.contents-page .v3-archive-feature-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,42px);align-items:stretch}
 body.contents-page .v3-archive-feature-list a{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:0;min-width:0;align-items:start;background:transparent;border:0;border-bottom:1px solid #45414d;text-decoration:none;overflow:visible}
-body.contents-page .v3-archive-feature-list a img{display:block;width:100%;height:clamp(190px,21vw,310px);aspect-ratio:auto;object-fit:contain;object-position:center;background:#111116}
+body.contents-page .v3-archive-feature-list img{display:block;width:100%;height:clamp(190px,21vw,310px);aspect-ratio:auto;object-fit:contain;object-position:center;background:#111116}
 body.contents-page .v3-archive-feature-list a>div{display:flex;flex-direction:column;min-width:0;padding:18px 0 15px;gap:6px}
 body.contents-page .v3-archive-feature-list small{color:#c0b7cf;font-size:10px;letter-spacing:.1em;line-height:1.65}
 body.contents-page .v3-archive-feature-list strong{font:400 clamp(23px,2.6vw,38px)/1.1 Georgia,"Noto Serif CJK KR",serif;letter-spacing:-.025em;color:#f0edf6;margin:5px 0;overflow-wrap:anywhere}
@@ -214,7 +214,7 @@ body.contents-page main .section-title{font-family:Georgia,"Times New Roman","No
  body.contents-page .v3-archive-cinema .archive-hub-feature{padding:20px 0 25px}
  body.contents-page .v3-archive-feature-list{grid-template-columns:minmax(0,1fr);gap:20px}
  body.contents-page .v3-archive-feature-list a{grid-template-columns:minmax(0,120px) minmax(0,1fr);grid-template-rows:auto;gap:13px;padding-bottom:13px}
- body.contents-page .v3-archive-feature-list a img{height:108px;aspect-ratio:auto}
+ body.contents-page .v3-archive-feature-list img{height:108px;aspect-ratio:auto}
  body.contents-page .v3-archive-feature-list a>div{padding:3px 0;gap:4px}
  body.contents-page .v3-archive-feature-list strong{font-size:23px;margin:3px 0}
 }
