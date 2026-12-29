@@ -21,7 +21,8 @@ test('fanclub details preserve existing photos and all season viewers',async()=>
     assert.equal(after.filter(node=>node.props.id==='sg-viewer').length,route.startsWith('season-')?1:0);
     assert.ok(!after.some(node=>node.tag==='script'));
   }
-  assert.equal(images,234);assert.equal(photos,94);
+  // 2032 RESONANCE has five fewer public photos after the owner withdrew the individual uniform shots.
+  assert.equal(images,229);assert.equal(photos,89);
 });
 
 test('RESONANCE calendar photos run from January to December',async()=>{
