@@ -80,15 +80,27 @@ function Hero(){
     const image=new Image();image.src=v3Campaigns[index].src;
     image.decode().catch(()=>{}).then(()=>{if(ticket===selectionTicket.current)setSelected(index);});
   }
-  return <section className="hero v3-hero" aria-label="NIGHT 공식 아티스트와 주요 활동" data-campaign={campaign.id}>
+  return <section className="hero v3-hero v3-cinema-hero" aria-label="NIGHT 공식 아티스트와 주요 활동" data-campaign={campaign.id}>
     <figure className="v3-hero-photo">
-      <img alt={campaign.alt} className="hero-image" src={campaign.src} width={campaign.width} height={campaign.height} fetchPriority="high" decoding="async"/>
-      <figcaption><span>CASTLE ENTERTAINMENT / NIGHT</span><span>{campaign.number} — {String(v3Campaigns.length).padStart(2,'0')}</span></figcaption>
+      <div className="v3-hero-stage" style={{'--night-campaign-art':'url("'+campaign.src+'")'}}>
+        <img alt={campaign.alt} className="hero-image" src={campaign.src} width={campaign.width} height={campaign.height} fetchPriority="high" decoding="async"/>
+      </div>
+      <figcaption>
+        <span className="v3-stage-caption">{campaign.label} <span aria-hidden="true">/</span> {campaign.sub}</span>
+        <div className="v3-stage-pager">
+          <button type="button" className="v3-stage-prev" aria-label="이전 캠페인" onClick={()=>chooseCampaign((selected+v3Campaigns.length-1)%v3Campaigns.length)}>←</button>
+          <span aria-live="polite">{campaign.number} — {String(v3Campaigns.length).padStart(2,'0')}</span>
+          <button type="button" className="v3-stage-next" aria-label="다음 캠페인" onClick={()=>chooseCampaign((selected+1)%v3Campaigns.length)}>→</button>
+        </div>
+      </figcaption>
     </figure>
-    <div className="hero-content" aria-live="polite">
+    <div className="v3-campaign-controls" role="group" aria-label="공식 콘텐츠 선택">
+      {v3Campaigns.map((item,i)=><button key={item.id} type="button" aria-pressed={selected===i} onClick={()=>chooseCampaign(i)}><span className="v3-campaign-num">{item.number}</span><span className="v3-campaign-label"><strong>{item.label}</strong><small>{item.sub}</small></span><span className="v3-campaign-indicator" aria-hidden="true">{selected===i?'●':'○'}</span></button>)}
+    </div>
+    <div className="hero-content">
       <p className="eyebrow">NIGHT · OFFICIAL WEBSITE</p>
       <h1 className="hero-title"><img className="hero-official-logo" src="assets/images/branding/NIGHT_OFFICIAL_LOGO_VER2_ORIGINAL_SILVER.png" width="2048" height="682" alt="" decoding="async"/><span className="night-logo-text">NIGHT</span></h1>
-      <div className="v3-hero-editorial">
+      <div className="v3-hero-editorial" aria-live="polite">
         <p className="v3-campaign-eyebrow">{campaign.eyebrow}</p>
         <h2 className="v3-campaign-title">{campaign.title}</h2>
         <p className="hero-copy">{campaign.description}</p>
@@ -99,9 +111,6 @@ function Hero(){
         <a className="btn" href="#members">MEET THE MEMBERS</a>
         <a className="btn secondary" href="#photobooks">PHOTO BOOKS</a><a className="btn secondary" href="fanclub.html">OFFICIAL FANCLUB</a>
       </div>
-    </div>
-    <div className="v3-campaign-controls" role="group" aria-label="공식 콘텐츠 선택">
-      {v3Campaigns.map((item,i)=><button key={item.id} type="button" aria-pressed={selected===i} onClick={()=>chooseCampaign(i)}><span className="v3-campaign-num">{item.number}</span><span className="v3-campaign-label"><strong>{item.label}</strong><small>{item.sub}</small></span><span className="v3-campaign-indicator" aria-hidden="true">{selected===i?'●':'○'}</span></button>)}
     </div>
   </section>;
 }
@@ -123,5 +132,5 @@ export function HomePage({updates=[]}) {
     elements.forEach(el => observer.observe(el));
     return () => observer.disconnect();
   }, []);
-  return <main><ReleaseLinks update={updates.find(item=>item.release)}/><Hero/><LatestProjects/><HomeGuide updates={updates}/><PhotoBooks/><About/><Members/><EditorialFeature/><ArchiveLinks/><Fanclub/></main>;
+  return <main><Hero/><ReleaseLinks update={updates.find(item=>item.release)}/><LatestProjects/><HomeGuide updates={updates}/><PhotoBooks/><About/><Members/><EditorialFeature/><ArchiveLinks/><Fanclub/></main>;
 }

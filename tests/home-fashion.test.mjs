@@ -33,7 +33,7 @@ test('current home photographs and functional destinations remain present',async
 
 test('home leads with search and keeps both books and behind galleries together',async()=>{
  const home=await readFile(new URL('../src/react/HomePage.jsx',import.meta.url),'utf8');
- assert.ok(home.includes('<Hero/><LatestProjects/><HomeGuide updates={updates}/><PhotoBooks/>'));
+ assert.ok(home.includes('<Hero/><ReleaseLinks update={updates.find(item=>item.release)}/><LatestProjects/><HomeGuide updates={updates}/><PhotoBooks/>'));
  assert.ok(home.includes('href="#photobooks"')&&home.includes('id="photobooks"'));
  const books=home.split('function PhotoBooks()')[1].split('function EditorialFeature')[0];
  for(const slug of ['code-night','wolhaya']){
@@ -69,4 +69,14 @@ test('editorial refinement keeps the campaign rail stretched and original images
  assert.match(css,/\.v3-campaign-controls\{\s*width:100%;align-self:stretch;justify-self:stretch/);
  assert.match(css,/\.home-project-grid\{grid-template-columns:minmax\(0,1\.6fr\) minmax\(0,1fr\)/);
  assert.match(css,/\.v3-hero\[data-campaign\] \.hero-image\{height:clamp\(242px,68vw,344px\)/);
+});
+
+test('cinema HOME opens on the five original campaign visuals before the release actions',async()=>{
+ const home=await readFile(new URL('../src/react/HomePage.jsx',import.meta.url),'utf8');
+ assert.ok(home.includes('<main><Hero/><ReleaseLinks'));
+ assert.match(home,/className="v3-hero-stage"/);
+ assert.ok(home.includes('className="v3-stage-prev"')&&home.includes('className="v3-stage-next"'));
+ assert.match(css,/grid-template-areas:"photo" "switcher" "copy"/);
+ assert.match(css,/width:min\(1760px,100%\)/);
+ assert.match(css,/\.v3-hero-stage \.hero-image\{[\s\S]*?object-fit:contain/);
 });
