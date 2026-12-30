@@ -451,7 +451,13 @@ try {
   assert.equal(await evalPage('document.querySelector("h1").textContent.trim()'),'History');
   assert.equal(await evalPage('document.querySelectorAll(".history-timeline .year-folder").length'),9);
   assert.equal(await evalPage('document.querySelectorAll(".archive-page-tabs a").length'),4);
+  assert.equal(await evalPage('document.querySelectorAll(".archive-timeline-feature .v3-archive-feature-list a").length'),5);
+  assert.equal(await evalPage('!!document.querySelector(".archive-timeline-feature a[href=\\\"eternal-night-2031.html\\\"]") && !!document.querySelector(".archive-timeline-feature a[href=\\\"season-greetings-2032.html\\\"]")'),true);
+  await until(()=>evalPage('[...document.querySelectorAll(".archive-timeline-feature img")].every(img=>img.naturalWidth>0)'),'five approved timeline feature artworks');
   await screenshot('night-archive-history-desktop');
+  await click('.archive-hub-actions a[href="#archive-timeline"]');
+  await until(()=>evalPage('location.hash==="#archive-timeline"'),'direct timeline jump');
+
   assert.equal(await evalPage('document.querySelectorAll(".v3-history-year-nav a").length'),9);
   await click('.v3-history-year-nav a[href="#history-2031"]');
   await until(()=>evalPage('document.querySelector("#history-2031").getBoundingClientRect().height>0'),'2031 timeline opens');
@@ -467,6 +473,8 @@ try {
   await until(()=>evalPage('document.querySelector(".archive-visual-pair img").naturalWidth===1536'),'original gallery visual');
   assert.equal(await evalPage('document.querySelectorAll(".v3-behind-link").length'),2);
   await until(()=>evalPage('[...document.querySelectorAll(".archive-visual-pair img")].every(img=>img.naturalWidth>0)'),'both original photo books');
+  assert.equal(await evalPage('document.querySelector(".archive-visual-pair").getBoundingClientRect().width>innerWidth*.85'),true,'full-width photobook showcase');
+  assert.equal(await evalPage('[...document.querySelectorAll(".archive-visual-pair img")].every(img=>getComputedStyle(img).objectFit==="contain")'),true);
   await screenshot('night-archive-gallery-desktop');
   await click('[data-collection-filter="visual"]');
   await until(()=>evalPage('document.querySelector("[data-collection-filter=visual]").getAttribute("aria-pressed")==="true" && document.querySelector("[data-collection-group=visual]").getBoundingClientRect().height>0'),'gallery collection filter');
@@ -484,6 +492,8 @@ try {
   assert.equal(await evalPage('getComputedStyle(document.body).backgroundColor'),'rgb(9, 9, 12)');
   assert.equal(await evalPage('document.querySelector("h1").textContent.trim()'),'Beyond the Stage.');
   await until(()=>evalPage('[...document.querySelectorAll(".v3-archive-feature-list img")].every(img=>img.naturalWidth>0)'),'three official content feature images');
+  assert.equal(await evalPage('document.querySelectorAll(".archive-story-feature .v3-archive-feature-list a").length'),3);
+  assert.equal(await evalPage('document.querySelector(".archive-story-feature .v3-archive-feature-list").getBoundingClientRect().width>innerWidth*.85'),true,'large content feature gallery');
   await screenshot('night-v3-archive-contents-home-desktop');
   await until(()=>evalPage('!document.querySelector("[data-content-filter=daily]").disabled'),'contents filter ready');
   await click('[data-content-filter="daily"]');
@@ -497,6 +507,7 @@ try {
   assert.equal(await evalPage('document.querySelectorAll(".archive-page-tabs a").length'),4);
   await delay(500);
   assert.equal(await evalPage('!!document.querySelector(".v3-search-console #archive-query")'),true);
+  assert.equal(await evalPage('document.querySelector(".v3-search-console").getBoundingClientRect().width>innerWidth*.85'),true,'full-width search console');
   await screenshot('night-archive-search-desktop');
   await click('.v3-search-results-jump');
   await until(()=>evalPage('location.hash==="#archive-results"'),'integrated archive search results shortcut');

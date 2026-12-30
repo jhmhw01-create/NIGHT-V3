@@ -136,3 +136,58 @@ body.archive-explorer #archive-filters button[aria-pressed=true]{border-color:#a
 body.archive-explorer .archive-result-card:hover{border-color:#aa9bd0}
 @media(max-width:860px){body.archive-explorer .v3-search-grid{grid-template-columns:minmax(0,1fr)}body.archive-explorer .v3-search-console{border-left:1px solid #3b3945;border-top:0;padding:24px}body.archive-explorer .v3-search-copy{padding:24px}body.archive-explorer .v3-results-heading{align-items:start;flex-direction:column;gap:12px}}
 @media(max-width:540px){body.archive-explorer .v3-search-copy,body.archive-explorer .v3-search-console{padding:20px 16px}body.archive-explorer .v3-search-copy .section-title{font-size:clamp(39px,10vw,52px)}body.archive-explorer .v3-search-console #archive-search-form{padding:12px}body.archive-explorer #archive-filters{padding:12px}}
+
+/* V3 ARCHIVE SEARCH · a typographic directory, wide query field and flat records. */
+body.archive-explorer .v3-search-intro{padding:0 0 34px}
+body.archive-explorer .v3-search-grid{display:grid;width:min(1480px,calc(100% - 96px));max-width:none;grid-template-columns:minmax(0,1fr);gap:0;align-items:stretch}
+body.archive-explorer .v3-search-copy{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);gap:clamp(25px,4vw,62px);align-items:end;background:transparent;border:0;padding:clamp(28px,4vw,56px) 0}
+body.archive-explorer .v3-search-identity,body.archive-explorer .v3-search-context{min-width:0}
+body.archive-explorer .v3-search-copy .v3-archive-number{font-size:10px;letter-spacing:.15em;color:#bfb6cc;margin:0 0 12px}
+body.archive-explorer .v3-search-copy .section-kicker{font-size:10px;color:#c9c2d2;letter-spacing:.14em}
+body.archive-explorer .v3-search-copy .section-title{font:400 clamp(46px,6.1vw,92px)/1 Georgia,serif;letter-spacing:-.045em;color:#f0edf6;margin:12px 0 0;overflow-wrap:anywhere}
+body.archive-explorer .v3-search-copy .search-scope{border:0;padding:0;margin:0 0 8px;font-size:15px;color:#ddd6e5;line-height:1.8}
+body.archive-explorer .v3-search-context .section-desc{font-size:13px;margin:0 0 12px;color:#bfb9c8}
+body.archive-explorer .archive-page-tabs{gap:0 16px;margin:0}
+body.archive-explorer .archive-page-tabs a{background:transparent;border:0;border-bottom:1px solid #45414d;border-radius:0;padding:10px 1px;min-height:44px;color:#c9c3d1;font-size:11px;letter-spacing:.07em}
+body.archive-explorer .archive-page-tabs a[aria-current="page"]{background:transparent;color:#f6f2fa;border-bottom:2px solid #d9d0e6}
+body.archive-explorer .archive-shortcuts{margin:10px 0 0;gap:6px 15px}
+body.archive-explorer .archive-shortcuts a{background:transparent;border:0;border-bottom:1px solid #625c6e;border-radius:0;padding:8px 0;color:#ded7e8;font-size:10px;letter-spacing:.08em}
+body.archive-explorer .v3-search-console{display:grid;grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);grid-template-areas:"identity query" "identity suggestions" "status jump";align-items:start;gap:14px clamp(24px,4vw,64px);background:radial-gradient(ellipse at 0% 0%,#211e2b,#0f0f14 60%);border:0;border-block:1px solid #45414d;padding:clamp(24px,3.4vw,48px) clamp(16px,3vw,40px)}
+body.archive-explorer .v3-search-console-identity{grid-area:identity;min-width:0}
+body.archive-explorer .v3-search-console-identity .section-kicker{font-size:10px;color:#cbc2d7;letter-spacing:.14em}
+body.archive-explorer .v3-search-console-identity h2{font:400 clamp(34px,5vw,72px)/1.06 Georgia,serif;color:#f6f0fa;letter-spacing:-.035em;margin:12px 0}
+body.archive-explorer .v3-search-console-identity p{font-size:14px;line-height:1.8;color:#c2bccb;margin:0}
+body.archive-explorer .v3-search-console #archive-search-form{grid-area:query;padding:0;border:0;background:transparent;margin:0}
+body.archive-explorer .archive-search-row input{border-radius:0;background:#0d0d12;border-color:#70687c;font-size:18px;min-height:58px}
+body.archive-explorer .v3-search-console .search-suggestions{grid-area:suggestions;margin:0;gap:7px 10px}
+body.archive-explorer.archive-explorer .search-suggestions button{border:0;border-bottom:1px solid #625c6e;border-radius:0;background:transparent;color:#dfd8e8;padding:8px 3px;min-height:44px}
+body.archive-explorer .v3-search-console>p[role="status"]{grid-area:status;color:#c0b8cb;margin:0}
+body.archive-explorer .v3-search-results-jump{grid-area:jump;justify-self:start;margin:0;color:#e4dceb;border-color:#81778f}
+body.archive-explorer .v3-archive-results{padding-top:28px}
+body.archive-explorer .v3-results-heading{border-top:0;border-bottom:1px solid #45414d;padding:25px 0 20px;margin-bottom:18px}
+body.archive-explorer .v3-results-heading h2{font:400 clamp(34px,4.3vw,63px)/1.08 Georgia,serif;letter-spacing:-.035em;color:#f2edf6}
+body.archive-explorer #archive-filters{background:transparent;border:0;border-block:1px solid #45414d;padding:14px 0}
+body.archive-explorer #archive-filters button{background:transparent;border:0;border-bottom:1px solid #45414d;border-radius:0;color:#c1bac9}
+body.archive-explorer #archive-filters button[aria-pressed=true]{background:#24202d;border-bottom-color:#d5cce4;color:#f6f1fb}
+body.archive-explorer .archive-result-card{grid-template-columns:minmax(112px,155px) minmax(0,1fr);gap:22px;padding:0 0 22px;border:0;border-bottom:1px solid #45414d;background:transparent}
+body.archive-explorer .archive-result-card:hover,body.archive-explorer .archive-result-card:focus-visible{background:transparent;border-bottom-color:#d1c6e3}
+body.archive-explorer .archive-result-image{border:0;background:#111116;aspect-ratio:4/3}
+body.archive-explorer .archive-result-image img{object-fit:contain;filter:none;opacity:1}
+body.archive-explorer .archive-result-copy h2{font-size:clamp(24px,2.7vw,36px);letter-spacing:-.025em;color:#f1edf5}
+@media(max-width:860px){
+ body.archive-explorer .v3-search-grid{width:calc(100% - 40px)}
+ body.archive-explorer .v3-search-copy{grid-template-columns:minmax(0,1fr);gap:18px;padding:25px 0}
+ body.archive-explorer .v3-search-copy .section-title{font-size:clamp(43px,10vw,72px)}
+ body.archive-explorer .v3-search-console{grid-template-columns:minmax(0,1fr);grid-template-areas:"identity" "query" "suggestions" "status" "jump";gap:12px;padding:24px 16px}
+ body.archive-explorer .archive-result-card{grid-template-columns:minmax(0,120px) minmax(0,1fr)}
+}
+@media(max-width:560px){
+ body.archive-explorer .v3-search-copy{padding:22px 0;gap:15px}
+ body.archive-explorer .archive-page-tabs{gap:0 12px}
+ body.archive-explorer .archive-page-tabs a{font-size:10px}
+ body.archive-explorer .v3-search-console{padding:20px 12px}
+ body.archive-explorer .archive-search-row input{font-size:15px;min-height:50px}
+ body.archive-explorer .v3-search-console-identity h2{font-size:clamp(33px,9vw,48px)}
+ body.archive-explorer .archive-result-card{grid-template-columns:98px minmax(0,1fr);gap:14px;padding-bottom:18px}
+ body.archive-explorer .archive-result-copy h2{font-size:24px}
+}
