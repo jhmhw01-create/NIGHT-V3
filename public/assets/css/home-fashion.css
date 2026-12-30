@@ -718,3 +718,86 @@ body[data-night-surface="home"] .home-release-feature{margin-top:0;padding-block
  body[data-night-surface="home"] .v3-cinema-hero .hero-official-logo{max-width:242px}
  body[data-night-surface="home"] .home-release-feature{margin-top:0}
 }
+
+/* NIGHT V3 HOME · BLUE BLACK PREVIEW
+   Keep the original near-black luminance and photography. Add a restrained
+   midnight-blue undertone to the editorial canvas, navigation and separators. */
+body[data-night-surface="home"]{
+  --bg:#090d17;--bg-soft:#0e1420;--text:#f0f1f6;--silver:#dfe3ed;
+  --muted:#bdc5d4;--purple-soft:#b5bfd8;--line:rgba(190,204,230,.21);
+  background:#090d17;
+}
+body[data-night-surface="home"] #night-main-content>main{
+  background:#090d17;
+}
+body[data-night-surface="home"] .site-header{
+  background:rgba(9,13,23,.97);
+}
+body[data-night-surface="home"] .v3-hero.v3-cinema-hero{
+  background:#090d17;
+}
+body[data-night-surface="home"] .v3-cinema-hero .v3-hero-photo figcaption{
+  background:#080c15;border-color:#30394b;
+}
+body[data-night-surface="home"] .v3-cinema-hero .v3-campaign-controls{
+  background:#090d17;border-color:#30394b;
+}
+body[data-night-surface="home"] .v3-cinema-hero .v3-campaign-controls button{
+  border-right-color:#283248;
+}
+body[data-night-surface="home"] .v3-campaign-controls button[aria-pressed=true]{
+  background:linear-gradient(180deg,#182234,#0c121f);
+  border-top-color:#c0cce4;color:#f3f5fb;
+}
+body[data-night-surface="home"] .v3-campaign-controls button:hover{
+  background-color:#121b2c;
+}
+body[data-night-surface="home"] .home-release-feature{
+  background:#0e1420;border-color:#303b4f;
+}
+body[data-night-surface="home"] .home-guide,
+body[data-night-surface="home"] #members,
+body[data-night-surface="home"] .home-archive{
+  background:#0c111d;
+}
+body[data-night-surface="home"] .home-editorial,
+body[data-night-surface="home"] .home-fanclub{
+  background:#090d17;
+}
+body[data-night-surface="home"] .home-project-card figure{
+  background:radial-gradient(ellipse at center,#1b2233,#0c111b 76%);
+}
+body[data-night-surface="home"] .member-card img,
+body[data-night-surface="home"] .home-archive-card .v3-archive-image{
+  background:#0c111b;
+}
+body[data-night-surface="home"] .home-projects-heading,
+body[data-night-surface="home"] .home-project-card,
+body[data-night-surface="home"] .home-guide-intro,
+body[data-night-surface="home"] .home-updates,
+body[data-night-surface="home"] .book-grid article,
+body[data-night-surface="home"] .member-card,
+body[data-night-surface="home"] .home-archive-card{
+  border-color:#364156;
+}
+body[data-night-surface="home"] .home-project-copy p,
+body[data-night-surface="home"] .home-project-meta,
+body[data-night-surface="home"] .home-project-index span,
+body[data-night-surface="home"] .home-project-copy small,
+body[data-night-surface="home"] .home-projects-heading p,
+body[data-night-surface="home"] .member-card .member-role,
+body[data-night-surface="home"] .member-card .member-eng,
+body[data-night-surface="home"] .member-card .member-info::before,
+body[data-night-surface="home"] .home-archive-card small,
+body[data-night-surface="home"] .home-archive-card .archive-no{
+  color:#bdc5d4;
+}
+body[data-night-surface="home"] .home-project-copy strong{
+  border-top-color:#364156;color:#dfe3ed;
+}
+body[data-night-surface="home"] .home-guide input{
+  background:#0a101b;border-color:#4c5b75;color:#e7eaf3;
+}
+body[data-night-surface="home"] .home-guide button{
+  background:#142034;border-color:#697893;color:#e7eaf3;
+}
