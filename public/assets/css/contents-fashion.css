@@ -168,3 +168,61 @@ body.contents-page .contents-filter-panel{background:#111116;border:1px solid #3
 body.contents-page .contents-filters button[aria-pressed=true]{border-color:#aa9bd0}
 body.contents-page .content-card .contents-entry-action{color:#d5c8ee}
 body.contents-page .contents-text-entry:hover{border-color:#aa9bd0}
+
+/* V3 ARCHIVE cinema editorial · original pictorial records, full-width feature galleries. */
+body.contents-page .archive-hub-hero.v3-archive-cinema{padding:0 0 clamp(32px,4vw,58px);min-height:0;border:0;background:transparent}
+body.contents-page .v3-archive-cinema .archive-hub-grid{width:min(1480px,calc(100% - 96px));max-width:none;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "feature";gap:0;align-items:stretch}
+body.contents-page .v3-archive-cinema .archive-hub-copy{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:end;justify-content:stretch;border:0;background:transparent;padding:clamp(28px,4vw,56px) 0}
+body.contents-page .v3-archive-identity,body.contents-page .v3-archive-intro{min-width:0}
+body.contents-page .v3-archive-number{color:#bcb3c9;letter-spacing:.16em;font-size:10px;margin:0 0 12px}
+body.contents-page .v3-archive-cinema .archive-hub-copy .section-kicker{font-size:10px;color:#c9c2d2;letter-spacing:.14em}
+body.contents-page .v3-archive-cinema .archive-hub-copy h1.section-title{font:400 clamp(48px,6.4vw,94px)/1 Georgia,"Times New Roman",serif;letter-spacing:-.04em;color:#f2edf6;margin:10px 0 0;overflow-wrap:anywhere}
+body.contents-page .v3-archive-cinema .v3-archive-line{font:400 clamp(23px,2.4vw,35px)/1.13 Georgia,serif;color:#eeeaf4;border:0;padding:0;margin:0 0 12px;letter-spacing:-.025em}
+body.contents-page .v3-archive-cinema .archive-hub-copy .section-desc{font-size:14px;line-height:1.85;color:#c0bbc9;margin:0 0 12px;max-width:62ch}
+body.contents-page .v3-archive-cinema .archive-page-tabs{display:flex;flex-wrap:wrap;gap:0 16px;margin:0;padding:0;border:0}
+body.contents-page .v3-archive-cinema .archive-page-tabs a{min-height:44px;border:0;border-bottom:1px solid #45414d;border-radius:0;color:#c9c3d1;background:transparent;padding:10px 1px;font-size:11px;letter-spacing:.07em}
+body.contents-page .v3-archive-cinema .archive-page-tabs a[aria-current="page"]{color:#f6f2fa;border-bottom:2px solid #d9d0e6;background:transparent}
+body.contents-page .v3-archive-cinema .archive-hub-actions{margin-top:10px;gap:7px 16px}
+body.contents-page .v3-archive-cinema .archive-hub-actions a,body.contents-page .v3-archive-cinema .archive-hub-direct{background:transparent;border:0;border-bottom:1px solid #625c6e;border-radius:0;color:#e0dae8;padding:8px 0;font-size:10px;letter-spacing:.09em}
+body.contents-page .v3-archive-cinema .archive-hub-direct{margin-top:10px}
+body.contents-page .v3-archive-cinema .archive-hub-feature{width:100%;min-width:0;background:transparent;border:0;border-top:1px solid #45414d;border-bottom:1px solid #45414d;padding:26px 0 34px}
+body.contents-page .v3-archive-feature-heading{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:24px}
+body.contents-page .v3-archive-feature-heading .section-kicker{color:#c4bdce;font-size:10px;letter-spacing:.15em}
+body.contents-page .v3-archive-cinema .archive-hub-feature h2{font:400 clamp(34px,4.2vw,63px)/1.07 Georgia,serif;letter-spacing:-.035em;color:#f1edf5;margin:9px 0 0}
+body.contents-page .v3-archive-feature-heading p{font-size:14px;line-height:1.75;color:#bfb9c8;max-width:420px;margin:0;word-break:keep-all}
+body.contents-page .v3-archive-feature-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,42px);align-items:stretch}
+body.contents-page .v3-archive-feature-list a{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:0;min-width:0;align-items:start;background:transparent;border:0;border-bottom:1px solid #45414d;text-decoration:none;overflow:visible}
+body.contents-page .v3-archive-feature-list img{display:block;width:100%;height:clamp(190px,21vw,310px);aspect-ratio:auto;object-fit:contain;object-position:center;background:#111116}
+body.contents-page .v3-archive-feature-list a>div{display:flex;flex-direction:column;min-width:0;padding:18px 0 15px;gap:6px}
+body.contents-page .v3-archive-feature-list small{color:#c0b7cf;font-size:10px;letter-spacing:.1em;line-height:1.65}
+body.contents-page .v3-archive-feature-list strong{font:400 clamp(23px,2.6vw,38px)/1.1 Georgia,"Noto Serif CJK KR",serif;letter-spacing:-.025em;color:#f0edf6;margin:5px 0;overflow-wrap:anywhere}
+body.contents-page .v3-archive-feature-list span{color:#e0d7eb;font-size:10px;letter-spacing:.1em;line-height:1.5;margin-top:auto;padding-top:7px}
+body.contents-page .v3-archive-feature-list a:hover,body.contents-page .v3-archive-feature-list a:focus-visible{background:transparent;border-bottom-color:#d7cde5}
+body.contents-page main .section-title{font-family:Georgia,"Times New Roman","Noto Serif CJK KR",serif;letter-spacing:-.035em;font-weight:400}
+@media(max-width:860px){
+ body.contents-page .v3-archive-cinema .archive-hub-grid{width:calc(100% - 40px)}
+ body.contents-page .v3-archive-cinema .archive-hub-copy{grid-template-columns:minmax(0,1fr);gap:18px;padding:25px 0 24px}
+ body.contents-page .v3-archive-cinema .archive-hub-copy h1.section-title{font-size:clamp(46px,10vw,76px)}
+ body.contents-page .v3-archive-feature-heading{align-items:flex-start;flex-direction:column;gap:8px}
+}
+@media(max-width:560px){
+ body.contents-page .v3-archive-cinema .archive-hub-copy{gap:15px;padding:22px 0}
+ body.contents-page .v3-archive-cinema .archive-hub-copy h1.section-title{font-size:clamp(40px,10.5vw,61px)}
+ body.contents-page .v3-archive-cinema .v3-archive-line{font-size:24px}
+ body.contents-page .v3-archive-cinema .archive-page-tabs{gap:0 12px}
+ body.contents-page .v3-archive-cinema .archive-page-tabs a{font-size:10px}
+ body.contents-page .v3-archive-cinema .archive-hub-feature{padding:20px 0 25px}
+ body.contents-page .v3-archive-feature-list{grid-template-columns:minmax(0,1fr);gap:20px}
+ body.contents-page .v3-archive-feature-list a{grid-template-columns:minmax(0,120px) minmax(0,1fr);grid-template-rows:auto;gap:13px;padding-bottom:13px}
+ body.contents-page .v3-archive-feature-list img{height:108px;aspect-ratio:auto}
+ body.contents-page .v3-archive-feature-list a>div{padding:3px 0;gap:4px}
+ body.contents-page .v3-archive-feature-list strong{font-size:23px;margin:3px 0}
+}
+
+body.contents-page .contents-filter-panel{background:transparent;border:0;border-block:1px solid #45414d;padding:16px 0}
+body.contents-page.contents-text-page .content-card,body.contents-page .contents-grid.is-filtered .content-card{background:transparent;border:0;border-bottom:1px solid #45414d;padding:0 0 24px}
+body.contents-page.contents-text-page .content-card:hover,body.contents-page .contents-grid.is-filtered .content-card:hover{background:transparent;border-bottom-color:#d5cce3}
+body.contents-page .contents-text-entry h3{font:400 clamp(26px,3.1vw,44px)/1.12 Georgia,"Noto Serif CJK KR",serif;letter-spacing:-.025em}
+body.contents-page .contents-text-entry p{color:#c1bbc8;font-size:14px;line-height:1.8}
+body.contents-page .contents-grid,body.contents-page .contents-grid.is-filtered{gap:clamp(26px,3.5vw,52px)}
+@media(max-width:600px){body.contents-page.contents-text-page .content-card{padding:0 0 24px}}

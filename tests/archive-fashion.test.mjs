@@ -13,3 +13,18 @@ test('archive fashion is scoped, responsive and preserves unmodified photo rende
  const build=await readFile(new URL('../scripts/build-react.mjs',import.meta.url),'utf8');
  assert.ok(build.includes("route==='archive.html'?'<link rel=\"stylesheet\" href=\"assets/css/archive-fashion.css?v='"));
 });
+
+test('archive cinematic hubs continue using existing public visuals and search controls',async()=>{
+ const source=await readFile(new URL('../src/react/ArchivePages.jsx',import.meta.url),'utf8');
+ const search=await readFile(new URL('../src/react/SearchArchive.jsx',import.meta.url),'utf8');
+ assert.ok(source.includes('v3-archive-hero v3-archive-cinema'));
+ assert.ok(source.includes('href="#archive-timeline"')&&source.includes('id="archive-timeline"'));
+ assert.ok(source.includes("src:'assets/images/eternal-night/poster-01.webp'"));
+ assert.ok(source.includes("src:'assets/images/resonance/10_F.webp'"));
+ assert.ok(source.includes('code-night-behind.html')&&source.includes('wolhaya-behind.html'));
+ assert.ok(search.includes('id="archive-query"')&&search.includes('id="archive-grid"')&&search.includes('id="archive-filters"'));
+ for(const name of ['history-fashion.css','gallery-fashion.css','contents-fashion.css']){
+  const css=await readFile(new URL('../public/assets/css/'+name,import.meta.url),'utf8');
+  assert.match(css,/\.v3-archive-cinema \.archive-hub-grid\{width:min\(1480px,calc\(100% - 96px\)\)/);
+ }
+});
