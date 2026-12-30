@@ -97,6 +97,15 @@ try {
   console.log('NIGHT browser review phase: HOME, PROFILE, MUSIC');
   await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1100,deviceScaleFactor:1,mobile:false});
   await navigate('/index.html');
+  // The cinema stage stays near-black; only the surrounding editorial surface is lifted.
+  assert.equal(await evalPage('getComputedStyle(document.querySelector("#night-main-content>main")).backgroundColor'),'rgb(28, 29, 35)');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".v3-hero-stage")).backgroundColor'),'rgb(11, 11, 16)');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".v3-hero-stage .hero-image")).filter'),'none');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector("#members")).backgroundColor'),'rgb(34, 35, 42)');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".home-archive")).backgroundColor'),'rgb(34, 35, 42)');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".member-card .member-role")).color'),'rgb(200, 201, 210)');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".home-project-copy p")).color'),'rgb(200, 201, 210)');
+  assert.equal(await evalPage(`(()=>{const lum=rgb=>{const c=rgb.match(/\\d+/g).slice(0,3).map(n=>Number(n)/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};return [['.home-project-copy p','#night-main-content>main'],['.member-card .member-role','#members'],['.home-archive-card p','.home-archive']].every(([text,bg])=>{const l1=lum(getComputedStyle(document.querySelector(text)).color),l2=lum(getComputedStyle(document.querySelector(bg)).backgroundColor);return (Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05)>=7})})()`),true,'lower HOME text contrast is at least 7:1');
   assert.equal(await evalPage('document.querySelector("h1").textContent.trim()'),'NIGHT');
   await until(()=>evalPage('document.querySelector(".hero-official-logo").naturalWidth===2048 && document.querySelector(".night-brand-logo img").naturalWidth===2048'),'original logo loaded on home and header');
   assert.equal(await evalPage('document.querySelectorAll("#night-navigation a").length'),11);
@@ -187,6 +196,15 @@ try {
   await until(()=>evalPage('document.readyState==="complete" && location.pathname==="/index.html" && !!document.querySelector(".home-release-feature")'),'FEVER back to Home');
   await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true,screenWidth:390,screenHeight:844});
   await navigate('/index.html');
+  // The cinema stage stays near-black; only the surrounding editorial surface is lifted.
+  assert.equal(await evalPage('getComputedStyle(document.querySelector("#night-main-content>main")).backgroundColor'),'rgb(28, 29, 35)');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".v3-hero-stage")).backgroundColor'),'rgb(11, 11, 16)');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".v3-hero-stage .hero-image")).filter'),'none');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector("#members")).backgroundColor'),'rgb(34, 35, 42)');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".home-archive")).backgroundColor'),'rgb(34, 35, 42)');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".member-card .member-role")).color'),'rgb(200, 201, 210)');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".home-project-copy p")).color'),'rgb(200, 201, 210)');
+  assert.equal(await evalPage(`(()=>{const lum=rgb=>{const c=rgb.match(/\\d+/g).slice(0,3).map(n=>Number(n)/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};return [['.home-project-copy p','#night-main-content>main'],['.member-card .member-role','#members'],['.home-archive-card p','.home-archive']].every(([text,bg])=>{const l1=lum(getComputedStyle(document.querySelector(text)).color),l2=lum(getComputedStyle(document.querySelector(bg)).backgroundColor);return (Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05)>=7})})()`),true,'lower HOME text contrast is at least 7:1');
   assert.equal(await evalPage('document.documentElement.scrollWidth <= innerWidth'),true);
   await until(()=>evalPage('document.querySelector(".hero-official-logo").naturalWidth===2048 && document.querySelector(".night-brand-logo img").naturalWidth===2048'),'original logo loaded on mobile');
   assert.equal(await evalPage('getComputedStyle(document.querySelector(".hero .cta-row .btn:not(.secondary)")).backgroundColor'),'rgb(217, 214, 224)');
