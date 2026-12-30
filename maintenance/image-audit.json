@@ -1,10 +1,10 @@
 {
   "schemaVersion": 3,
   "summary": {
-    "images": 3103,
-    "bytes": 379168520,
+    "images": 3098,
+    "bytes": 378937492,
     "exactDuplicateGroups": 0,
-    "literalReferenceFound": 2773,
+    "literalReferenceFound": 2768,
     "knownDynamic": 330,
     "dynamicReviewRequired": 0,
     "emptyFiles": 0
@@ -1905,8 +1905,8 @@
       "bytes": 202716
     },
     "assets/images/resonance": {
-      "files": 50,
-      "bytes": 8245948
+      "files": 45,
+      "bytes": 8014920
     },
     "assets/images/return/album": {
       "files": 98,
