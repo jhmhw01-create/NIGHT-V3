@@ -253,7 +253,11 @@ try {
   assert.equal(await evalPage('document.querySelectorAll("#members .about-night-member").length'),5);
   assert.equal(await evalPage('document.getElementById("members").closest("details")===null'),true);
   assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
-  await screenshot('night-profile-about-desktop');
+  assert.equal(await evalPage('document.querySelector(".about-night-hero").getBoundingClientRect().width>innerWidth*.93'),true,'group image leads at full width');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".about-night-hero > img")).objectFit'),'contain');
+    await screenshot('night-profile-about-desktop');
+  await evalPage('document.querySelector(".about-night-hero-copy").scrollIntoView({block:"center",behavior:"instant"});true');
+  await delay(300);await screenshot('night-v3-profile-about-details-desktop');
   await click('.profile-roster-link');
   await until(()=>evalPage('location.hash==="#members" && document.querySelector("#members .about-night-member img").naturalWidth===1122'),'group to visible member roster');
   await delay(900);
@@ -270,6 +274,13 @@ try {
   await delay(400);await screenshot('night-v3-signature-doha-desktop');
   assert.equal(await evalPage('document.querySelector(".v3-member-cover-title p").textContent'),'DOHA');
   assert.equal(await evalPage('document.querySelectorAll(".v3-profile-tabs img").length'),5);
+  await click('.v3-profile-quick a[href="#profile-facts"]');
+  await until(()=>evalPage('location.hash==="#profile-facts" && document.querySelector("#profile-facts dl").getBoundingClientRect().height>0'),'open original profile fact sheet');
+  assert.equal(await evalPage('document.querySelectorAll("#profile-facts dt").length'),12);
+  assert.equal(await evalPage('document.querySelectorAll("dl.profile-lines-extended").length'),1);
+  assert.equal(await evalPage('document.querySelector(".member-profile-copy dl")===null'),true);
+  await delay(300);await screenshot('night-v3-profile-doha-facts-desktop');
+
   await click('.v3-profile-quick a[href="#v3-personal-archive"]');
   await until(()=>evalPage('location.hash==="#v3-personal-archive" && document.querySelector(".v3-personal-card img").naturalWidth>0'),'DOHA original personal record shortcut');
   assert.equal(await evalPage('document.querySelector(".v3-personal-card").getAttribute("href")'),'doha-play-on.html');
@@ -291,6 +302,12 @@ try {
     assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
     assert.equal(await evalPage('document.querySelector(".profile-member-tabs [aria-current=page]").textContent'),slug.toUpperCase());
     assert.equal(await evalPage('document.querySelector(".v3-member-cover-title p").textContent'),slug.toUpperCase());
+    const originalProfile=JSON.parse(await readFile(new URL('../src/pages/member-'+slug+'.json',import.meta.url),'utf8'));
+    const originalFactCount=(originalProfile.contentHtml.split('<dl class="profile-lines profile-lines-extended">')[1].split('</dl>')[0].match(/<dt>/g)||[]).length;
+    assert.equal(await evalPage('document.querySelectorAll("#profile-facts dt").length'),originalFactCount,'all original profile fields '+slug);
+    assert.equal(await evalPage('document.querySelectorAll("#profile-facts dd").length'),originalFactCount);
+    assert.equal(await evalPage('document.querySelectorAll("dl.profile-lines-extended").length'),1);
+
     assert.equal(await evalPage('Array.from(document.querySelectorAll(".v3-personal-card")).some(a=>a.getAttribute("href")==='+JSON.stringify(personal)+')'),true);
     await until(()=>evalPage('document.querySelector(".member-profile-hero .portrait img").naturalWidth===1122'),'V3 original profile portrait '+slug);
     await delay(400);
@@ -315,6 +332,12 @@ try {
   await evalPage('document.querySelector(".v3-member-signature").scrollIntoView({block:"center",behavior:"instant"});true');
   assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
   await delay(350);await screenshot('night-v3-signature-ihwan-mobile');
+  await click('.v3-profile-quick a[href="#profile-facts"]');
+  await until(()=>evalPage('location.hash==="#profile-facts" && document.querySelector("#profile-facts dl").getBoundingClientRect().height>0'),'mobile original fact sheet');
+  assert.equal(await evalPage('document.querySelectorAll("#profile-facts dt").length'),13);
+  assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+  await delay(350);await screenshot('night-v3-profile-ihwan-facts-mobile');
+
   await click('.v3-profile-quick a[href="#v3-personal-archive"]');
   await until(()=>evalPage('location.hash==="#v3-personal-archive" && document.querySelector(".v3-personal-card img").naturalWidth>0'),'mobile IHWAN activities');
   assert.equal(await evalPage('document.querySelectorAll(".v3-personal-card").length'),2);
