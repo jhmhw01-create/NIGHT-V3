@@ -125,6 +125,22 @@ try {
   assert.equal(await evalPage('document.querySelector(".v3-campaign-link").getAttribute("href")'),'luna9.html');
   await evalPage('document.querySelector(".hero-image").decode().then(()=>true)');await delay(450);
   await screenshot('night-v3-luna-desktop');
+  for(const [index,id,href,naturalWidth] of [[4,'eternal','eternal-night-2031.html',1024],[5,'resonance','season-greetings-2032.html',1600]]){
+    await click('.v3-campaign-controls button:nth-child('+index+')');
+    await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==='+JSON.stringify(id)+' && document.querySelector(".hero-image").naturalWidth==='+naturalWidth),id+' campaign desktop');
+    assert.equal(await evalPage('document.querySelector(".v3-campaign-link").getAttribute("href")'),href);
+    assert.equal(await evalPage('document.querySelectorAll(".v3-campaign-controls button[aria-pressed=true]").length'),1);
+    assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+    assert.equal(await evalPage('getComputedStyle(document.querySelector(".v3-hero-photo .hero-image")).objectFit'),'contain');
+    await evalPage('document.querySelector(".hero-image").decode().then(()=>true)');await delay(350);
+    await screenshot('night-v3-'+id+'-desktop');
+  }
+  await evalPage('document.querySelector(".home-latest-projects").scrollIntoView({block:"start",behavior:"instant"});true');
+  await until(()=>evalPage('Promise.all(Array.from(document.querySelectorAll(".home-project-card img"),img=>{img.loading="eager";return img.decode()})).then(()=>true)'),'latest project cards desktop');
+  assert.equal(await evalPage('Array.from(document.querySelectorAll(".home-project-card"), a=>a.getAttribute("href")).join(",")'),'season-greetings-2032.html,eternal-night-2031.html');
+  assert.equal(await evalPage('Array.from(document.querySelectorAll(".home-project-card img")).every(img=>getComputedStyle(img).objectFit==="contain" && img.naturalWidth>0 && img.getBoundingClientRect().right<=innerWidth+1)'),true);
+  await screenshot('night-v3-latest-projects-desktop');
+
   await click('.v3-campaign-controls button:first-child');
   await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="night" && document.querySelector(".hero-image").naturalWidth===1672'),'return to original group visual');
   await evalPage('document.getElementById("members").scrollIntoView({block:"start",behavior:"instant"});true');
@@ -170,6 +186,22 @@ try {
   assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
   await evalPage('document.querySelector(".hero-image").decode().then(()=>true)');await delay(450);
   await screenshot('night-v3-luna-mobile');
+  for(const [index,id,href,naturalWidth] of [[4,'eternal','eternal-night-2031.html',1024],[5,'resonance','season-greetings-2032.html',1600]]){
+    await click('.v3-campaign-controls button:nth-child('+index+')');
+    await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==='+JSON.stringify(id)+' && document.querySelector(".hero-image").naturalWidth==='+naturalWidth),id+' campaign mobile');
+    assert.equal(await evalPage('document.querySelector(".v3-campaign-link").getAttribute("href")'),href);
+    assert.equal(await evalPage('document.querySelectorAll(".v3-campaign-controls button[aria-pressed=true]").length'),1);
+    assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+    assert.equal(await evalPage('getComputedStyle(document.querySelector(".v3-hero-photo .hero-image")).objectFit'),'contain');
+    await evalPage('document.querySelector(".hero-image").decode().then(()=>true)');await delay(350);
+    await screenshot('night-v3-'+id+'-mobile');
+  }
+  await evalPage('document.querySelector(".home-latest-projects").scrollIntoView({block:"start",behavior:"instant"});true');
+  await until(()=>evalPage('Promise.all(Array.from(document.querySelectorAll(".home-project-card img"),img=>{img.loading="eager";return img.decode()})).then(()=>true)'),'latest project cards mobile');
+  assert.equal(await evalPage('Array.from(document.querySelectorAll(".home-project-card"), a=>a.getAttribute("href")).join(",")'),'season-greetings-2032.html,eternal-night-2031.html');
+  assert.equal(await evalPage('Array.from(document.querySelectorAll(".home-project-card img")).every(img=>getComputedStyle(img).objectFit==="contain" && img.naturalWidth>0 && img.getBoundingClientRect().right<=innerWidth+1)'),true);
+  await screenshot('night-v3-latest-projects-mobile');
+
   await click('.v3-campaign-controls button:first-child');
   await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="night"'),'mobile back to artist');
   await evalPage('document.getElementById("members").scrollIntoView({block:"start",behavior:"instant"});true');
@@ -178,7 +210,7 @@ try {
   await screenshot('night-v3-roster-mobile');
   await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true,screenWidth:390,screenHeight:844});
   await evalPage('window.scrollTo({top:0,behavior:"instant"});true');
-  console.log('NIGHT V3 Preview: three selectable original campaigns, five members, six archive photo links, desktop and mobile checked.');
+  console.log('NIGHT V3 Preview: five selectable official campaigns, five members, six archive photo links, desktop and mobile checked.');
 
   await click('.menu-toggle');
   await until(()=>evalPage('document.querySelector(".menu-toggle").getAttribute("aria-expanded")==="true" && document.querySelector("#night-main-content").inert'),'mobile menu opening');

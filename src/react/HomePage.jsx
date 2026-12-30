@@ -44,11 +44,29 @@ function ReleaseLinks({update}) {
 const v3Campaigns=[
   {id:'night',number:'01',label:'NIGHT',sub:'OFFICIAL ARTIST',src:'assets/images/home-hero-night.webp',width:1672,height:941,alt:'NIGHT 공식 단체 이미지',eyebrow:'CASTLE ENTERTAINMENT · 5 MEMBER GROUP',title:'WHEN THE NIGHT FALLS, WE SHINE.',description:'강렬한 퍼포먼스와 도시적인 비주얼로 데뷔해, 앨범마다 새로운 음악과 무대를 선보여온 5인조 아이돌 그룹.',href:'about-night.html',action:'DISCOVER NIGHT'},
   {id:'fever',number:'02',label:'FEVER',sub:'THE HOTEL SOUNDTRACK',src:'assets/images/fever/008.webp',width:1536,height:1024,alt:'FEVER HIGH CLASS NIGHT 단체 콘셉트 포토',eyebrow:'2031.05.19 · NEW ALBUM',title:'FEVER',description:'THE HOTEL SOUNDTRACK. 타이틀곡 Bad Manners와 여덟 곡으로 이어지는 NIGHT의 또 다른 밤.',href:'fever-2031.html',action:'VIEW THE ALBUM'},
-  {id:'luna',number:'03',label:'LUNA',sub:'NIGHT FLIGHT',src:'assets/images/luna9/LUNA_9TH_NIGHT_FLIGHT_19_OFFICIAL_RECRUITMENT_POSTER.webp',width:1024,height:1536,alt:'LUNA 9기 NIGHT FLIGHT 공식 모집 포스터',eyebrow:'2031.11.20 · 9TH MEMBERSHIP',title:'NIGHT FLIGHT',description:'Beyond the dawn, we fly together. 새벽을 넘어, 우리는 함께 날아갑니다.',href:'luna9.html',action:'VIEW LUNA MEMBERSHIP'}
+  {id:'luna',number:'03',label:'LUNA',sub:'NIGHT FLIGHT',src:'assets/images/luna9/LUNA_9TH_NIGHT_FLIGHT_19_OFFICIAL_RECRUITMENT_POSTER.webp',width:1024,height:1536,alt:'LUNA 9기 NIGHT FLIGHT 공식 모집 포스터',eyebrow:'2031.11.20 · 9TH MEMBERSHIP',title:'NIGHT FLIGHT',description:'Beyond the dawn, we fly together. 새벽을 넘어, 우리는 함께 날아갑니다.',href:'luna9.html',action:'VIEW LUNA MEMBERSHIP'},
+  {id:'eternal',number:'04',label:'永夜',sub:'ETERNAL NIGHT',src:'assets/images/eternal-night/poster-01.webp',width:1024,height:1536,alt:'NIGHT 《永夜》 공식 단체 포스터',eyebrow:'2031.12.13 — 12.14 · 5TH CONCERT',title:'《永夜》 ETERNAL NIGHT',description:'11시 15분에 멈춘 천문시계 아래, NIGHT와 LUNA가 함께한 영원한 밤.',href:'eternal-night-2031.html',action:'VIEW CONCERT ARCHIVE'},
+  {id:'resonance',number:'05',label:'RESONANCE',sub:'SEASON’S GREETINGS',src:'assets/images/resonance/10_F.webp',width:1600,height:1131,alt:'SPECIAL UNIT NIGHT 정복 단체 포스터',eyebrow:'2032 · SEASON’S GREETINGS',title:'RESONANCE',description:'FIVE SENTINELS. ONE GUIDE. PROJECT AFTER MIDNIGHT.',href:'season-greetings-2032.html',action:'OPEN PROJECT'}
 ];
 
-function ResonanceBanner(){return <div className="container"><a className="rs-banner" href="season-greetings-2032.html"><img src="assets/images/resonance/10_F.webp" loading="lazy" alt="SPECIAL UNIT NIGHT 정복 단체 포스터"/><div><small>2032 NIGHT SEASON’S GREETINGS</small><h2>RESONANCE</h2><p>FIVE SENTINELS. ONE GUIDE.</p><span>OPEN PROJECT ↗</span></div></a></div>}
-function ConcertBanner(){return <div className="container"><a href="eternal-night-2031.html" style={{"display":"flex","flexWrap":"wrap","alignItems":"center","justifyContent":"center","gap":"clamp(22px,5vw,84px)","padding":"clamp(20px,4vw,56px)","background":"radial-gradient(ellipse at 15% 45%,#312053,#0c0914 72%)","color":"#f4efff","border":"1px solid #493962","margin":"24px auto 42px"}}><img src="assets/images/eternal-night/poster-01.webp" alt="NIGHT 《永夜》 공식 단체 포스터" loading="lazy" style={{"display":"block","width":"min(100%,300px)","height":"auto","objectFit":"contain"}}/><div style={{"flex":"1 1 320px","minWidth":"0","lineHeight":"1.8","wordBreak":"keep-all"}}><small style={{"color":"#c6b6ef","letterSpacing":".12em"}}>2031 NIGHT 5TH CONCERT</small><h2 style={{"fontSize":"clamp(24px,3.4vw,54px)","lineHeight":"1.25","color":"#f4efff","margin":"16px 0"}}>《永夜》 ETERNAL NIGHT</h2><p>2031.12.13 SAT — 12.14 SUN · GOCHEOK SKY DOME</p><p style={{"margin":"14px 0 24px"}}>11시 15분에 멈춘 천문시계 아래, NIGHT와 LUNA가 함께한 영원한 밤.</p><strong style={{"color":"#d3bbff","fontSize":"13px","letterSpacing":".08em"}}>VIEW CONCERT ARCHIVE ↗</strong></div></a></div>}
+function LatestProjects(){
+  const projects=[
+    {campaign:v3Campaigns.find(item=>item.id==='resonance'),kind:'2032 NIGHT SEASON’S GREETINGS',meta:'PROJECT AFTER MIDNIGHT',description:'FIVE SENTINELS. ONE GUIDE.'},
+    {campaign:v3Campaigns.find(item=>item.id==='eternal'),kind:'2031 NIGHT 5TH CONCERT',meta:'2031.12.13 SAT — 12.14 SUN · GOCHEOK SKY DOME',description:'11시 15분에 멈춘 천문시계 아래, NIGHT와 LUNA가 함께한 영원한 밤.'}
+  ];
+  return <section className="container home-latest-projects" aria-labelledby="latest-projects-heading">
+    <header className="home-projects-heading">
+      <div><span className="section-kicker">NIGHT · LATEST PROJECTS</span><h2 id="latest-projects-heading">Beyond the stage.</h2></div>
+      <p>공연부터 시즌그리팅까지, NIGHT의 새로운 공식 기록을 만나보세요.</p>
+    </header>
+    <div className="home-project-grid">
+      {projects.map(({campaign,kind,meta,description})=><a className="home-project-card" href={campaign.href} data-project={campaign.id} key={campaign.id}>
+        <figure><img src={campaign.src} width={campaign.width} height={campaign.height} alt={campaign.alt} loading="lazy" decoding="async"/></figure>
+        <div className="home-project-copy"><small>{kind}</small><h3>{campaign.title}</h3><span className="home-project-meta">{meta}</span><p>{description}</p><strong>{campaign.action} <span aria-hidden="true">↗</span></strong></div>
+      </a>)}
+    </div>
+  </section>;
+}
 function Hero(){
   const [selected,setSelected]=useState(0);
   const campaign=v3Campaigns[selected];
@@ -65,7 +83,7 @@ function Hero(){
   return <section className="hero v3-hero" aria-label="NIGHT 공식 아티스트와 주요 활동" data-campaign={campaign.id}>
     <figure className="v3-hero-photo">
       <img alt={campaign.alt} className="hero-image" src={campaign.src} width={campaign.width} height={campaign.height} fetchPriority="high" decoding="async"/>
-      <figcaption><span>CASTLE ENTERTAINMENT / NIGHT</span><span>{campaign.number} — 03</span></figcaption>
+      <figcaption><span>CASTLE ENTERTAINMENT / NIGHT</span><span>{campaign.number} — {String(v3Campaigns.length).padStart(2,'0')}</span></figcaption>
     </figure>
     <div className="hero-content" aria-live="polite">
       <p className="eyebrow">NIGHT · OFFICIAL WEBSITE</p>
@@ -105,5 +123,5 @@ export function HomePage({updates=[]}) {
     elements.forEach(el => observer.observe(el));
     return () => observer.disconnect();
   }, []);
-  return <main><ReleaseLinks update={updates.find(item=>item.release)}/><Hero/><ResonanceBanner/><ConcertBanner/><HomeGuide updates={updates}/><PhotoBooks/><About/><Members/><EditorialFeature/><ArchiveLinks/><Fanclub/></main>;
+  return <main><ReleaseLinks update={updates.find(item=>item.release)}/><Hero/><LatestProjects/><HomeGuide updates={updates}/><PhotoBooks/><About/><Members/><EditorialFeature/><ArchiveLinks/><Fanclub/></main>;
 }
