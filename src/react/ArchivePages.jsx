@@ -1,4 +1,4 @@
-import {ArtistPhotos,portrait} from './OfficialProfiles.jsx';
+import {ArtistPhotos,portrait as artistPortrait} from './OfficialProfiles.jsx';
 import {catalogQuery} from './catalogQuery.mjs';
 import {ArchiveHubTabs} from './ArchiveHubTabs.jsx';
 import {V3MusicShelf,V3MusicQuickIndex} from './V3Music.jsx';
@@ -305,8 +305,8 @@ export function ArchivePage({route,nodes}) {
     const props={...node.props,key};
     if(node.tag==='img' && (route==='about-night.html'||v3Member)){
       const slug=props.src?.match(/\/((?:home-profile|member)-)(doha|woohyun|jiwoo|ihwan|taehoon)\.webp$/)?.[2];
-      if(slug)Object.assign(props,portrait(slug.toUpperCase(),!v3Member));
-      if(props.src==='assets/images/home-hero-night.webp')Object.assign(props,portrait(groupShot));
+      if(slug)Object.assign(props,artistPortrait(slug.toUpperCase(),!v3Member));
+      if(props.src==='assets/images/home-hero-night.webp')Object.assign(props,artistPortrait(groupShot));
     }
     if(route==='night-in-the-house-2030.html'&&['visuals','part-1','part-2','encore'].includes(node.props.id)){
       props.className=[props.className,'night-house-photo-masonry'].filter(Boolean).join(' ');
@@ -357,7 +357,7 @@ export function ArchivePage({route,nodes}) {
     }
     if(route==='about-night.html'&&cls.has('about-night-hero')&&node.tag==='section'){
       const photoIndex=node.children.findIndex(child=>typeof child!=='string'&&child.tag==='img');
-      if(photoIndex>=0)children.splice(photoIndex+1,0,<div key="v3-group-image-caption" className="v3-group-image-caption"><div className="artist32-switch">{['GROUP_01','GROUP_02'].map((name,i)=><button type="button" key={name} aria-pressed={groupShot===name} onClick={()=>setGroupShot(name)}>{i?'02 — FULL BODY':'01 — GROUP PORTRAIT'}</button>)}</div><a href={portrait(groupShot).src} target="_blank" rel="noopener" aria-label="단체 프로필 확대 보기">ZOOM ↗</a></div>);
+      if(photoIndex>=0)children.splice(photoIndex+1,0,<div key="v3-group-image-caption" className="v3-group-image-caption"><div className="artist32-switch">{['GROUP_01','GROUP_02'].map((name,i)=><button type="button" key={name} aria-pressed={groupShot===name} onClick={()=>setGroupShot(name)}>{i?'02 — FULL BODY':'01 — GROUP PORTRAIT'}</button>)}</div><a href={artistPortrait(groupShot).src} target="_blank" rel="noopener" aria-label="단체 프로필 확대 보기">ZOOM ↗</a></div>);
     }
     if(v3Member&&cls.has('member-profile-copy')){
       // The full, original facts are rendered once in the permanently visible profile-info section below.
@@ -367,7 +367,7 @@ export function ArchivePage({route,nodes}) {
       children.push(<nav key="v3-member-links" className="v3-profile-quick" aria-label="멤버 상세 기록 바로가기"><a href="#profile-facts">PROFILE INFO</a><a href="#physical-profile">PHYSICAL PROFILE</a><a href="#v3-personal-archive">PERSONAL ARCHIVE</a></nav>);
     }
     if(v3Member&&cls.has('portrait')&&node.tag==='div'){
-      children.push(<a key="zoom32" className="artist32-zoom" href={portrait(v3Member.name).src} target="_blank" rel="noopener" aria-label={v3Member.name+' 프로필 확대 보기'}>↗</a>);
+      children.push(<a key="zoom32" className="artist32-zoom" href={artistPortrait(v3Member.name).src} target="_blank" rel="noopener" aria-label={v3Member.name+' 프로필 확대 보기'}>↗</a>);
       children.push(<div key="v3-portrait-caption" className="v3-portrait-caption"><span>NIGHT / {v3Member.name}</span><span>{v3Member.number} — 05</span></div>);
     }
     if(v3Member&&node.tag==='section'&&cls.has('member-profile-hero')){
