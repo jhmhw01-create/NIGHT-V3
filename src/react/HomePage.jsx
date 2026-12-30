@@ -104,5 +104,5 @@ export function HomePage({updates=[]}) {
     elements.forEach(el => observer.observe(el));
     return () => observer.disconnect();
   }, []);
-  return <main><ReleaseLinks update={updates.find(item=>item.release)}/><Hero/><ConcertBanner/><HomeGuide updates={updates}/><PhotoBooks/><About/><Members/><EditorialFeature/><ArchiveLinks/><Fanclub/></main>;
+  return <main><ReleaseLinks update={updates.find(item=>item.release)}/><Hero/><div className="container"><a className="rs-banner" href="season-greetings-2032.html"><img src="assets/images/resonance/10_F.webp" alt="SPECIAL UNIT NIGHT 정복 단체 포스터"/><div><small>2032 NIGHT SEASON’S GREETINGS</small><h2>RESONANCE</h2><p>FIVE SENTINELS. ONE GUIDE.</p><span>OPEN PROJECT ↗</span></div></a></div><ConcertBanner/><HomeGuide updates={updates}/><PhotoBooks/><About/><Members/><EditorialFeature/><ArchiveLinks/><Fanclub/></main>;
 }

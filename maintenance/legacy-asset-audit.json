@@ -398,6 +398,7 @@
         "season-greetings-2027.html",
         "season-greetings-2028.html",
         "season-greetings-2029.html",
+        "season-greetings-2032.html",
         "sensational-2027.html",
         "so-good-2028.html",
         "social-archive.html",
@@ -524,6 +525,7 @@
         "season-greetings-2027.html",
         "season-greetings-2028.html",
         "season-greetings-2029.html",
+        "season-greetings-2032.html",
         "sensational-2027.html",
         "so-good-2028.html",
         "social-archive.html",
@@ -581,7 +583,8 @@
         "luna9.html",
         "season-greetings-2027.html",
         "season-greetings-2028.html",
-        "season-greetings-2029.html"
+        "season-greetings-2029.html",
+        "season-greetings-2032.html"
       ],
       "buildReferences": [
         "scripts/build-react.mjs"
@@ -622,6 +625,7 @@
         "season-greetings-2027.html",
         "season-greetings-2028.html",
         "season-greetings-2029.html",
+        "season-greetings-2032.html",
         "social-archive.html",
         "special-mc.html"
       ],
@@ -630,6 +634,7 @@
         "src/pages/season-greetings-2027.json",
         "src/pages/season-greetings-2028.json",
         "src/pages/season-greetings-2029.json",
+        "src/pages/season-greetings-2032.json",
         "src/pages/social-archive.json",
         "src/pages/special-mc.json"
       ]
@@ -988,6 +993,7 @@
         "season-greetings-2027.html",
         "season-greetings-2028.html",
         "season-greetings-2029.html",
+        "season-greetings-2032.html",
         "sensational-2027.html",
         "so-good-2028.html",
         "social-archive.html",
@@ -1092,6 +1098,7 @@
         "season-greetings-2027.html",
         "season-greetings-2028.html",
         "season-greetings-2029.html",
+        "season-greetings-2032.html",
         "sensational-2027.html",
         "so-good-2028.html",
         "social-archive.html",
@@ -1239,6 +1246,7 @@
         "season-greetings-2027.html",
         "season-greetings-2028.html",
         "season-greetings-2029.html",
+        "season-greetings-2032.html",
         "sensational-2027.html",
         "so-good-2028.html",
         "social-archive.html",
@@ -1336,6 +1344,7 @@
         "src/pages/season-greetings-2027.json",
         "src/pages/season-greetings-2028.json",
         "src/pages/season-greetings-2029.json",
+        "src/pages/season-greetings-2032.json",
         "src/pages/sensational-2027.json",
         "src/pages/so-good-2028.json",
         "src/pages/social-archive.json",
@@ -1428,6 +1437,7 @@
         "season-greetings-2027.html",
         "season-greetings-2028.html",
         "season-greetings-2029.html",
+        "season-greetings-2032.html",
         "sensational-2027.html",
         "so-good-2028.html",
         "social-archive.html",
