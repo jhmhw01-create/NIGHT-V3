@@ -13,7 +13,8 @@ test('fashion theme is strictly scoped to home, with no unscoped root or informa
 });
 test('current home photographs and functional destinations remain present',async()=>{
  const home=await readFile(new URL('../src/react/HomePage.jsx',import.meta.url),'utf8');
- for(const image of ['home-hero-night.webp','home-about-night.webp','home-profile-doha.webp','home-profile-ihwan.webp','home-profile-jiwoo.webp','home-profile-taehoon.webp','home-profile-woohyun.webp','night-lightstick-v2-07-design-evolution.webp'])assert(home.includes(image));
+ for(const name of ['DOHA','WOOHYUN','JIWOO','IHWAN','TAEHOON','GROUP_01'])assert(home.includes("portrait('"+name+"',true)"));
+ assert(home.includes('night-lightstick-v2-07-design-evolution.webp'));
  for(const href of ['discography.html','gallery.html','contents.html','archive.html','notice.html','fanclub.html','five-voices.html','#members','listen.html'])assert(home.includes(href));
  assert(home.includes('function Hero()'));
  assert(home.includes('function About()'));
@@ -46,7 +47,7 @@ test('five Home campaigns and latest projects reuse only the published group pos
  const home=await readFile(new URL('../src/react/HomePage.jsx',import.meta.url),'utf8');
  const campaigns=home.split('const v3Campaigns=[')[1].split('];')[0];
  for(const [id,href,src] of [
-   ['night','about-night.html','home-hero-night.webp'],
+   ['night','about-night.html','profile/2032/NIGHT_2032_PROFILE_GROUP_01.webp'],
    ['fever','fever-2031.html','fever/008.webp'],
    ['luna','luna9.html','luna9/LUNA_9TH_NIGHT_FLIGHT_19_OFFICIAL_RECRUITMENT_POSTER.webp'],
    ['eternal','eternal-night-2031.html','eternal-night/poster-01.webp'],
