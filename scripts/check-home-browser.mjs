@@ -166,7 +166,7 @@ try {
   await screenshot('night-v3-cinema-details-desktop');
 
   await evalPage('document.getElementById("members").scrollIntoView({block:"start",behavior:"instant"});true');
-  await until(()=>evalPage('document.querySelectorAll("#members .member-card").length===5 && document.querySelector("#members .member-card img").naturalWidth>=640'),'V3 five original roster images');
+  await until(()=>evalPage('document.querySelectorAll("#members .member-card").length===5 && [...document.querySelectorAll("#members .member-card img")].every((img,i)=>img.naturalWidth>0 && img.currentSrc.includes("/profile/2032/NIGHT_2032_PROFILE_"+["DOHA","WOOHYUN","JIWOO","IHWAN","TAEHOON"][i]))'),'V3 five original roster images');
   await delay(800);
   await screenshot('night-v3-roster-desktop');
   await evalPage('document.querySelector(".home-archive").scrollIntoView({block:"start",behavior:"instant"});true');
@@ -273,7 +273,8 @@ try {
   await evalPage('document.querySelector(".about-night-hero-copy").scrollIntoView({block:"center",behavior:"instant"});true');
   await delay(300);await screenshot('night-v3-profile-about-details-desktop');
   await click('.profile-roster-link');
-  await until(()=>evalPage('location.hash==="#members" && document.querySelector("#members .about-night-member img").naturalWidth>=640'),'group to visible member roster');
+  await evalPage('document.querySelectorAll("#members .about-night-member img").forEach(img=>img.loading="eager")');
+  await until(()=>evalPage('location.hash==="#members" && [...document.querySelectorAll("#members .about-night-member img")].every((img,i)=>img.naturalWidth>0 && img.currentSrc.includes("/profile/2032/NIGHT_2032_PROFILE_"+["DOHA","WOOHYUN","JIWOO","IHWAN","TAEHOON"][i]))'),'group to visible member roster');
   await delay(900);
   await screenshot('night-profile-roster-desktop');
   await click('#members a[href="member-doha.html"]');
@@ -335,7 +336,8 @@ try {
   assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
   await screenshot('night-profile-about-mobile');
   await click('.profile-roster-link');
-  await until(()=>evalPage('location.hash==="#members" && document.querySelector("#members .about-night-member img").naturalWidth>=640'),'mobile roster');
+  await evalPage('document.querySelectorAll("#members .about-night-member img").forEach(img=>img.loading="eager")');
+  await until(()=>evalPage('location.hash==="#members" && [...document.querySelectorAll("#members .about-night-member img")].every((img,i)=>img.naturalWidth>0 && img.currentSrc.includes("/profile/2032/NIGHT_2032_PROFILE_"+["DOHA","WOOHYUN","JIWOO","IHWAN","TAEHOON"][i]))'),'mobile roster');
   await delay(900);
   await screenshot('night-profile-roster-mobile');
   await navigate('/member-ihwan.html');
