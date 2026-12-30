@@ -156,30 +156,40 @@ function ArchiveHubHero({route,title,description,className}){
 
 function MusicHubHero({route,title,description,className}){
   const listen=route==='listen.html';
-  return <section className={className+' music-hero'}><div className="container music-hero-grid">
+  return <section className={className+' music-hero v3-music-cinema'}><div className="container music-hero-grid">
     <div className="music-hero-copy reveal">
-      <p className="v3-music-kicker">{listen?'02 / TITLE TRACKS':'01 / RELEASE ARCHIVE'}</p>
-      <span className="section-kicker">{listen?'NIGHT · TITLE TRACK ARCHIVE':'NIGHT · OFFICIAL MUSIC ARCHIVE'}</span>
-      <h1 className="section-title">{title}</h1><p className="v3-music-line">{listen?'THE SOUND OF EVERY NIGHT.':'EVERY ERA. ONE NIGHT.'}</p><p className="section-desc">{description}</p>
-      <nav className="music-page-tabs" aria-label="MUSIC 바로가기">
-        <a href="discography.html" aria-current={!listen?'page':undefined}>DISCOGRAPHY</a>
-        <a href="listen.html" aria-current={listen?'page':undefined}>LISTEN</a>
-        <a href="era-archive.html">ERA TIMELINE</a>
-      </nav>
+      <div className="v3-music-identity">
+        <p className="v3-music-kicker">{listen?'02 / TITLE TRACKS':'01 / RELEASE ARCHIVE'}</p>
+        <span className="section-kicker">{listen?'NIGHT · TITLE TRACK ARCHIVE':'NIGHT · OFFICIAL MUSIC ARCHIVE'}</span>
+        <h1 className="section-title">{title}</h1>
+      </div>
+      <div className="v3-music-intro">
+        <p className="v3-music-line">{listen?'THE SOUND OF EVERY NIGHT.':'EVERY ERA. ONE NIGHT.'}</p><p className="section-desc">{description}</p>
+        <nav className="music-page-tabs" aria-label="MUSIC 바로가기">
+          <a href="discography.html" aria-current={!listen?'page':undefined}>DISCOGRAPHY</a>
+          <a href="listen.html" aria-current={listen?'page':undefined}>LISTEN</a>
+          <a href="era-archive.html">ERA TIMELINE</a>
+          <a href="#music-catalog">{listen?'FIND TRACK':'FIND RELEASE'} ↗</a>
+        </nav>
+      </div>
     </div>
     <article className="music-feature reveal" aria-labelledby={listen?'latest-track-title':'latest-album-title'}>
-      {listen?<a className="music-feature-image" href="fever-2031.html#music-video" aria-label="BAD MANNERS 뮤직비디오"><img src="assets/images/fever/097.webp" alt="BAD MANNERS 뮤직비디오 스틸컷" width="1600" height="669" loading="lazy" decoding="async"/></a>:<a className="music-feature-image" href="fever-2031.html" aria-label="FEVER 앨범 아카이브"><img src="assets/images/fever/008.webp" alt="NIGHT FEVER HIGH CLASS 단체 콘셉트 포토" width="1536" height="1024" loading="lazy" decoding="async"/></a>}
+      {listen?<a className="music-feature-image" href="fever-2031.html#music-video" aria-label="BAD MANNERS 뮤직비디오"><img src="assets/images/fever/097.webp" alt="BAD MANNERS 뮤직비디오 스틸컷" width="1600" height="669" fetchPriority="high" decoding="async"/></a>:<a className="music-feature-image" href="fever-2031.html" aria-label="FEVER 앨범 아카이브"><img src="assets/images/fever/008.webp" alt="NIGHT FEVER HIGH CLASS 단체 콘셉트 포토" width="1536" height="1024" fetchPriority="high" decoding="async"/></a>}
+      <div className="v3-music-image-caption"><span>{listen?'MUSIC VIDEO / BAD MANNERS':'ALBUM / FEVER'}</span><span>2031.05.19 · NIGHT</span></div>
       <div className="music-feature-copy">
-        <span className="section-kicker">{listen?'FEATURED TITLE TRACK · 2031.05.19':'FEATURED ALBUM · 2031.05.19'}</span>
-        <h2 id={listen?'latest-track-title':'latest-album-title'}>{listen?'BAD MANNERS':'FEVER'}</h2>
-        <p>{listen?'FEVER · THE HOTEL SOUNDTRACK':'THE HOTEL SOUNDTRACK · BAD MANNERS · 8 TRACKS'}</p>
+        <div className="v3-music-feature-identity">
+          <span className="section-kicker">{listen?'FEATURED TITLE TRACK · 2031.05.19':'FEATURED ALBUM · 2031.05.19'}</span>
+          <h2 id={listen?'latest-track-title':'latest-album-title'}>{listen?'BAD MANNERS':'FEVER'}</h2>
+          <p>{listen?'FEVER · THE HOTEL SOUNDTRACK':'THE HOTEL SOUNDTRACK · BAD MANNERS · 8 TRACKS'}</p>
+        </div>
         {listen?<nav className="music-feature-actions listen-jump-nav" aria-label="최신 음원 바로가기"><a href="#bad-manners">LISTEN TO BAD MANNERS</a><a href="fever-2031.html#music-video">WATCH MV</a></nav>:<nav className="music-feature-actions" aria-label="FEVER 앨범 바로가기"><a href="fever-2031.html">ALBUM ARCHIVE</a><a href="listen.html#bad-manners">LISTEN</a><a href="fever-2031.html#highlight-medley">HIGHLIGHT MEDLEY</a></nav>}
       </div>
     </article>
   </div></section>;
 }
+
 function MusicHubIndexHeading({listen=false}){
-  return <div className="music-index-heading"><div><span className="section-kicker">{listen?'19 TITLE TRACKS · NIGHT':'EVERY ERA · NIGHT'}</span><h2>{listen?'Listen by year.':'Releases by year.'}</h2></div><p>{listen?'연도를 펼쳐 타이틀곡을 선택하면 공식 음원을 바로 들을 수 있어요.':'연도를 펼치면 해당 시기의 앨범과 타이틀곡, 트랙리스트로 이어집니다.'}</p></div>;
+  return <div className="music-index-heading" id="music-catalog"><div><span className="section-kicker">{listen?'19 TITLE TRACKS · NIGHT':'EVERY ERA · NIGHT'}</span><h2>{listen?'Listen by year.':'Releases by year.'}</h2></div><p>{listen?'연도를 펼쳐 타이틀곡을 선택하면 공식 음원을 바로 들을 수 있어요.':'연도를 펼치면 해당 시기의 앨범과 타이틀곡, 트랙리스트로 이어집니다.'}</p></div>;
 }
 
 export function ArchivePage({route,nodes}) {
