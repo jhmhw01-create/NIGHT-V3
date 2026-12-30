@@ -114,6 +114,7 @@ try {
 
   // V3 preview: switch the existing official visual campaigns without changing route destinations.
   await until(()=>evalPage('document.querySelector(".v3-campaign-controls button[aria-pressed=true] .v3-campaign-label strong").textContent==="NIGHT"'),'default artist feature');
+  assert.equal(await evalPage('Math.abs(document.querySelector(".v3-campaign-controls").getBoundingClientRect().width-document.querySelector(".v3-hero").getBoundingClientRect().width)<2'),true,'campaign rail spans the entire feature');
   await screenshot('night-v3-artist-desktop');
   await click('.v3-campaign-controls button:nth-child(2)');
   await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="fever" && document.querySelector(".hero-image").naturalWidth===1536'),'FEVER featured campaign');
@@ -180,11 +181,15 @@ try {
 
   await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:1250,deviceScaleFactor:1,mobile:true,screenWidth:390,screenHeight:1250});
   await delay(250);
+  const homeMobilePhotoHeight=await evalPage('document.querySelector(".hero-image").getBoundingClientRect().height');
+  const homeMobileRailTop=await evalPage('document.querySelector(".v3-campaign-controls").getBoundingClientRect().top');
   await screenshot('night-v3-artist-mobile');
   await click('.v3-campaign-controls button:nth-child(3)');
   await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="luna" && document.querySelector(".hero-image").naturalWidth===1024'),'mobile LUNA campaign');
   assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
   await evalPage('document.querySelector(".hero-image").decode().then(()=>true)');await delay(450);
+  assert.equal(await evalPage('document.querySelector(".hero-image").getBoundingClientRect().height'),homeMobilePhotoHeight,'mobile poster stage height is stable');
+  assert.equal(await evalPage('document.querySelector(".v3-campaign-controls").getBoundingClientRect().top'),homeMobileRailTop,'mobile campaign controls do not jump');
   await screenshot('night-v3-luna-mobile');
   for(const [index,id,href,naturalWidth] of [[4,'eternal','eternal-night-2031.html',1024],[5,'resonance','season-greetings-2032.html',1600]]){
     await click('.v3-campaign-controls button:nth-child('+index+')');
