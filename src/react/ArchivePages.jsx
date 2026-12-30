@@ -1,3 +1,4 @@
+import {ArtistPhotos,portrait as artistPortrait} from './OfficialProfiles.jsx';
 import {catalogQuery} from './catalogQuery.mjs';
 import {ArchiveHubTabs} from './ArchiveHubTabs.jsx';
 import {V3MusicShelf,V3MusicQuickIndex} from './V3Music.jsx';
@@ -207,6 +208,7 @@ export function ArchivePage({route,nodes}) {
   const [collectionFilter,setCollectionFilter]=useState('all');
   const [photoFilter,setPhotoFilter]=useState('all');
   const [galleryMember,setGalleryMember]=useState('all');
+  const [groupShot,setGroupShot]=useState('GROUP_01');
   const [activePhoto,setActivePhoto]=useState(null);
   const [playingTrack,setPlayingTrack]=useState(null);
   const medleyPlayers=useRef(new Map());
@@ -301,6 +303,11 @@ export function ArchivePage({route,nodes}) {
     if(album && node.props.id==='archive26Lightbox')return <AlbumLightbox key={key} photo={albumPhoto} index={albumIndex} total={albumItems.length} label={node.props['aria-label']} onClose={()=>setActivePhoto(null)} onMove={moveAlbum} />;
     if(imageArchive&&['fmLightbox','behindLightbox','travelLightbox','fansignLightbox','sg-viewer'].includes(node.props.id))return <StageLightbox key={key} variant={node.props.id==='sg-viewer'?'sg':node.props.id.replace('Lightbox','')} photo={stagePhoto} index={stageIndex} total={stageItems.length} label={node.props['aria-label']} onClose={()=>setActivePhoto(null)} onMove={moveStage}/>;
     const props={...node.props,key};
+    if(node.tag==='img' && (route==='about-night.html'||v3Member)){
+      const slug=props.src?.match(/\/((?:home-profile|member)-)(doha|woohyun|jiwoo|ihwan|taehoon)\.webp$/)?.[2];
+      if(slug)Object.assign(props,artistPortrait(slug.toUpperCase(),!v3Member));
+      if(props.src==='assets/images/home-hero-night.webp')Object.assign(props,artistPortrait(groupShot));
+    }
     if(route==='night-in-the-house-2030.html'&&['visuals','part-1','part-2','encore'].includes(node.props.id)){
       props.className=[props.className,'night-house-photo-masonry'].filter(Boolean).join(' ');
     }
@@ -330,7 +337,7 @@ export function ArchivePage({route,nodes}) {
     if(node.tag==='section'&&((route==='history.html'&&cls.has('history-hero'))||(route==='gallery.html'&&cls.has('gallery-hero'))||(route==='contents.html'&&cls.has('contents-hero')))){
       const title=descendants(node,n=>n.tag==='h1')[0];
       const description=descendants(node,n=>classes(n).has('section-desc')||(route==='contents.html'&&n.tag==='p'&&!classes(n).has('eyebrow')))[0];
-      return <ArchiveHubHero key={key} route={route} title={nodeText(title)} description={nodeText(description)} className={props.className}/>;
+      return <Fragment key={key}><ArchiveHubHero route={route} title={nodeText(title)} description={nodeText(description)} className={props.className}/>{gallery&&<ArtistPhotos/>}</Fragment>;
     }
     // Presentation only: retain the authored album/audio source markup and records.
     if(node.tag==='section'&&((route==='discography.html'&&cls.has('discography-hero'))||(route==='listen.html'&&cls.has('listen-hero')))){
@@ -350,7 +357,7 @@ export function ArchivePage({route,nodes}) {
     }
     if(route==='about-night.html'&&cls.has('about-night-hero')&&node.tag==='section'){
       const photoIndex=node.children.findIndex(child=>typeof child!=='string'&&child.tag==='img');
-      if(photoIndex>=0)children.splice(photoIndex+1,0,<div key="v3-group-image-caption" className="v3-group-image-caption"><span>CASTLE ENTERTAINMENT / NIGHT</span><span>OFFICIAL GROUP PROFILE</span></div>);
+      if(photoIndex>=0)children.splice(photoIndex+1,0,<div key="v3-group-image-caption" className="v3-group-image-caption"><div className="artist32-switch">{['GROUP_01','GROUP_02'].map((name,i)=><button type="button" key={name} aria-pressed={groupShot===name} onClick={()=>setGroupShot(name)}>{i?'02 — FULL BODY':'01 — GROUP PORTRAIT'}</button>)}</div><a href={artistPortrait(groupShot).src} target="_blank" rel="noopener" aria-label="단체 프로필 확대 보기">ZOOM ↗</a></div>);
     }
     if(v3Member&&cls.has('member-profile-copy')){
       // The full, original facts are rendered once in the permanently visible profile-info section below.
@@ -360,6 +367,7 @@ export function ArchivePage({route,nodes}) {
       children.push(<nav key="v3-member-links" className="v3-profile-quick" aria-label="멤버 상세 기록 바로가기"><a href="#profile-facts">PROFILE INFO</a><a href="#physical-profile">PHYSICAL PROFILE</a><a href="#v3-personal-archive">PERSONAL ARCHIVE</a></nav>);
     }
     if(v3Member&&cls.has('portrait')&&node.tag==='div'){
+      children.push(<a key="zoom32" className="artist32-zoom" href={artistPortrait(v3Member.name).src} target="_blank" rel="noopener" aria-label={v3Member.name+' 프로필 확대 보기'}>↗</a>);
       children.push(<div key="v3-portrait-caption" className="v3-portrait-caption"><span>NIGHT / {v3Member.name}</span><span>{v3Member.number} — 05</span></div>);
     }
     if(v3Member&&node.tag==='section'&&cls.has('member-profile-hero')){

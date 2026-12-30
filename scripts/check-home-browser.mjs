@@ -166,7 +166,7 @@ try {
   await screenshot('night-v3-cinema-details-desktop');
 
   await evalPage('document.getElementById("members").scrollIntoView({block:"start",behavior:"instant"});true');
-  await until(()=>evalPage('document.querySelectorAll("#members .member-card").length===5 && document.querySelector("#members .member-card img").naturalWidth===1122'),'V3 five original roster images');
+  await until(()=>evalPage('document.querySelectorAll("#members .member-card").length===5 && [...document.querySelectorAll("#members .member-card img")].every((img,i)=>img.naturalWidth>0 && img.currentSrc.includes("/profile/2032/NIGHT_2032_PROFILE_"+["DOHA","WOOHYUN","JIWOO","IHWAN","TAEHOON"][i]))'),'V3 five original roster images');
   await delay(800);
   await screenshot('night-v3-roster-desktop');
   await evalPage('document.querySelector(".home-archive").scrollIntoView({block:"start",behavior:"instant"});true');
@@ -273,7 +273,8 @@ try {
   await evalPage('document.querySelector(".about-night-hero-copy").scrollIntoView({block:"center",behavior:"instant"});true');
   await delay(300);await screenshot('night-v3-profile-about-details-desktop');
   await click('.profile-roster-link');
-  await until(()=>evalPage('location.hash==="#members" && document.querySelector("#members .about-night-member img").naturalWidth===1122'),'group to visible member roster');
+  await evalPage('document.querySelectorAll("#members .about-night-member img").forEach(img=>img.loading="eager")');
+  await until(()=>evalPage('location.hash==="#members" && [...document.querySelectorAll("#members .about-night-member img")].every((img,i)=>img.naturalWidth>0 && img.currentSrc.includes("/profile/2032/NIGHT_2032_PROFILE_"+["DOHA","WOOHYUN","JIWOO","IHWAN","TAEHOON"][i]))'),'group to visible member roster');
   await delay(900);
   await screenshot('night-profile-roster-desktop');
   await click('#members a[href="member-doha.html"]');
@@ -335,7 +336,8 @@ try {
   assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
   await screenshot('night-profile-about-mobile');
   await click('.profile-roster-link');
-  await until(()=>evalPage('location.hash==="#members" && document.querySelector("#members .about-night-member img").naturalWidth===1122'),'mobile roster');
+  await evalPage('document.querySelectorAll("#members .about-night-member img").forEach(img=>img.loading="eager")');
+  await until(()=>evalPage('location.hash==="#members" && [...document.querySelectorAll("#members .about-night-member img")].every((img,i)=>img.naturalWidth>0 && img.currentSrc.includes("/profile/2032/NIGHT_2032_PROFILE_"+["DOHA","WOOHYUN","JIWOO","IHWAN","TAEHOON"][i]))'),'mobile roster');
   await delay(900);
   await screenshot('night-profile-roster-mobile');
   await navigate('/member-ihwan.html');
@@ -457,6 +459,37 @@ try {
   console.log('NIGHT Music: original title tracks and albums preserved, FEVER year and tracklist disclosures, cross-link, native dark players and mobile rendering verified.');
   }
   if(phase==='all'||phase==='second'){
+  for(const width of [1440,820,390]){
+    const device=width===1440?'desktop':width===820?'tablet':'mobile';
+    await cdp('Emulation.setDeviceMetricsOverride',{width,height:width===390?844:1100,deviceScaleFactor:1,mobile:width<600,screenWidth:width,screenHeight:1100});
+    await navigate('/about-night.html');
+    await click('.artist32-switch button:last-child');
+    await until(()=>evalPage('document.querySelector(".about-night-hero > img").naturalWidth===3200'),'full body profile');
+    assert.equal(await evalPage('getComputedStyle(document.querySelector(".about-night-hero > img")).objectFit==="contain" && document.documentElement.scrollWidth<=innerWidth'),true);
+    await screenshot('night-v3-signature-profile-full-'+device);
+    await click('.artist32-switch button:first-child');
+    await until(()=>evalPage('document.querySelector(".about-night-hero > img").naturalWidth===1672'),'group profile');
+    await navigate('/gallery.html');
+    await click('.artist32 summary');
+    await evalPage('document.querySelector(".artist32").scrollIntoView({block:"start",behavior:"instant"});true');
+    await evalPage('Promise.all([...document.querySelectorAll(".artist32-grid img")].map(i=>{i.loading="eager";return i.decode()})).then(()=>true)');
+    assert.equal(await evalPage('document.querySelectorAll(".artist32-grid img").length===7 && document.documentElement.scrollWidth<=innerWidth'),true);
+    await screenshot('night-v3-signature-profile-gallery-'+device);
+    await click('.artist32-grid button');
+    for(const name of ['GROUP_01','GROUP_02','DOHA','WOOHYUN','JIWOO','IHWAN','TAEHOON']){
+      await until(()=>evalPage('document.querySelector(".artist32 dialog[open] img")?.src.endsWith("_'+name+'.webp") && document.querySelector(".artist32 dialog img").naturalWidth>0'),name);
+      await click('.artist32 dialog div button:last-child');
+    }
+    await click('.artist32-close');
+    if(width===390)for(const slug of ['doha','woohyun','jiwoo','ihwan','taehoon']){
+      await navigate('/member-'+slug+'.html');
+      await until(()=>evalPage('document.querySelector(".portrait img")?.naturalWidth===1122'),'portrait '+slug);
+      assert.equal(await evalPage('document.querySelector(".portrait img").src===document.querySelector("meta[property=\'og:image\']").content.replace("https://jhmhw01-create.github.io/NIGHT-V3/",location.origin+"/") && document.documentElement.scrollWidth<=innerWidth'),true);
+      await screenshot('night-v3-signature-profile-'+slug+'-mobile');
+    }
+    console.log('Artist profile verified at '+width+'px');
+  }
+
   console.log('NIGHT browser review phase: ARCHIVE, NOTICE, FANCLUB');
   // ARCHIVE hubs: preserve the original disclosure and search controls.
   await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1350,deviceScaleFactor:1,mobile:false});
