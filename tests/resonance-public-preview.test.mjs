@@ -6,9 +6,9 @@ import {createHash} from 'node:crypto';
 // The three publication derivatives must retain the reviewed, opaque redaction.
 // Do not replace them with private report artwork or unredacted package images.
 const publicPreviews = {
-  "assets/images/resonance/11.webp": "f99467a16054d314d1d498724e370e09072f72c01eda4c8fbb5824ef31051bab",
-  "assets/images/resonance/12.webp": "0b7be52f643c6a685178f56cc0b70ba68224450f15736e9ad504c980919dd6d9",
-  "assets/images/resonance/report.webp": "0be20b4a82c4f9d40c3e16bfc6136fb6018ac0ecf9a5535dfaef161b7b5745f8"
+  "assets/images/resonance/package-public-v2.webp": "f99467a16054d314d1d498724e370e09072f72c01eda4c8fbb5824ef31051bab",
+  "assets/images/resonance/unboxing-public-v2.webp": "0b7be52f643c6a685178f56cc0b70ba68224450f15736e9ad504c980919dd6d9",
+  "assets/images/resonance/report-public-v2.webp": "0be20b4a82c4f9d40c3e16bfc6136fb6018ac0ecf9a5535dfaef161b7b5745f8"
 };
 
 test('RESONANCE report and package previews use the reviewed buyer-exclusive redactions', async () => {
