@@ -47,6 +47,7 @@ const v3Campaigns=[
   {id:'luna',number:'03',label:'LUNA',sub:'NIGHT FLIGHT',src:'assets/images/luna9/LUNA_9TH_NIGHT_FLIGHT_19_OFFICIAL_RECRUITMENT_POSTER.webp',width:1024,height:1536,alt:'LUNA 9기 NIGHT FLIGHT 공식 모집 포스터',eyebrow:'2031.11.20 · 9TH MEMBERSHIP',title:'NIGHT FLIGHT',description:'Beyond the dawn, we fly together. 새벽을 넘어, 우리는 함께 날아갑니다.',href:'luna9.html',action:'VIEW LUNA MEMBERSHIP'}
 ];
 
+function ResonanceBanner(){return <div className="container"><a className="rs-banner" href="season-greetings-2032.html"><img src="assets/images/resonance/10_F.webp" alt="SPECIAL UNIT NIGHT 정복 단체 포스터"/><div><small>2032 NIGHT SEASON’S GREETINGS</small><h2>RESONANCE</h2><p>FIVE SENTINELS. ONE GUIDE.</p><span>OPEN PROJECT ↗</span></div></a></div>}
 function ConcertBanner(){return <div className="container"><a href="eternal-night-2031.html" style={{"display":"flex","flexWrap":"wrap","alignItems":"center","justifyContent":"center","gap":"clamp(22px,5vw,84px)","padding":"clamp(20px,4vw,56px)","background":"radial-gradient(ellipse at 15% 45%,#312053,#0c0914 72%)","color":"#f4efff","border":"1px solid #493962","margin":"24px auto 42px"}}><img src="assets/images/eternal-night/poster-01.webp" alt="NIGHT 《永夜》 공식 단체 포스터" loading="lazy" style={{"display":"block","width":"min(100%,300px)","height":"auto","objectFit":"contain"}}/><div style={{"flex":"1 1 320px","minWidth":"0","lineHeight":"1.8","wordBreak":"keep-all"}}><small style={{"color":"#c6b6ef","letterSpacing":".12em"}}>2031 NIGHT 5TH CONCERT</small><h2 style={{"fontSize":"clamp(24px,3.4vw,54px)","lineHeight":"1.25","color":"#f4efff","margin":"16px 0"}}>《永夜》 ETERNAL NIGHT</h2><p>2031.12.13 SAT — 12.14 SUN · GOCHEOK SKY DOME</p><p style={{"margin":"14px 0 24px"}}>11시 15분에 멈춘 천문시계 아래, NIGHT와 LUNA가 함께한 영원한 밤.</p><strong style={{"color":"#d3bbff","fontSize":"13px","letterSpacing":".08em"}}>VIEW CONCERT ARCHIVE ↗</strong></div></a></div>}
 function Hero(){
   const [selected,setSelected]=useState(0);
@@ -104,5 +105,5 @@ export function HomePage({updates=[]}) {
     elements.forEach(el => observer.observe(el));
     return () => observer.disconnect();
   }, []);
-  return <main><ReleaseLinks update={updates.find(item=>item.release)}/><Hero/><div className="container"><a className="rs-banner" href="season-greetings-2032.html"><img src="assets/images/resonance/10_F.webp" alt="SPECIAL UNIT NIGHT 정복 단체 포스터"/><div><small>2032 NIGHT SEASON’S GREETINGS</small><h2>RESONANCE</h2><p>FIVE SENTINELS. ONE GUIDE.</p><span>OPEN PROJECT ↗</span></div></a></div><ConcertBanner/><HomeGuide updates={updates}/><PhotoBooks/><About/><Members/><EditorialFeature/><ArchiveLinks/><Fanclub/></main>;
+  return <main><ReleaseLinks update={updates.find(item=>item.release)}/><Hero/><ResonanceBanner/><ConcertBanner/><HomeGuide updates={updates}/><PhotoBooks/><About/><Members/><EditorialFeature/><ArchiveLinks/><Fanclub/></main>;
 }
