@@ -3,8 +3,8 @@
   "root": "public",
   "summary": {
     "files": 3122,
-    "bytes": 478919722,
-    "sha256": "1107c261776f291ca4af99a386915dd424a17eb3143d53356571a6a0365065e3",
+    "bytes": 478847788,
+    "sha256": "98e5d94496f2bda144e3d69dadf09d7336068dcd914a7ef2a0511d75c4992078",
     "extensions": {
       ".mp3": 19,
       ".webp": 3088,
@@ -104,8 +104,8 @@
     },
     {
       "files": 50,
-      "bytes": 8317882,
-      "sha256": "139d61e5e5de118d73b30e0f00fc99440614830c9e16e0d63b5d09d26e8e374f",
+      "bytes": 8245948,
+      "sha256": "466d3017fe36b72f236fbd8a1382fc5457f551461c3bfd97f1428b7602de2f0c",
       "extensions": {
         ".webp": 50
       }
