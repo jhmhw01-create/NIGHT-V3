@@ -1,3 +1,4 @@
+import {portrait} from './OfficialProfiles.jsx';
 import {jiwooFilmography} from '../data/jiwooFilmography.mjs';
 import memberSignatures from '../data/member-signatures.json';
 
@@ -12,7 +13,7 @@ export function v3ProfileFor(route){return profiles.find(item=>route==='member-'
 export function V3ProfileTabs({member}){
  return <nav className="profile-member-tabs container v3-profile-tabs" aria-label="멤버 프로필 바로가기">
     <a className="profile-member-hub" href="about-night.html#members">ALL MEMBERS</a>
-    {profiles.map(item=><a key={item.slug} href={'member-'+item.slug+'.html'} aria-current={member.slug===item.slug?'page':undefined}><img src={'assets/images/home-profile-'+item.slug+'.webp'} alt="" width="1122" height="1402" loading="lazy" decoding="async"/><span>{item.name}</span></a>)}
+    {profiles.map(item=><a key={item.slug} href={'member-'+item.slug+'.html'} aria-current={member.slug===item.slug?'page':undefined}><img {...portrait(item.name,true)} sizes="72px" loading="lazy" decoding="async"/><span>{item.name}</span></a>)}
  </nav>;
 }
 export function V3PersonalHighlights({member}){
