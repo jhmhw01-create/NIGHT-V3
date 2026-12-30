@@ -36,6 +36,15 @@ for (const [legacyRoute, canonicalRoute] of Object.entries(legacyMemberRedirects
   await writeFile(join(output, legacyRoute),`<!doctype html><html lang="ko"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>TAEHOON — NIGHT</title><link rel="canonical" href="${siteBase}${canonicalRoute}"/><meta http-equiv="refresh" content="0; url=${canonicalRoute}"/></head><body><p><a href="${canonicalRoute}">TAEHOON profile</a></p></body></html>`,'utf8');
 }
 await cp(join(root,'public'),output,{recursive:true});
+// Publish the 2032 portraits at the existing profile URLs, retaining the original source images.
+const portraits = join(root, 'media', 'profiles-2032');
+const images = join(output, 'assets', 'images');
+await cp(join(portraits, 'group.webp'), join(images, 'home-hero-night.webp'));
+for (const member of ['doha', 'woohyun', 'jiwoo', 'ihwan', 'taehoon']) {
+  for (const prefix of ['home-profile', 'member']) {
+    await cp(join(portraits, member + '.webp'), join(images, prefix + '-' + member + '.webp'));
+  }
+}
 // Store the movie in transfer-sized parts, but serve one seekable fast-start MP4.
 const movieParts = join(root,'media','bad-manners');
 const movieDir = join(output,'assets','video');
