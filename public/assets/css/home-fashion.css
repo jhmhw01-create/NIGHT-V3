@@ -718,3 +718,103 @@ body[data-night-surface="home"] .home-release-feature{margin-top:0;padding-block
  body[data-night-surface="home"] .v3-cinema-hero .hero-official-logo{max-width:242px}
  body[data-night-surface="home"] .home-release-feature{margin-top:0}
 }
+
+/* V3 HOME · CHARCOAL CONTRAST
+   Keep the complete cinema stage, image treatment, campaign rail and layout.
+   Lift the surrounding editorial paper from near-black to layered charcoal. */
+body[data-night-surface="home"] #night-main-content>main{
+  background:#1c1d23;
+}
+body[data-night-surface="home"] #night-main-content>main>.v3-cinema-hero{
+  background:#09090c;
+}
+body[data-night-surface="home"] #night-main-content>main>:not(.v3-cinema-hero){
+  --bg:#1c1d23;--bg-soft:#24252c;--text:#f1f0f4;--silver:#e3e2e9;
+  --muted:#c8c9d2;--purple-soft:#d2cadd;--line:#555660;
+  color:var(--text);
+}
+body[data-night-surface="home"] .home-release-feature{
+  background:#25262e;border-color:#50515b;
+}
+body[data-night-surface="home"] .home-guide{
+  background:#22232a;
+}
+body[data-night-surface="home"] #members{
+  background:#22232a;
+}
+body[data-night-surface="home"] .home-editorial{
+  background:#18191f;border-color:#4a4b55;
+}
+body[data-night-surface="home"] .home-archive{
+  background:#22232a;
+}
+body[data-night-surface="home"] .home-fanclub{
+  background:#191a20;
+}
+body[data-night-surface="home"] .home-projects-heading,
+body[data-night-surface="home"] .home-project-card,
+body[data-night-surface="home"] .home-guide-intro,
+body[data-night-surface="home"] .home-updates,
+body[data-night-surface="home"] .book-grid article,
+body[data-night-surface="home"] .member-card,
+body[data-night-surface="home"] .home-archive-card{
+  border-color:#555660;
+}
+body[data-night-surface="home"] .home-project-card figure{
+  background:radial-gradient(ellipse at center,#272832,#18191f 76%);
+}
+body[data-night-surface="home"] .member-card img,
+body[data-night-surface="home"] .home-archive-card .v3-archive-image{
+  background:#18191f;
+}
+body[data-night-surface="home"] .home-project-copy h3,
+body[data-night-surface="home"] .home-guide h2,
+body[data-night-surface="home"] .home-books h2,
+body[data-night-surface="home"] .section-title,
+body[data-night-surface="home"] .member-card .member-name,
+body[data-night-surface="home"] .home-archive-card h3,
+body[data-night-surface="home"] .home-fanclub h3{
+  color:#f1f0f4;
+}
+body[data-night-surface="home"] .home-projects-heading p,
+body[data-night-surface="home"] .home-project-copy p,
+body[data-night-surface="home"] .home-project-meta,
+body[data-night-surface="home"] .home-project-index span,
+body[data-night-surface="home"] .home-project-copy small,
+body[data-night-surface="home"] .home-guide label,
+body[data-night-surface="home"] .home-updates li span,
+body[data-night-surface="home"] .home-books small,
+body[data-night-surface="home"] .section-kicker,
+body[data-night-surface="home"] .section-desc,
+body[data-night-surface="home"] .member-card .member-role,
+body[data-night-surface="home"] .member-card .member-eng,
+body[data-night-surface="home"] .member-card .member-info::before,
+body[data-night-surface="home"] .home-archive-card .archive-no,
+body[data-night-surface="home"] .home-archive-card small,
+body[data-night-surface="home"] .home-archive-card p{
+  color:#c8c9d2;
+}
+body[data-night-surface="home"] .home-project-copy strong{
+  border-top-color:#555660;color:#e3e2e9;
+}
+body[data-night-surface="home"] .home-guide input{
+  background:#18191f;border-color:#656671;color:#f1f0f4;
+}
+body[data-night-surface="home"] .home-guide input::placeholder{
+  color:#bfc0c9;
+}
+body[data-night-surface="home"] .home-guide button{
+  background:#30313a;border-color:#747580;color:#f1f0f4;
+}
+body[data-night-surface="home"] .home-guide button:hover,
+body[data-night-surface="home"] .home-guide button:focus-visible{
+  background:#3a3b45;border-color:#a9a9b4;color:#fff;
+}
+body[data-night-surface="home"] .home-project-card:hover,
+body[data-night-surface="home"] .home-project-card:focus-visible,
+body[data-night-surface="home"] .member-card:hover,
+body[data-night-surface="home"] .member-card:focus-visible,
+body[data-night-surface="home"] .home-archive-card:hover,
+body[data-night-surface="home"] .home-archive-card:focus-visible{
+  border-color:#aaaab6;
+}
