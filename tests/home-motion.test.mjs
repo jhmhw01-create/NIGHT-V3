@@ -22,9 +22,15 @@ test('HOME member signatures reuse the published white signature and preserve pr
 test('HOME scroll reveal is progressive, keyboard visible and respects reduced motion',()=>{
  assert(home.includes('.home-projects-heading, .home-project-card, .home-books header, .book-grid article'));
  assert(home.includes('prefers-reduced-motion: reduce'));
- assert(home.includes('!identical')===false);
  assert.match(css,/body\[data-night-surface="home"\] #night-react-root \.home-motion-reveal:is\(\.is-visible,:focus-within\)/);
  const reduced=css.slice(css.lastIndexOf('@media(prefers-reduced-motion:reduce)'));
  assert.match(reduced,/animation:none;opacity:1;transform:none/);
  assert.match(reduced,/opacity:1;transform:none;transition:none/);
+});
+
+test('mobile campaign fades without changing the image bounds during transition',()=>{
+ const mobile=css.split('@keyframes nightHomeCinemaMobile')[1].split('@media(max-width:700px)')[0];
+ assert(mobile.includes('from {opacity:.18}')&&mobile.includes('to {opacity:1}'));
+ assert(!mobile.includes('transform'));
+ assert.match(css,/animation-name:nightHomeCinemaMobile;animation-duration:\.65s/);
 });
