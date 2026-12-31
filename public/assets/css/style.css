@@ -1110,8 +1110,13 @@ body[data-night-surface="home"] .member-card:focus-visible .home-motion-signatur
   body[data-night-surface="home"] .member-card .home-motion-signature {opacity:.9;transform:none}
   body[data-night-surface="home"] .member-card .home-motion-member-visual::after {opacity:.75}
 }
+@keyframes nightHomeCinemaMobile {
+  from {opacity:.18}
+  to {opacity:1}
+}
 @media(max-width:700px) {
-  body[data-night-surface="home"] .v3-hero.v3-cinema-hero .v3-motion-frame {animation-duration:.65s}
+  /* A fade only on touch-size screens keeps the poster geometry exact throughout the transition. */
+  body[data-night-surface="home"] .v3-hero.v3-cinema-hero .v3-motion-frame {animation-name:nightHomeCinemaMobile;animation-duration:.65s}
   body[data-night-surface="home"] #night-react-root .home-motion-reveal {transition-duration:.45s;transform:translateY(12px)}
   body[data-night-surface="home"] #night-react-root .home-motion-reveal:is(.is-visible,:focus-within) {transform:none}
 }
