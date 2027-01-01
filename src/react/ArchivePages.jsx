@@ -1,3 +1,4 @@
+import {ArtistPhotos,portrait as artistPortrait} from './OfficialProfiles.jsx';
 import {catalogQuery} from './catalogQuery.mjs';
 import {ArchiveHubTabs} from './ArchiveHubTabs.jsx';
 import {V3MusicShelf,V3MusicQuickIndex} from './V3Music.jsx';
@@ -123,32 +124,33 @@ function ArchiveHubHero({route,title,description,className}){
   const visuals=history?[
     {href:'debut-archive.html',src:'assets/images/visual-archive/group-reveal.webp',alt:'NIGHT 데뷔 당시 공식 그룹 공개 이미지',meta:'2022.11.15 · DEBUT',title:'AFTER MIDNIGHT'},
     {href:'fever-2031.html',src:'assets/images/fever/008.webp',alt:'NIGHT FEVER 공식 단체 이미지',meta:'2031.05.19 · ALBUM',title:'FEVER'},
-    {href:'luna9.html',src:'assets/images/luna9/LUNA_9TH_NIGHT_FLIGHT_19_OFFICIAL_RECRUITMENT_POSTER.webp',alt:'LUNA 9기 NIGHT FLIGHT 포스터',meta:'2031.11.20 · FANCLUB',title:'LUNA 9TH · NIGHT FLIGHT'}
+    {href:'luna9.html',src:'assets/images/luna9/LUNA_9TH_NIGHT_FLIGHT_19_OFFICIAL_RECRUITMENT_POSTER.webp',alt:'LUNA 9기 NIGHT FLIGHT 포스터',meta:'2031.11.20 · FANCLUB',title:'LUNA 9TH · NIGHT FLIGHT'},
+    {href:'eternal-night-2031.html',src:'assets/images/eternal-night/poster-01.webp',alt:'NIGHT 《永夜》 공식 단체 포스터',meta:'2031.12.13–12.14 · LIVE',title:'永夜 · ETERNAL NIGHT'},
+    {href:'season-greetings-2032.html',src:'assets/images/resonance/10_F.webp',alt:'2032 RESONANCE 공식 정복 단체 포스터',meta:'2031.12.22 · SEASON’S GREETINGS',title:'RESONANCE'}
   ]:[
     {href:'night-originals.html',src:'assets/images/collections/originals/hotel-0.webp',alt:'NIGHT HOTEL 공식 자체 콘텐츠 오프닝',meta:'ORIGINAL CONTENT',title:'NIGHT ORIGINALS'},
     {href:'five-voices.html',src:'assets/images/five-voices/after-interview.webp',alt:'FIVE VOICES 공식 인터뷰 이미지',meta:'EDITORIAL · INTERVIEW',title:'FIVE VOICES'},
     {href:'documentary-2029.html',src:'assets/images/NIGHT_DOCUMENTARY/03-part1-five-together-off-stage.webp',alt:'MOMENTS OF THE NIGHT 무대 밖 다섯 멤버',meta:'DOCUMENTARY · 2029',title:'MOMENTS OF THE NIGHT'}
   ];
-  return <section className={className+' archive-hub-hero v3-archive-hero'}><div className="container archive-hub-grid">
+  return <section className={className+' archive-hub-hero v3-archive-hero v3-archive-cinema'}><div className="container archive-hub-grid">
     <div className="archive-hub-copy reveal">
-      <span className="v3-archive-number">{history?'01 / TIMELINE':gallery?'02 / VISUAL ARCHIVE':'03 / STORIES'}</span>
-      <span className="section-kicker">{label}</span><h1 className="section-title">{title}</h1>
-      <p className="v3-archive-line">{history?'EVERY MOMENT. ONE NIGHT.':gallery?'THE VISUAL RECORD.':'THE OTHER SIDE OF NIGHT.'}</p>
+      <div className="v3-archive-identity"><span className="v3-archive-number">{history?'01 / TIMELINE':gallery?'02 / VISUAL ARCHIVE':'03 / STORIES'}</span>
+      <span className="section-kicker">{label}</span><h1 className="section-title">{title}</h1></div>
+      <div className="v3-archive-intro"><p className="v3-archive-line">{history?'EVERY MOMENT. ONE NIGHT.':gallery?'THE VISUAL RECORD.':'THE OTHER SIDE OF NIGHT.'}</p>
       <p className="section-desc">{description}</p>
       <ArchiveHubTabs current={page}/>
       {gallery&&<nav className="archive-hub-actions" aria-label="갤러리 영역 바로가기"><a href="#gallery-collections">COLLECTIONS</a><a href="#gallery-photos">PHOTO LIBRARY</a></nav>}
       {page==='contents'&&<a className="archive-hub-direct" href="#content-archive">EXPLORE THE ARCHIVE</a>}
-      {history&&<nav className="archive-hub-actions" aria-label="활동 상세 아카이브"><a href="debut-archive.html">DEBUT ARCHIVE</a><a href="concert-archive.html">CONCERT ARCHIVE</a><a href="awards.html">AWARDS &amp; ACHIEVEMENTS</a><a href="press.html">PRESS ARCHIVE</a></nav>}
+      {history&&<nav className="archive-hub-actions" aria-label="활동 상세 아카이브"><a href="debut-archive.html">DEBUT ARCHIVE</a><a href="concert-archive.html">CONCERT ARCHIVE</a><a href="awards.html">AWARDS &amp; ACHIEVEMENTS</a><a href="press.html">PRESS ARCHIVE</a><a href="#archive-timeline">JUMP TO YEAR ↓</a></nav>}</div>
     </div>
     {gallery?<aside className="archive-hub-feature archive-visual-feature reveal" aria-label="공식 화보 바로가기">
-      <span className="section-kicker">FEATURED PHOTOBOOKS</span><h2 className="v3-visual-title">In another light.</h2>
+      <header className="v3-archive-feature-heading"><div><span className="section-kicker">FEATURED PHOTOBOOKS</span><h2 className="v3-visual-title">In another light.</h2></div><p>원본 화보와 비하인드까지, NIGHT의 비주얼 기록.</p></header>
       <div className="archive-visual-pair">
         <article><a href="code-night.html"><img src="assets/images/code-night/ch01-08.webp" alt="CODE : NIGHT 공식 화보" width="1536" height="1024" loading="lazy" decoding="async"/><span>CODE : NIGHT</span></a><a className="v3-behind-link" href="code-night-behind.html">BEHIND ↗</a></article>
         <article><a href="wolhaya.html"><img src="assets/images/wolhaya/01.webp" alt="月下夜 공식 한복 화보" width="1800" height="1200" loading="lazy" decoding="async"/><span>月下夜 · 월하야</span></a><a className="v3-behind-link" href="wolhaya-behind.html">BEHIND ↗</a></article>
       </div>
-      <p>원본 화보와 비하인드까지, NIGHT의 비주얼 기록.</p>
     </aside>:<aside className={'archive-hub-feature '+(history?'archive-timeline-feature':'archive-story-feature')+' reveal'} aria-label={history?'주요 활동 바로가기':'추천 콘텐츠 바로가기'}>
-      <span className="section-kicker">{history?'FROM DEBUT TO TODAY':'EXPLORE THE STORIES'}</span><h2>{history?'2022 — 2031.':'Off the stage.'}</h2>
+      <header className="v3-archive-feature-heading"><div><span className="section-kicker">{history?'FROM DEBUT TO TODAY':'EXPLORE THE STORIES'}</span><h2>{history?'2022 — 2031.':'Off the stage.'}</h2></div><p>{history?'데뷔부터 최신 공연과 공식 활동까지 주요 순간을 만나보세요.':'무대 밖의 일상과 인터뷰, 다큐멘터리를 만나보세요.'}</p></header>
       <div className="v3-archive-feature-list">{visuals.map(item=><a href={item.href} key={item.href}><img src={item.src} alt={item.alt} loading="lazy" decoding="async"/><div><small>{item.meta}</small><strong>{item.title}</strong><span>OPEN ARCHIVE ↗</span></div></a>)}</div>
     </aside>}
   </div></section>;
@@ -156,30 +158,40 @@ function ArchiveHubHero({route,title,description,className}){
 
 function MusicHubHero({route,title,description,className}){
   const listen=route==='listen.html';
-  return <section className={className+' music-hero'}><div className="container music-hero-grid">
+  return <section className={className+' music-hero v3-music-cinema'}><div className="container music-hero-grid">
     <div className="music-hero-copy reveal">
-      <p className="v3-music-kicker">{listen?'02 / TITLE TRACKS':'01 / RELEASE ARCHIVE'}</p>
-      <span className="section-kicker">{listen?'NIGHT · TITLE TRACK ARCHIVE':'NIGHT · OFFICIAL MUSIC ARCHIVE'}</span>
-      <h1 className="section-title">{title}</h1><p className="v3-music-line">{listen?'THE SOUND OF EVERY NIGHT.':'EVERY ERA. ONE NIGHT.'}</p><p className="section-desc">{description}</p>
-      <nav className="music-page-tabs" aria-label="MUSIC 바로가기">
-        <a href="discography.html" aria-current={!listen?'page':undefined}>DISCOGRAPHY</a>
-        <a href="listen.html" aria-current={listen?'page':undefined}>LISTEN</a>
-        <a href="era-archive.html">ERA TIMELINE</a>
-      </nav>
+      <div className="v3-music-identity">
+        <p className="v3-music-kicker">{listen?'02 / TITLE TRACKS':'01 / RELEASE ARCHIVE'}</p>
+        <span className="section-kicker">{listen?'NIGHT · TITLE TRACK ARCHIVE':'NIGHT · OFFICIAL MUSIC ARCHIVE'}</span>
+        <h1 className="section-title">{title}</h1>
+      </div>
+      <div className="v3-music-intro">
+        <p className="v3-music-line">{listen?'THE SOUND OF EVERY NIGHT.':'EVERY ERA. ONE NIGHT.'}</p><p className="section-desc">{description}</p>
+        <nav className="music-page-tabs" aria-label="MUSIC 바로가기">
+          <a href="discography.html" aria-current={!listen?'page':undefined}>DISCOGRAPHY</a>
+          <a href="listen.html" aria-current={listen?'page':undefined}>LISTEN</a>
+          <a href="era-archive.html">ERA TIMELINE</a>
+          <a href="#music-catalog">{listen?'FIND TRACK':'FIND RELEASE'} ↗</a>
+        </nav>
+      </div>
     </div>
     <article className="music-feature reveal" aria-labelledby={listen?'latest-track-title':'latest-album-title'}>
-      {listen?<a className="music-feature-image" href="fever-2031.html#music-video" aria-label="BAD MANNERS 뮤직비디오"><img src="assets/images/fever/097.webp" alt="BAD MANNERS 뮤직비디오 스틸컷" width="1600" height="669" loading="lazy" decoding="async"/></a>:<a className="music-feature-image" href="fever-2031.html" aria-label="FEVER 앨범 아카이브"><img src="assets/images/fever/008.webp" alt="NIGHT FEVER HIGH CLASS 단체 콘셉트 포토" width="1536" height="1024" loading="lazy" decoding="async"/></a>}
+      {listen?<a className="music-feature-image" href="fever-2031.html#music-video" aria-label="BAD MANNERS 뮤직비디오"><img src="assets/images/fever/097.webp" alt="BAD MANNERS 뮤직비디오 스틸컷" width="1600" height="669" fetchPriority="high" decoding="async"/></a>:<a className="music-feature-image" href="fever-2031.html" aria-label="FEVER 앨범 아카이브"><img src="assets/images/fever/008.webp" alt="NIGHT FEVER HIGH CLASS 단체 콘셉트 포토" width="1536" height="1024" fetchPriority="high" decoding="async"/></a>}
+      <div className="v3-music-image-caption"><span>{listen?'MUSIC VIDEO / BAD MANNERS':'ALBUM / FEVER'}</span><span>2031.05.19 · NIGHT</span></div>
       <div className="music-feature-copy">
-        <span className="section-kicker">{listen?'FEATURED TITLE TRACK · 2031.05.19':'FEATURED ALBUM · 2031.05.19'}</span>
-        <h2 id={listen?'latest-track-title':'latest-album-title'}>{listen?'BAD MANNERS':'FEVER'}</h2>
-        <p>{listen?'FEVER · THE HOTEL SOUNDTRACK':'THE HOTEL SOUNDTRACK · BAD MANNERS · 8 TRACKS'}</p>
+        <div className="v3-music-feature-identity">
+          <span className="section-kicker">{listen?'FEATURED TITLE TRACK · 2031.05.19':'FEATURED ALBUM · 2031.05.19'}</span>
+          <h2 id={listen?'latest-track-title':'latest-album-title'}>{listen?'BAD MANNERS':'FEVER'}</h2>
+          <p>{listen?'FEVER · THE HOTEL SOUNDTRACK':'THE HOTEL SOUNDTRACK · BAD MANNERS · 8 TRACKS'}</p>
+        </div>
         {listen?<nav className="music-feature-actions listen-jump-nav" aria-label="최신 음원 바로가기"><a href="#bad-manners">LISTEN TO BAD MANNERS</a><a href="fever-2031.html#music-video">WATCH MV</a></nav>:<nav className="music-feature-actions" aria-label="FEVER 앨범 바로가기"><a href="fever-2031.html">ALBUM ARCHIVE</a><a href="listen.html#bad-manners">LISTEN</a><a href="fever-2031.html#highlight-medley">HIGHLIGHT MEDLEY</a></nav>}
       </div>
     </article>
   </div></section>;
 }
+
 function MusicHubIndexHeading({listen=false}){
-  return <div className="music-index-heading"><div><span className="section-kicker">{listen?'19 TITLE TRACKS · NIGHT':'EVERY ERA · NIGHT'}</span><h2>{listen?'Listen by year.':'Releases by year.'}</h2></div><p>{listen?'연도를 펼쳐 타이틀곡을 선택하면 공식 음원을 바로 들을 수 있어요.':'연도를 펼치면 해당 시기의 앨범과 타이틀곡, 트랙리스트로 이어집니다.'}</p></div>;
+  return <div className="music-index-heading" id="music-catalog"><div><span className="section-kicker">{listen?'19 TITLE TRACKS · NIGHT':'EVERY ERA · NIGHT'}</span><h2>{listen?'Listen by year.':'Releases by year.'}</h2></div><p>{listen?'연도를 펼쳐 타이틀곡을 선택하면 공식 음원을 바로 들을 수 있어요.':'연도를 펼치면 해당 시기의 앨범과 타이틀곡, 트랙리스트로 이어집니다.'}</p></div>;
 }
 
 export function ArchivePage({route,nodes}) {
@@ -196,6 +208,7 @@ export function ArchivePage({route,nodes}) {
   const [collectionFilter,setCollectionFilter]=useState('all');
   const [photoFilter,setPhotoFilter]=useState('all');
   const [galleryMember,setGalleryMember]=useState('all');
+  const [groupShot,setGroupShot]=useState('GROUP_01');
   const [activePhoto,setActivePhoto]=useState(null);
   const [playingTrack,setPlayingTrack]=useState(null);
   const medleyPlayers=useRef(new Map());
@@ -290,6 +303,11 @@ export function ArchivePage({route,nodes}) {
     if(album && node.props.id==='archive26Lightbox')return <AlbumLightbox key={key} photo={albumPhoto} index={albumIndex} total={albumItems.length} label={node.props['aria-label']} onClose={()=>setActivePhoto(null)} onMove={moveAlbum} />;
     if(imageArchive&&['fmLightbox','behindLightbox','travelLightbox','fansignLightbox','sg-viewer'].includes(node.props.id))return <StageLightbox key={key} variant={node.props.id==='sg-viewer'?'sg':node.props.id.replace('Lightbox','')} photo={stagePhoto} index={stageIndex} total={stageItems.length} label={node.props['aria-label']} onClose={()=>setActivePhoto(null)} onMove={moveStage}/>;
     const props={...node.props,key};
+    if(node.tag==='img' && (route==='about-night.html'||v3Member)){
+      const slug=props.src?.match(/\/((?:home-profile|member)-)(doha|woohyun|jiwoo|ihwan|taehoon)\.webp$/)?.[2];
+      if(slug)Object.assign(props,artistPortrait(slug.toUpperCase(),!v3Member));
+      if(props.src==='assets/images/home-hero-night.webp')Object.assign(props,artistPortrait(groupShot));
+    }
     if(route==='night-in-the-house-2030.html'&&['visuals','part-1','part-2','encore'].includes(node.props.id)){
       props.className=[props.className,'night-house-photo-masonry'].filter(Boolean).join(' ');
     }
@@ -319,7 +337,7 @@ export function ArchivePage({route,nodes}) {
     if(node.tag==='section'&&((route==='history.html'&&cls.has('history-hero'))||(route==='gallery.html'&&cls.has('gallery-hero'))||(route==='contents.html'&&cls.has('contents-hero')))){
       const title=descendants(node,n=>n.tag==='h1')[0];
       const description=descendants(node,n=>classes(n).has('section-desc')||(route==='contents.html'&&n.tag==='p'&&!classes(n).has('eyebrow')))[0];
-      return <ArchiveHubHero key={key} route={route} title={nodeText(title)} description={nodeText(description)} className={props.className}/>;
+      return <Fragment key={key}><ArchiveHubHero route={route} title={nodeText(title)} description={nodeText(description)} className={props.className}/>{gallery&&<ArtistPhotos/>}</Fragment>;
     }
     // Presentation only: retain the authored album/audio source markup and records.
     if(node.tag==='section'&&((route==='discography.html'&&cls.has('discography-hero'))||(route==='listen.html'&&cls.has('listen-hero')))){
@@ -328,7 +346,7 @@ export function ArchivePage({route,nodes}) {
       return <MusicHubHero key={key} route={route} title={nodeText(title)} description={nodeText(description)} className={props.className}/>;
     }
     if(route==='history.html'&&cls.has('history-year-nav')){
-      return <div key={key} className="v3-history-jump"><div><span className="section-kicker">JUMP TO YEAR</span><p>연도를 선택해 주요 활동을 펼쳐 보세요.</p></div><nav className="v3-history-year-nav" aria-label="연도별 기록 바로가기">{node.children.map((child,i)=>render(child,i))}</nav><a className="v3-history-music" href="discography.html">발매 앨범 보기 →</a></div>;
+      return <div key={key} className="v3-history-jump" id="archive-timeline"><div><span className="section-kicker">JUMP TO YEAR</span><p>연도를 선택해 주요 활동을 펼쳐 보세요.</p></div><nav className="v3-history-year-nav" aria-label="연도별 기록 바로가기">{node.children.map((child,i)=>render(child,i))}</nav><a className="v3-history-music" href="discography.html">발매 앨범 보기 →</a></div>;
     }
     if(v3Member&&node.tag==='nav'&&cls.has('profile-member-tabs')) return <V3ProfileTabs key={key} member={v3Member}/>;
     let children=node.children.map((child,i)=>render(child,i));
@@ -337,16 +355,31 @@ export function ArchivePage({route,nodes}) {
       if(index>=0)children.splice(index,0,<p key="v3-group-title" className="v3-group-title">FIVE MEMBERS. ONE NIGHT.</p>);
       children.push(<nav key="v3-group-links" className="v3-profile-quick" aria-label="NIGHT 공식 기록 바로가기"><a href="history.html">GROUP HISTORY ↗</a><a href="fanclub.html">LUNA ↗</a></nav>);
     }
+    if(route==='about-night.html'&&cls.has('about-night-hero')&&node.tag==='section'){
+      const photoIndex=node.children.findIndex(child=>typeof child!=='string'&&child.tag==='img');
+      if(photoIndex>=0)children.splice(photoIndex+1,0,<div key="v3-group-image-caption" className="v3-group-image-caption"><div className="artist32-switch">{['GROUP_01','GROUP_02'].map((name,i)=><button type="button" key={name} aria-pressed={groupShot===name} onClick={()=>setGroupShot(name)}>{i?'02 — FULL BODY':'01 — GROUP PORTRAIT'}</button>)}</div><a href={artistPortrait(groupShot).src} target="_blank" rel="noopener" aria-label="단체 프로필 확대 보기">ZOOM ↗</a></div>);
+    }
     if(v3Member&&cls.has('member-profile-copy')){
+      // The full, original facts are rendered once in the permanently visible profile-info section below.
+      children=children.filter((child,i)=>typeof node.children[i]==='string'||!classes(node.children[i]).has('profile-lines-extended'));
       children.unshift(<div key="v3-member-name" className="v3-member-cover-title"><span>MEMBER {v3Member.number} / 05 · OFFICIAL PROFILE</span><p>{v3Member.name}</p></div>);
       children.push(<V3MemberSignature key="v3-member-signature" member={v3Member}/>);
-      children.push(<nav key="v3-member-links" className="v3-profile-quick" aria-label="멤버 상세 기록 바로가기"><a href="#physical-profile">PHYSICAL PROFILE</a><a href="#v3-personal-archive">PERSONAL ARCHIVE</a></nav>);
+      children.push(<nav key="v3-member-links" className="v3-profile-quick" aria-label="멤버 상세 기록 바로가기"><a href="#profile-facts">PROFILE INFO</a><a href="#physical-profile">PHYSICAL PROFILE</a><a href="#v3-personal-archive">PERSONAL ARCHIVE</a></nav>);
     }
     if(v3Member&&cls.has('portrait')&&node.tag==='div'){
+      children.push(<a key="zoom32" className="artist32-zoom" href={artistPortrait(v3Member.name).src} target="_blank" rel="noopener" aria-label={v3Member.name+' 프로필 확대 보기'}>↗</a>);
       children.push(<div key="v3-portrait-caption" className="v3-portrait-caption"><span>NIGHT / {v3Member.name}</span><span>{v3Member.number} — 05</span></div>);
     }
     if(v3Member&&node.tag==='section'&&cls.has('member-profile-hero')){
-      return <div key={key} className="v3-member-opening">{createElement(node.tag,props,...children)}<V3PersonalHighlights member={v3Member}/></div>;
+      const facts=descendants(node,child=>classes(child).has('profile-lines-extended'))[0];
+      return <div key={key} className="v3-member-opening">
+        {createElement(node.tag,props,...children)}
+        {facts&&<section className="section-tight v3-member-facts" id="profile-facts" aria-labelledby="v3-member-facts-heading">
+          <div className="container"><header className="v3-personal-head"><div><span className="section-kicker">{v3Member.name} · OFFICIAL PROFILE</span><h2 id="v3-member-facts-heading">Profile.</h2></div><p className="section-desc">멤버의 기본 프로필과 공식 정보를 확인하세요.</p></header>
+          {render(facts,'v3-member-facts-original')}</div>
+        </section>}
+        <V3PersonalHighlights member={v3Member}/>
+      </div>;
     }
     if(node.tag==='section'){
       const profile=profileSection(route,node);

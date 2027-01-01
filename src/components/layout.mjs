@@ -58,6 +58,9 @@ const descriptionFor = (page, title) => {
 export function enhanceHead(page) {
   const head = page.headHtml || '';
   const route = page.route === 'index.html' ? '' : page.route;
+  const member=route.match(/^member-(doha|woohyun|jiwoo|ihwan|taehoon)\.html$/)?.[1]?.toUpperCase();
+  const current=member||!route||route==='about-night.html';
+  const share=current?siteUrl+'assets/images/profile/2032/NIGHT_2032_PROFILE_'+(member||'GROUP_01')+'.webp':defaultImage;
   const canonical = new URL(route, siteUrl).href;
   const title = (head.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || 'NIGHT — Official Website').replace(/<[^>]*>/g, '').trim();
   const authoredDescription = metaContent(head, 'description');
@@ -72,15 +75,15 @@ export function enhanceHead(page) {
   if (!hasMeta(head, 'og:title', 'property')) tags.push('<meta property="og:title" content="' + escape(title) + '"/>');
   if (!hasMeta(head, 'og:description', 'property')) tags.push('<meta property="og:description" content="' + escape(description) + '"/>');
   if (!hasMeta(head, 'og:url', 'property')) tags.push('<meta property="og:url" content="' + escape(canonical) + '"/>');
-  if (!hasMeta(head, 'og:image', 'property')) tags.push('<meta property="og:image" content="' + escape(defaultImage) + '"/>');
+  if (!hasMeta(head, 'og:image', 'property')) tags.push('<meta property="og:image" content="' + escape(share) + '"/>');
   if (!hasMeta(head, 'og:image:type', 'property')) tags.push('<meta property="og:image:type" content="image/webp"/>');
-  if (!hasMeta(head, 'og:image:width', 'property')) tags.push('<meta property="og:image:width" content="1672"/>');
-  if (!hasMeta(head, 'og:image:height', 'property')) tags.push('<meta property="og:image:height" content="941"/>');
-  if (!hasMeta(head, 'og:image:alt', 'property')) tags.push('<meta property="og:image:alt" content="NIGHT 공식 단체 이미지"/>');
+  if (!hasMeta(head, 'og:image:width', 'property')) tags.push('<meta property="og:image:width" content="'+(member?1122:1672)+'"/>');
+  if (!hasMeta(head, 'og:image:height', 'property')) tags.push('<meta property="og:image:height" content="'+(member?1402:941)+'"/>');
+  if (!hasMeta(head, 'og:image:alt', 'property')) tags.push('<meta property="og:image:alt" content="'+(member?'NIGHT '+member+' 2032 Official Profile':'NIGHT 공식 단체 이미지')+'"/>');
   if (!hasMeta(head, 'twitter:card')) tags.push('<meta name="twitter:card" content="summary_large_image"/>');
   if (!hasMeta(head, 'twitter:title')) tags.push('<meta name="twitter:title" content="' + escape(title) + '"/>');
   if (!hasMeta(head, 'twitter:description')) tags.push('<meta name="twitter:description" content="' + escape(description) + '"/>');
-  if (!hasMeta(head, 'twitter:image')) tags.push('<meta name="twitter:image" content="' + escape(defaultImage) + '"/>');
+  if (!hasMeta(head, 'twitter:image')) tags.push('<meta name="twitter:image" content="' + escape(share) + '"/>');
   if (!hasMeta(head, 'theme-color')) tags.push('<meta name="theme-color" content="#080812"/>');
   if (!hasMeta(head, 'color-scheme')) tags.push('<meta name="color-scheme" content="dark"/>');
   if (!/<link\b[^>]*rel=["'][^"']*\bicon\b[^"']*["']/i.test(head)) tags.push('<link rel="icon" href="' + favicon + '"/>');

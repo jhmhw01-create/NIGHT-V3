@@ -97,6 +97,13 @@ try {
   console.log('NIGHT browser review phase: HOME, PROFILE, MUSIC');
   await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1100,deviceScaleFactor:1,mobile:false});
   await navigate('/index.html');
+  // Blue-black is a home-only undertone; photographs and their framing remain untouched.
+  assert.equal(await evalPage('getComputedStyle(document.querySelector("#night-main-content>main")).backgroundColor'),'rgb(9, 13, 23)');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector("#members")).backgroundColor'),'rgb(12, 17, 29)');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".v3-hero-stage")).backgroundColor'),'rgb(11, 11, 16)');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".v3-hero-stage .hero-image")).filter'),'none');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".v3-hero-stage .hero-image")).objectFit'),'contain');
+
   assert.equal(await evalPage('document.querySelector("h1").textContent.trim()'),'NIGHT');
   await until(()=>evalPage('document.querySelector(".hero-official-logo").naturalWidth===2048 && document.querySelector(".night-brand-logo img").naturalWidth===2048'),'original logo loaded on home and header');
   assert.equal(await evalPage('document.querySelectorAll("#night-navigation a").length'),11);
@@ -105,16 +112,27 @@ try {
   assert.equal(await evalPage('getComputedStyle(document.querySelector(".hero .cta-row .btn:not(.secondary)")).color'),'rgb(239, 237, 243)');
   assert.equal(await evalPage('getComputedStyle(document.querySelector(".home-release-actions .btn:not(.secondary)")).backgroundColor'),'rgb(27, 26, 34)');
   assert.equal(await evalPage('getComputedStyle(document.querySelector(".home-release-actions .btn:not(.secondary)")).color'),'rgb(239, 237, 243)');
+  await evalPage('document.querySelector(".hero .cta-row .btn:not(.secondary)").scrollIntoView({block:"center",behavior:"instant"});true');
+  await delay(250);
   const heroAction=await evalPage('(()=>{const r=document.querySelector(".hero .cta-row .btn:not(.secondary)").getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()');
   await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',...heroAction});
   await until(()=>evalPage('getComputedStyle(document.querySelector(".hero .cta-row .btn:not(.secondary)")).backgroundColor==="rgb(41, 40, 48)"'),'desktop hero dark hover');
   await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',x:10,y:10});
   await delay(250);
+  await evalPage('window.scrollTo({top:0,behavior:"instant"});true');
+  await delay(300);
   await screenshot('night-home-desktop');
 
   // V3 preview: switch the existing official visual campaigns without changing route destinations.
   await until(()=>evalPage('document.querySelector(".v3-campaign-controls button[aria-pressed=true] .v3-campaign-label strong").textContent==="NIGHT"'),'default artist feature');
+  assert.equal(await evalPage('Math.abs(document.querySelector(".v3-campaign-controls").getBoundingClientRect().width-document.querySelector(".v3-hero").getBoundingClientRect().width)<2'),true,'campaign rail spans the entire feature');
+  assert.equal(await evalPage('document.querySelector("main").firstElementChild.classList.contains("v3-cinema-hero")'),true,'visual leads home');
+  assert.equal(await evalPage('document.querySelector(".v3-hero-stage").getBoundingClientRect().width>innerWidth*.93'),true,'cinema stage is full width');
   await screenshot('night-v3-artist-desktop');
+  await click('.v3-stage-next');
+  await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="fever"'),'next campaign arrow');
+  await click('.v3-stage-prev');
+  await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="night"'),'previous campaign arrow');
   await click('.v3-campaign-controls button:nth-child(2)');
   await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="fever" && document.querySelector(".hero-image").naturalWidth===1536'),'FEVER featured campaign');
   assert.equal(await evalPage('document.querySelector(".v3-campaign-link").getAttribute("href")'),'fever-2031.html');
@@ -125,10 +143,30 @@ try {
   assert.equal(await evalPage('document.querySelector(".v3-campaign-link").getAttribute("href")'),'luna9.html');
   await evalPage('document.querySelector(".hero-image").decode().then(()=>true)');await delay(450);
   await screenshot('night-v3-luna-desktop');
+  for(const [index,id,href,naturalWidth] of [[4,'eternal','eternal-night-2031.html',1024],[5,'resonance','season-greetings-2032.html',1600]]){
+    await click('.v3-campaign-controls button:nth-child('+index+')');
+    await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==='+JSON.stringify(id)+' && document.querySelector(".hero-image").naturalWidth==='+naturalWidth),id+' campaign desktop');
+    assert.equal(await evalPage('document.querySelector(".v3-campaign-link").getAttribute("href")'),href);
+    assert.equal(await evalPage('document.querySelectorAll(".v3-campaign-controls button[aria-pressed=true]").length'),1);
+    assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+    assert.equal(await evalPage('getComputedStyle(document.querySelector(".v3-hero-photo .hero-image")).objectFit'),'contain');
+    await evalPage('document.querySelector(".hero-image").decode().then(()=>true)');await delay(350);
+    await screenshot('night-v3-'+id+'-desktop');
+  }
+  await evalPage('document.querySelector(".home-latest-projects").scrollIntoView({block:"start",behavior:"instant"});true');
+  await until(()=>evalPage('Promise.all(Array.from(document.querySelectorAll(".home-project-card img"),img=>{img.loading="eager";return img.decode()})).then(()=>true)'),'latest project cards desktop');
+  assert.equal(await evalPage('Array.from(document.querySelectorAll(".home-project-card"), a=>a.getAttribute("href")).join(",")'),'season-greetings-2032.html,eternal-night-2031.html');
+  assert.equal(await evalPage('Array.from(document.querySelectorAll(".home-project-card img")).every(img=>getComputedStyle(img).objectFit==="contain" && img.naturalWidth>0 && img.getBoundingClientRect().right<=innerWidth+1)'),true);
+  await screenshot('night-v3-latest-projects-desktop');
+
   await click('.v3-campaign-controls button:first-child');
   await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="night" && document.querySelector(".hero-image").naturalWidth===1672'),'return to original group visual');
+  await evalPage('document.querySelector(".hero-content").scrollIntoView({block:"center",behavior:"instant"});true');
+  await delay(300);
+  await screenshot('night-v3-cinema-details-desktop');
+
   await evalPage('document.getElementById("members").scrollIntoView({block:"start",behavior:"instant"});true');
-  await until(()=>evalPage('document.querySelectorAll("#members .member-card").length===5 && document.querySelector("#members .member-card img").naturalWidth===1122'),'V3 five original roster images');
+  await until(()=>evalPage('document.querySelectorAll("#members .member-card").length===5 && [...document.querySelectorAll("#members .member-card img")].every((img,i)=>img.naturalWidth>0 && img.currentSrc.includes("/profile/2032/NIGHT_2032_PROFILE_"+["DOHA","WOOHYUN","JIWOO","IHWAN","TAEHOON"][i]))'),'V3 five original roster images');
   await delay(800);
   await screenshot('night-v3-roster-desktop');
   await evalPage('document.querySelector(".home-archive").scrollIntoView({block:"start",behavior:"instant"});true');
@@ -156,6 +194,13 @@ try {
   await until(()=>evalPage('document.readyState==="complete" && location.pathname==="/index.html" && !!document.querySelector(".home-release-feature")'),'FEVER back to Home');
   await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true,screenWidth:390,screenHeight:844});
   await navigate('/index.html');
+  // Blue-black is a home-only undertone; photographs and their framing remain untouched.
+  assert.equal(await evalPage('getComputedStyle(document.querySelector("#night-main-content>main")).backgroundColor'),'rgb(9, 13, 23)');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector("#members")).backgroundColor'),'rgb(12, 17, 29)');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".v3-hero-stage")).backgroundColor'),'rgb(11, 11, 16)');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".v3-hero-stage .hero-image")).filter'),'none');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".v3-hero-stage .hero-image")).objectFit'),'contain');
+
   assert.equal(await evalPage('document.documentElement.scrollWidth <= innerWidth'),true);
   await until(()=>evalPage('document.querySelector(".hero-official-logo").naturalWidth===2048 && document.querySelector(".night-brand-logo img").naturalWidth===2048'),'original logo loaded on mobile');
   assert.equal(await evalPage('getComputedStyle(document.querySelector(".hero .cta-row .btn:not(.secondary)")).backgroundColor'),'rgb(217, 214, 224)');
@@ -164,21 +209,45 @@ try {
 
   await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:1250,deviceScaleFactor:1,mobile:true,screenWidth:390,screenHeight:1250});
   await delay(250);
+  const homeMobilePhotoHeight=await evalPage('document.querySelector(".hero-image").getBoundingClientRect().height');
+  const homeMobileRailTop=await evalPage('document.querySelector(".v3-campaign-controls").getBoundingClientRect().top');
   await screenshot('night-v3-artist-mobile');
   await click('.v3-campaign-controls button:nth-child(3)');
   await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="luna" && document.querySelector(".hero-image").naturalWidth===1024'),'mobile LUNA campaign');
   assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
   await evalPage('document.querySelector(".hero-image").decode().then(()=>true)');await delay(450);
+  assert.equal(await evalPage('document.querySelector(".hero-image").getBoundingClientRect().height'),homeMobilePhotoHeight,'mobile poster stage height is stable');
+  assert.equal(await evalPage('document.querySelector(".v3-campaign-controls").getBoundingClientRect().top'),homeMobileRailTop,'mobile campaign controls do not jump');
   await screenshot('night-v3-luna-mobile');
+  for(const [index,id,href,naturalWidth] of [[4,'eternal','eternal-night-2031.html',1024],[5,'resonance','season-greetings-2032.html',1600]]){
+    await click('.v3-campaign-controls button:nth-child('+index+')');
+    await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==='+JSON.stringify(id)+' && document.querySelector(".hero-image").naturalWidth==='+naturalWidth),id+' campaign mobile');
+    assert.equal(await evalPage('document.querySelector(".v3-campaign-link").getAttribute("href")'),href);
+    assert.equal(await evalPage('document.querySelectorAll(".v3-campaign-controls button[aria-pressed=true]").length'),1);
+    assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+    assert.equal(await evalPage('getComputedStyle(document.querySelector(".v3-hero-photo .hero-image")).objectFit'),'contain');
+    await evalPage('document.querySelector(".hero-image").decode().then(()=>true)');await delay(350);
+    await screenshot('night-v3-'+id+'-mobile');
+  }
+  await evalPage('document.querySelector(".home-latest-projects").scrollIntoView({block:"start",behavior:"instant"});true');
+  await until(()=>evalPage('Promise.all(Array.from(document.querySelectorAll(".home-project-card img"),img=>{img.loading="eager";return img.decode()})).then(()=>true)'),'latest project cards mobile');
+  assert.equal(await evalPage('Array.from(document.querySelectorAll(".home-project-card"), a=>a.getAttribute("href")).join(",")'),'season-greetings-2032.html,eternal-night-2031.html');
+  assert.equal(await evalPage('Array.from(document.querySelectorAll(".home-project-card img")).every(img=>getComputedStyle(img).objectFit==="contain" && img.naturalWidth>0 && img.getBoundingClientRect().right<=innerWidth+1)'),true);
+  await screenshot('night-v3-latest-projects-mobile');
+
   await click('.v3-campaign-controls button:first-child');
   await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="night"'),'mobile back to artist');
+  await evalPage('document.querySelector(".hero-content").scrollIntoView({block:"start",behavior:"instant"});true');
+  await delay(300);
+  await screenshot('night-v3-cinema-details-mobile');
+
   await evalPage('document.getElementById("members").scrollIntoView({block:"start",behavior:"instant"});true');
   await delay(700);
   assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
   await screenshot('night-v3-roster-mobile');
   await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true,screenWidth:390,screenHeight:844});
   await evalPage('window.scrollTo({top:0,behavior:"instant"});true');
-  console.log('NIGHT V3 Preview: three selectable original campaigns, five members, six archive photo links, desktop and mobile checked.');
+  console.log('NIGHT V3 Preview: five selectable official campaigns, five members, six archive photo links, desktop and mobile checked.');
 
   await click('.menu-toggle');
   await until(()=>evalPage('document.querySelector(".menu-toggle").getAttribute("aria-expanded")==="true" && document.querySelector("#night-main-content").inert'),'mobile menu opening');
@@ -198,9 +267,14 @@ try {
   assert.equal(await evalPage('document.querySelectorAll("#members .about-night-member").length'),5);
   assert.equal(await evalPage('document.getElementById("members").closest("details")===null'),true);
   assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
-  await screenshot('night-profile-about-desktop');
+  assert.equal(await evalPage('document.querySelector(".about-night-hero").getBoundingClientRect().width>innerWidth*.93'),true,'group image leads at full width');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".about-night-hero > img")).objectFit'),'contain');
+    await screenshot('night-profile-about-desktop');
+  await evalPage('document.querySelector(".about-night-hero-copy").scrollIntoView({block:"center",behavior:"instant"});true');
+  await delay(300);await screenshot('night-v3-profile-about-details-desktop');
   await click('.profile-roster-link');
-  await until(()=>evalPage('location.hash==="#members" && document.querySelector("#members .about-night-member img").naturalWidth===1122'),'group to visible member roster');
+  await evalPage('document.querySelectorAll("#members .about-night-member img").forEach(img=>img.loading="eager")');
+  await until(()=>evalPage('location.hash==="#members" && [...document.querySelectorAll("#members .about-night-member img")].every((img,i)=>img.naturalWidth>0 && img.currentSrc.includes("/profile/2032/NIGHT_2032_PROFILE_"+["DOHA","WOOHYUN","JIWOO","IHWAN","TAEHOON"][i]))'),'group to visible member roster');
   await delay(900);
   await screenshot('night-profile-roster-desktop');
   await click('#members a[href="member-doha.html"]');
@@ -215,6 +289,13 @@ try {
   await delay(400);await screenshot('night-v3-signature-doha-desktop');
   assert.equal(await evalPage('document.querySelector(".v3-member-cover-title p").textContent'),'DOHA');
   assert.equal(await evalPage('document.querySelectorAll(".v3-profile-tabs img").length'),5);
+  await click('.v3-profile-quick a[href="#profile-facts"]');
+  await until(()=>evalPage('location.hash==="#profile-facts" && document.querySelector("#profile-facts dl").getBoundingClientRect().height>0'),'open original profile fact sheet');
+  assert.equal(await evalPage('document.querySelectorAll("#profile-facts dt").length'),12);
+  assert.equal(await evalPage('document.querySelectorAll("dl.profile-lines-extended").length'),1);
+  assert.equal(await evalPage('document.querySelector(".member-profile-copy dl")===null'),true);
+  await delay(300);await screenshot('night-v3-profile-doha-facts-desktop');
+
   await click('.v3-profile-quick a[href="#v3-personal-archive"]');
   await until(()=>evalPage('location.hash==="#v3-personal-archive" && document.querySelector(".v3-personal-card img").naturalWidth>0'),'DOHA original personal record shortcut');
   assert.equal(await evalPage('document.querySelector(".v3-personal-card").getAttribute("href")'),'doha-play-on.html');
@@ -236,6 +317,12 @@ try {
     assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
     assert.equal(await evalPage('document.querySelector(".profile-member-tabs [aria-current=page]").textContent'),slug.toUpperCase());
     assert.equal(await evalPage('document.querySelector(".v3-member-cover-title p").textContent'),slug.toUpperCase());
+    const originalProfile=JSON.parse(await readFile(new URL('../src/pages/member-'+slug+'.json',import.meta.url),'utf8'));
+    const originalFactCount=(originalProfile.contentHtml.split('<dl class="profile-lines profile-lines-extended">')[1].split('</dl>')[0].match(/<dt>/g)||[]).length;
+    assert.equal(await evalPage('document.querySelectorAll("#profile-facts dt").length'),originalFactCount,'all original profile fields '+slug);
+    assert.equal(await evalPage('document.querySelectorAll("#profile-facts dd").length'),originalFactCount);
+    assert.equal(await evalPage('document.querySelectorAll("dl.profile-lines-extended").length'),1);
+
     assert.equal(await evalPage('Array.from(document.querySelectorAll(".v3-personal-card")).some(a=>a.getAttribute("href")==='+JSON.stringify(personal)+')'),true);
     await until(()=>evalPage('document.querySelector(".member-profile-hero .portrait img").naturalWidth===1122'),'V3 original profile portrait '+slug);
     await delay(400);
@@ -249,7 +336,8 @@ try {
   assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
   await screenshot('night-profile-about-mobile');
   await click('.profile-roster-link');
-  await until(()=>evalPage('location.hash==="#members" && document.querySelector("#members .about-night-member img").naturalWidth===1122'),'mobile roster');
+  await evalPage('document.querySelectorAll("#members .about-night-member img").forEach(img=>img.loading="eager")');
+  await until(()=>evalPage('location.hash==="#members" && [...document.querySelectorAll("#members .about-night-member img")].every((img,i)=>img.naturalWidth>0 && img.currentSrc.includes("/profile/2032/NIGHT_2032_PROFILE_"+["DOHA","WOOHYUN","JIWOO","IHWAN","TAEHOON"][i]))'),'mobile roster');
   await delay(900);
   await screenshot('night-profile-roster-mobile');
   await navigate('/member-ihwan.html');
@@ -260,6 +348,12 @@ try {
   await evalPage('document.querySelector(".v3-member-signature").scrollIntoView({block:"center",behavior:"instant"});true');
   assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
   await delay(350);await screenshot('night-v3-signature-ihwan-mobile');
+  await click('.v3-profile-quick a[href="#profile-facts"]');
+  await until(()=>evalPage('location.hash==="#profile-facts" && document.querySelector("#profile-facts dl").getBoundingClientRect().height>0'),'mobile original fact sheet');
+  assert.equal(await evalPage('document.querySelectorAll("#profile-facts dt").length'),13);
+  assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+  await delay(350);await screenshot('night-v3-profile-ihwan-facts-mobile');
+
   await click('.v3-profile-quick a[href="#v3-personal-archive"]');
   await until(()=>evalPage('location.hash==="#v3-personal-archive" && document.querySelector(".v3-personal-card img").naturalWidth>0'),'mobile IHWAN activities');
   assert.equal(await evalPage('document.querySelectorAll(".v3-personal-card").length'),2);
@@ -278,7 +372,13 @@ try {
   await until(()=>evalPage('document.querySelector(".music-feature-image img").naturalWidth===1536'),'FEVER original album feature');
   assert.equal(await evalPage('document.querySelectorAll(".discography-list .year-folder").length>=9'),true);
   assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+  assert.equal(await evalPage('document.querySelector(".music-feature-image").getBoundingClientRect().width>innerWidth*.93'),true,'discography large visual stage');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".music-feature-image img")).objectFit'),'contain');
+  assert.equal(await evalPage('document.querySelectorAll(".discography-list article.discography-card,.discography-list article.album-card").length'),20);
   await screenshot('night-music-discography-desktop');
+  await click('.music-page-tabs a[href="#music-catalog"]');
+  await until(()=>evalPage('location.hash==="#music-catalog" && !!document.querySelector("#music-catalog")'),'direct release catalog jump');
+
   assert.equal(await evalPage('document.querySelectorAll(".v3-music-shelf-card").length'),3);
   await evalPage('document.querySelector(".v3-music-shelf").scrollIntoView({block:"start",behavior:"instant"});true');
   await until(()=>evalPage('[...document.querySelectorAll(".v3-music-shelf-card img")].every(img=>img.naturalWidth>0)'),'three original recent release artworks');
@@ -314,7 +414,12 @@ try {
   assert.equal(await evalPage('document.querySelector("h1").textContent.trim()'),'Listen');
   await until(()=>evalPage('document.querySelector(".music-feature-image img").naturalWidth===1600'),'original MV still');
   assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+  assert.equal(await evalPage('document.querySelector(".music-feature-image").getBoundingClientRect().width>innerWidth*.93'),true,'listen wide visual stage');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".music-feature-image img")).objectFit'),'contain');
   await screenshot('night-music-listen-desktop');
+  await click('.music-page-tabs a[href="#music-catalog"]');
+  await until(()=>evalPage('location.hash==="#music-catalog" && !!document.querySelector("#music-catalog")'),'direct title-track catalog jump');
+
   await evalPage('document.getElementById("v3-music-query").focus();true');
   await cdp('Input.insertText',{text:'CINEMATIC'});
   await until(()=>evalPage('!!document.querySelector(".v3-music-results a[href=\\\"#cinematic\\\"]")'),'track quick search');
@@ -354,6 +459,37 @@ try {
   console.log('NIGHT Music: original title tracks and albums preserved, FEVER year and tracklist disclosures, cross-link, native dark players and mobile rendering verified.');
   }
   if(phase==='all'||phase==='second'){
+  for(const width of [1440,820,390]){
+    const device=width===1440?'desktop':width===820?'tablet':'mobile';
+    await cdp('Emulation.setDeviceMetricsOverride',{width,height:width===390?844:1100,deviceScaleFactor:1,mobile:width<600,screenWidth:width,screenHeight:1100});
+    await navigate('/about-night.html');
+    await click('.artist32-switch button:last-child');
+    await until(()=>evalPage('document.querySelector(".about-night-hero > img").naturalWidth===3200'),'full body profile');
+    assert.equal(await evalPage('getComputedStyle(document.querySelector(".about-night-hero > img")).objectFit==="contain" && document.documentElement.scrollWidth<=innerWidth'),true);
+    await screenshot('night-v3-signature-profile-full-'+device);
+    await click('.artist32-switch button:first-child');
+    await until(()=>evalPage('document.querySelector(".about-night-hero > img").naturalWidth===1672'),'group profile');
+    await navigate('/gallery.html');
+    await click('.artist32 summary');
+    await evalPage('document.querySelector(".artist32").scrollIntoView({block:"start",behavior:"instant"});true');
+    await evalPage('Promise.all([...document.querySelectorAll(".artist32-grid img")].map(i=>{i.loading="eager";return i.decode()})).then(()=>true)');
+    assert.equal(await evalPage('document.querySelectorAll(".artist32-grid img").length===7 && document.documentElement.scrollWidth<=innerWidth'),true);
+    await screenshot('night-v3-signature-profile-gallery-'+device);
+    await click('.artist32-grid button');
+    for(const name of ['GROUP_01','GROUP_02','DOHA','WOOHYUN','JIWOO','IHWAN','TAEHOON']){
+      await until(()=>evalPage('document.querySelector(".artist32 dialog[open] img")?.src.endsWith("_'+name+'.webp") && document.querySelector(".artist32 dialog img").naturalWidth>0'),name);
+      await click('.artist32 dialog div button:last-child');
+    }
+    await click('.artist32-close');
+    if(width===390)for(const slug of ['doha','woohyun','jiwoo','ihwan','taehoon']){
+      await navigate('/member-'+slug+'.html');
+      await until(()=>evalPage('document.querySelector(".portrait img")?.naturalWidth===1122'),'portrait '+slug);
+      assert.equal(await evalPage('document.querySelector(".portrait img").src===document.querySelector("meta[property=\'og:image\']").content.replace("https://jhmhw01-create.github.io/NIGHT-V3/",location.origin+"/") && document.documentElement.scrollWidth<=innerWidth'),true);
+      await screenshot('night-v3-signature-profile-'+slug+'-mobile');
+    }
+    console.log('Artist profile verified at '+width+'px');
+  }
+
   console.log('NIGHT browser review phase: ARCHIVE, NOTICE, FANCLUB');
   // ARCHIVE hubs: preserve the original disclosure and search controls.
   await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1350,deviceScaleFactor:1,mobile:false});
@@ -362,7 +498,13 @@ try {
   assert.equal(await evalPage('document.querySelector("h1").textContent.trim()'),'History');
   assert.equal(await evalPage('document.querySelectorAll(".history-timeline .year-folder").length'),9);
   assert.equal(await evalPage('document.querySelectorAll(".archive-page-tabs a").length'),4);
+  assert.equal(await evalPage('document.querySelectorAll(".archive-timeline-feature .v3-archive-feature-list a").length'),5);
+  assert.equal(await evalPage('!!document.querySelector(".archive-timeline-feature a[href=\\\"eternal-night-2031.html\\\"]") && !!document.querySelector(".archive-timeline-feature a[href=\\\"season-greetings-2032.html\\\"]")'),true);
+  await until(()=>evalPage('[...document.querySelectorAll(".archive-timeline-feature img")].every(img=>img.naturalWidth>0)'),'five approved timeline feature artworks');
   await screenshot('night-archive-history-desktop');
+  await click('.archive-hub-actions a[href="#archive-timeline"]');
+  await until(()=>evalPage('location.hash==="#archive-timeline"'),'direct timeline jump');
+
   assert.equal(await evalPage('document.querySelectorAll(".v3-history-year-nav a").length'),9);
   await click('.v3-history-year-nav a[href="#history-2031"]');
   await until(()=>evalPage('document.querySelector("#history-2031").getBoundingClientRect().height>0'),'2031 timeline opens');
@@ -378,6 +520,8 @@ try {
   await until(()=>evalPage('document.querySelector(".archive-visual-pair img").naturalWidth===1536'),'original gallery visual');
   assert.equal(await evalPage('document.querySelectorAll(".v3-behind-link").length'),2);
   await until(()=>evalPage('[...document.querySelectorAll(".archive-visual-pair img")].every(img=>img.naturalWidth>0)'),'both original photo books');
+  assert.equal(await evalPage('document.querySelector(".archive-visual-pair").getBoundingClientRect().width>innerWidth*.85'),true,'full-width photobook showcase');
+  assert.equal(await evalPage('[...document.querySelectorAll(".archive-visual-pair img")].every(img=>getComputedStyle(img).objectFit==="contain")'),true);
   await screenshot('night-archive-gallery-desktop');
   await click('[data-collection-filter="visual"]');
   await until(()=>evalPage('document.querySelector("[data-collection-filter=visual]").getAttribute("aria-pressed")==="true" && document.querySelector("[data-collection-group=visual]").getBoundingClientRect().height>0'),'gallery collection filter');
@@ -395,6 +539,8 @@ try {
   assert.equal(await evalPage('getComputedStyle(document.body).backgroundColor'),'rgb(9, 9, 12)');
   assert.equal(await evalPage('document.querySelector("h1").textContent.trim()'),'Beyond the Stage.');
   await until(()=>evalPage('[...document.querySelectorAll(".v3-archive-feature-list img")].every(img=>img.naturalWidth>0)'),'three official content feature images');
+  assert.equal(await evalPage('document.querySelectorAll(".archive-story-feature .v3-archive-feature-list a").length'),3);
+  assert.equal(await evalPage('document.querySelector(".archive-story-feature .v3-archive-feature-list").getBoundingClientRect().width>innerWidth*.85'),true,'large content feature gallery');
   await screenshot('night-v3-archive-contents-home-desktop');
   await until(()=>evalPage('!document.querySelector("[data-content-filter=daily]").disabled'),'contents filter ready');
   await click('[data-content-filter="daily"]');
@@ -408,6 +554,7 @@ try {
   assert.equal(await evalPage('document.querySelectorAll(".archive-page-tabs a").length'),4);
   await delay(500);
   assert.equal(await evalPage('!!document.querySelector(".v3-search-console #archive-query")'),true);
+  assert.equal(await evalPage('document.querySelector(".v3-search-console").getBoundingClientRect().width>innerWidth*.85'),true,'full-width search console');
   await screenshot('night-archive-search-desktop');
   await click('.v3-search-results-jump');
   await until(()=>evalPage('location.hash==="#archive-results"'),'integrated archive search results shortcut');

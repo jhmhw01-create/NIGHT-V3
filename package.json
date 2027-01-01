@@ -3,6 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "prepare": "node scripts/install-privacy-hooks.mjs",
+    "privacy": "node scripts/check-publication.mjs",
+    "pretest": "npm run privacy",
+    "prebuild": "npm run privacy",
     "build": "node scripts/build.mjs",
     "verify:dist": "node scripts/verify-dist.mjs",
     "test": "node --test",

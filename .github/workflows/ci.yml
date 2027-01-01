@@ -159,12 +159,20 @@ jobs:
           name: night-v3-home-review
           path: |
             /tmp/night-v3-artist-desktop.png
+            /tmp/night-v3-cinema-details-desktop.png
             /tmp/night-v3-fever-desktop.png
             /tmp/night-v3-luna-desktop.png
+            /tmp/night-v3-eternal-desktop.png
+            /tmp/night-v3-resonance-desktop.png
+            /tmp/night-v3-latest-projects-desktop.png
             /tmp/night-v3-roster-desktop.png
             /tmp/night-v3-archive-desktop.png
             /tmp/night-v3-artist-mobile.png
+            /tmp/night-v3-cinema-details-mobile.png
             /tmp/night-v3-luna-mobile.png
+            /tmp/night-v3-eternal-mobile.png
+            /tmp/night-v3-resonance-mobile.png
+            /tmp/night-v3-latest-projects-mobile.png
             /tmp/night-v3-roster-mobile.png
 
       - name: Upload V3 PROFILE review
@@ -180,10 +188,13 @@ jobs:
             /tmp/night-v3-profile-ihwan-desktop.png
             /tmp/night-v3-profile-taehoon-desktop.png
             /tmp/night-v3-profile-doha-activities-desktop.png
+            /tmp/night-v3-profile-about-details-desktop.png
+            /tmp/night-v3-profile-doha-facts-desktop.png
             /tmp/night-profile-about-mobile.png
             /tmp/night-profile-roster-mobile.png
             /tmp/night-profile-ihwan-mobile.png
             /tmp/night-v3-profile-ihwan-activities-mobile.png
+            /tmp/night-v3-profile-ihwan-facts-mobile.png
 
       - name: Upload V3 MUSIC review
         uses: actions/upload-artifact@v4
